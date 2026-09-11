@@ -154,6 +154,21 @@
   "tags": "google-dorks google-hacking osint reconnaissance ghdb information-disclosure passive-recon fingerprinting exposed-files login-panels config-files subdomain-enumeration exiftool metadata social-engineering pentesting red-team",
   "date": "2026-08-24",
   "difficulty": "Beginner"
+},
+
+{
+  "slug": "ssrf",
+  "title": "Server-Side Request Forgery (SSRF) Exploitation",
+  "type": "pentester",
+  "description": "Learn how to identify and exploit Server-Side Request Forgery vulnerabilities to reach internal resources, bypass firewalls, and pull sensitive data. Covers protocol scheme abuse (http, file, gopher), non-blind SSRF confirmation, internal port enumeration with ffuf, manual gopher payload construction to send POST requests to internal panels, automated payload generation with Gopherus, and chaining SSRF into Local File Inclusion (LFI).",
+  "duration": "45–60 min",
+  "tools": "Burp Suite / ffuf / Gopherus / Python HTTP Server",
+  "thumb": "assets/img/labs/ssrf.png",
+  "link": "uploads/SSRF.md",
+  "tags": "ssrf server-side-request-forgery gopher file-protocol lfi internal-enumeration port-scanning ffuf gopherus burp-suite redis smtp aws-metadata firewall-bypass non-blind-ssrf web-exploitation pentesting red-team",
+  "date": "2026-09-11",
+  "difficulty": "Intermediate"
 }
+
 
 ]
