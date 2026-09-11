@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buda Hack Security</title>
+  <script>
+  (function () {
+    try {
+      if (sessionStorage.getItem('bhs-loader-seen') === '1') {
+        document.documentElement.classList.add('loader-skip');
+      } else {
+        sessionStorage.setItem('bhs-loader-seen', '1');
+      }
+    } catch (e) {}
+  })();
+  </script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,14 +24,14 @@
      DESIGN TOKENS
   ════════════════════════════════════════ */
   :root {
-    --bg-base:     #080808;
-    --bg-surface:  #0f0f0f;
-    --bg-raised:   #141414;
-    --bg-overlay:  #1a1a1a;
+    --bg-base:     #01040a;
+    --bg-surface:  #030812;
+    --bg-raised:   #050d1c;
+    --bg-overlay:  #081226;
 
-    --green:       #00ff88;
-    --green-dim:   rgba(0,255,136,.12);
-    --green-mid:   rgba(0,255,136,.06);
+    --green:       #ffe600;
+    --green-dim:   rgba(255,230,0,.12);
+    --green-mid:   rgba(255,230,0,.06);
     --purple:      #8b5cf6;
     --purple-dim:  rgba(139,92,246,.15);
     --cyan:        #22d3ee;
@@ -33,7 +44,7 @@
 
     --border:      rgba(255,255,255,.06);
     --border-hi:   rgba(255,255,255,.12);
-    --border-green:rgba(0,255,136,.2);
+    --border-green:rgba(255,230,0,.2);
     --border-purp: rgba(139,92,246,.25);
 
     --sans:   'Inter', sans-serif;
@@ -43,7 +54,7 @@
     --r-sm: 6px;
     --r-md: 12px;
 
-    --shadow-green: 0 0 24px rgba(0,255,136,.12);
+    --shadow-green: 0 0 24px rgba(255,230,0,.12);
     --shadow-purp:  0 0 24px rgba(139,92,246,.15);
     --shadow-card:  0 8px 40px rgba(0,0,0,.5);
   }
@@ -88,7 +99,7 @@
   ════════════════════════════════════════ */
   #status-bar {
     position: sticky; top: 0; z-index: 1000;
-    height: 30px; background: rgba(8,8,8,.97);
+    height: 30px; background: rgba(3,8,18,.97);
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(12px);
     display: flex; align-items: center; overflow: hidden;
@@ -139,8 +150,8 @@
      NAVBAR
   ════════════════════════════════════════ */
   .navbar {
-    position: sticky; top: 62px; z-index: 900;
-    height: 60px; background: rgba(8,8,8,.88) !important;
+    position: sticky; top: 0; z-index: 900;
+    height: 60px; background: rgba(3,8,18,.88) !important;
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(20px) saturate(1.5); padding: 0 32px !important;
   }
@@ -197,7 +208,7 @@
   }
   .hero-blob-1 {
     width: 500px; height: 500px;
-    background: rgba(0,255,136,.05); top: -100px; left: -100px;
+    background: rgba(255,230,0,.05); top: -100px; left: -100px;
     animation: float-glow 8s ease-in-out infinite;
   }
   .hero-blob-2 {
@@ -207,10 +218,7 @@
   }
   .hero::before {
     content: ''; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
+    background:none;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
     pointer-events: none;
   }
@@ -310,7 +318,7 @@
     text-transform: uppercase; color: var(--green);
     display: flex; align-items: center; gap: 8px; white-space: nowrap;
   }
-  .section-eyebrow::before { content: '//'; color: var(--text-muted); }
+  .section-eyebrow::before { display:none; }
   .section-line { flex: 1; height: 1px; background: var(--border); max-width: 120px; }
 
   /* ════════════════════════════════════════
@@ -366,7 +374,7 @@
     transition: all .2s; letter-spacing: .3px; align-self: flex-start;
   }
   .btn-card-green { color:var(--green); background:var(--green-dim); border:1px solid var(--border-green); }
-  .btn-card-green:hover { background:rgba(0,255,136,.2); color:var(--green); transform:translateY(-1px); }
+  .btn-card-green:hover { background:rgba(255,230,0,.2); color:var(--green); transform:translateY(-1px); }
   .btn-card-purple { color:var(--purple); background:var(--purple-dim); border:1px solid var(--border-purp); }
   .btn-card-purple:hover { background:rgba(139,92,246,.22); color:var(--purple); transform:translateY(-1px); }
   .btn-card-cyan { color:var(--cyan); background:var(--cyan-dim); border:1px solid rgba(34,211,238,.2); }
@@ -398,7 +406,7 @@
     letter-spacing: 1.5px; text-transform: uppercase;
     display: flex; align-items: center; gap: 8px;
   }
-  .skills-header-left::before { content: '//'; color: var(--text-muted); }
+  .skills-header-left::before { display:none; }
   .skills-status { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 9px; color: var(--green); letter-spacing: 1px; }
   .skills-status .sb-dot { width: 5px; height: 5px; }
   .skills-body { display: grid; grid-template-columns: 1fr 300px; min-height: 360px; }
@@ -458,14 +466,14 @@
   ════════════════════════════════════════ */
 
   :root {
-    --bg-base:     #050505;
-    --bg-surface:  #0b0b0b;
-    --bg-raised:   #101010;
-    --bg-overlay:  #161616;
+    --bg-base:     #01040a;
+    --bg-surface:  #030812;
+    --bg-raised:   #050d1c;
+    --bg-overlay:  #081226;
 
-    --green:       #00ff88;
-    --green-glow:  #00ffa6;
-    --green-dim:   rgba(0,255,136,.12);
+    --green:       #ffe600;
+    --green-glow:  #ffee33;
+    --green-dim:   rgba(255,230,0,.12);
 
     --purple:      #a855f7;
     --purple-dim:  rgba(168,85,247,.18);
@@ -483,10 +491,10 @@
 
     --border:      rgba(255,255,255,.08);
     --border-hi:   rgba(255,255,255,.18);
-    --border-green:rgba(0,255,136,.35);
+    --border-green:rgba(255,230,0,.35);
     --border-purp: rgba(168,85,247,.35);
 
-    --shadow-green: 0 0 12px rgba(0,255,136,.4);
+    --shadow-green: 0 0 12px rgba(255,230,0,.4);
     --shadow-purp:  0 0 12px rgba(168,85,247,.4);
     --shadow-cyan:  0 0 12px rgba(0,234,255,.4);
   }
@@ -523,12 +531,12 @@
   .btn-ghost:hover {
     transform: scale(1.05);
     border-color: var(--green);
-    box-shadow: 0 0 12px rgba(0,255,136,.4);
+    box-shadow: 0 0 12px rgba(255,230,0,.4);
     color: var(--green);
   }
 
   .hero-blob-1 {
-    background: radial-gradient(circle, rgba(0,255,136,.12), transparent 70%);
+    background: radial-gradient(circle, rgba(255,230,0,.12), transparent 70%);
     filter: blur(90px);
   }
   .hero-blob-2 {
@@ -562,8 +570,8 @@
     transform: translateY(-6px) scale(1.02);
     border-color: var(--green);
     box-shadow:
-      0 0 25px rgba(0,255,136,.25),
-      0 0 60px rgba(0,255,136,.1);
+      0 0 25px rgba(255,230,0,.25),
+      0 0 60px rgba(255,230,0,.1);
   }
 
   .btn-card-green:hover { box-shadow: var(--shadow-green); }
@@ -593,7 +601,7 @@
 
   .module-card, .btn-card, .nav-link { will-change: transform; }
 
-  .section-eyebrow { text-shadow: 0 0 6px rgba(0,255,136,.3); }
+  .section-eyebrow { text-shadow: 0 0 6px rgba(255,230,0,.3); }
 
   /* ════════════════════════════════════════
      RESPONSIVE
@@ -605,7 +613,7 @@
     .skills-list { border-left: none; border-top: 1px solid var(--border); }
   }
   @media (max-width: 768px) {
-    .navbar { top: 62px; padding: 0 16px !important; }
+    .navbar { top: 0; padding: 0 16px !important; }
     .coin-center { display: none; }
     .hero-title { font-size: 1.8rem; }
     .hero-stats { gap: 20px; }
@@ -623,7 +631,7 @@
   ════════════════════════════════════════ */
   #loader-screen {
     position: fixed; inset: 0; z-index: 99999;
-    background: #000;
+    background: #01040a;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
     transition: opacity .7s ease, visibility .7s ease;
@@ -631,27 +639,26 @@
   #loader-screen.hidden {
     opacity: 0; visibility: hidden; pointer-events: none;
   }
+  html.loader-skip #loader-screen {
+    display: none !important;
+  }
   /* star canvas */
   #loader-stars {
     position: absolute; inset: 0; width: 100%; height: 100%;
     pointer-events: none; opacity: .5;
   }
-  /* grid */
-  .loader-grid {
-    position: absolute; inset: 0; pointer-events: none;
-    background-image:
-      linear-gradient(rgba(0,255,136,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,255,136,.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  /* matrix terminal background */
+  #loader-matrix {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; opacity: .35;
   }
   /* scanline sweep */
   .loader-scanline {
     position: absolute; left: 0; right: 0; height: 6%;
     background: linear-gradient(to bottom,
       transparent,
-      rgba(0,255,136,.06),
-      rgba(0,255,136,.03),
+      rgba(255,230,0,.06),
+      rgba(255,230,0,.03),
       transparent);
     animation: ls-scan 2.8s linear infinite;
     pointer-events: none;
@@ -661,7 +668,7 @@
   .loader-rainbow {
     position: absolute; top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg,
-      #00ff88, #00eaff, #a855f7, #f472b6, #00ff88);
+      #ffe600, #00eaff, #a855f7, #f472b6, #ffe600);
     background-size: 200% 100%;
     animation: ls-shift 2s linear infinite;
   }
@@ -679,16 +686,16 @@
   .loader-tag {
     font-family: 'JetBrains Mono', monospace;
     font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
-    color: #00ff88;
+    color: #ffe600;
     display: flex; align-items: center; gap: 10px;
     padding: 5px 16px;
-    border: 1px solid rgba(0,255,136,.3); border-radius: 100px;
-    background: rgba(0,255,136,.05);
+    border: 1px solid rgba(255,230,0,.3); border-radius: 100px;
+    background: rgba(255,230,0,.05);
     animation: ls-fadein .5s ease both;
   }
   .loader-dot {
     width: 6px; height: 6px; border-radius: 50%;
-    background: #00ff88; box-shadow: 0 0 8px #00ff88;
+    background: #ffe600; box-shadow: 0 0 8px #ffe600;
     animation: ls-blink 1s step-end infinite;
   }
   @keyframes ls-blink { 0%,100%{opacity:1} 50%{opacity:0} }
@@ -706,8 +713,8 @@
   }
   .asc-l-green {
     display: block; white-space: pre;
-    color: #00ff88;
-    text-shadow: 0 0 8px rgba(0,255,136,.9), 0 0 24px rgba(0,255,136,.5), 0 0 48px rgba(0,255,136,.2);
+    color: #ffe600;
+    text-shadow: 0 0 8px rgba(255,230,0,.9), 0 0 24px rgba(255,230,0,.5), 0 0 48px rgba(255,230,0,.2);
     animation: ls-glow-g 2s ease-in-out infinite;
   }
   .asc-l-cyan {
@@ -722,7 +729,7 @@
     text-shadow: 0 0 8px rgba(168,85,247,.9), 0 0 24px rgba(168,85,247,.5), 0 0 48px rgba(168,85,247,.2);
     animation: ls-glow-p 2s ease-in-out infinite;
   }
-  @keyframes ls-glow-g { 50%{ text-shadow: 0 0 16px #00ff88, 0 0 40px rgba(0,255,136,.7), 0 0 80px rgba(0,255,136,.3); } }
+  @keyframes ls-glow-g { 50%{ text-shadow: 0 0 16px #ffe600, 0 0 40px rgba(255,230,0,.7), 0 0 80px rgba(255,230,0,.3); } }
   @keyframes ls-glow-c { 50%{ text-shadow: 0 0 16px #00eaff, 0 0 40px rgba(0,234,255,.7), 0 0 80px rgba(0,234,255,.3); } }
   @keyframes ls-glow-p { 50%{ text-shadow: 0 0 16px #a855f7, 0 0 40px rgba(168,85,247,.7), 0 0 80px rgba(168,85,247,.3); } }
 
@@ -734,14 +741,14 @@
     letter-spacing: .5px;
     animation: ls-fadein .6s .3s ease both;
   }
-  .lt-green  { color: #00ff88; }
+  .lt-green  { color: #ffe600; }
   .lt-cyan   { color: #00eaff; }
   .lt-purple { color: #a855f7; }
   .lt-cursor {
     display: inline-block; width: 7px; height: 13px;
-    background: #00ff88; vertical-align: middle;
+    background: #ffe600; vertical-align: middle;
     animation: ls-blink .9s step-end infinite;
-    box-shadow: 0 0 8px #00ff88; margin-left: 2px;
+    box-shadow: 0 0 8px #ffe600; margin-left: 2px;
   }
 
   /* progress bar */
@@ -751,11 +758,11 @@
   }
   .loader-bar-track {
     flex: 1; height: 4px; background: #111;
-    border: 1px solid rgba(0,255,136,.2); border-radius: 100px; overflow: hidden;
+    border: 1px solid rgba(255,230,0,.2); border-radius: 100px; overflow: hidden;
   }
   .loader-bar-fill {
     height: 100%; width: 0%; border-radius: 100px;
-    background: linear-gradient(90deg, #00ff88, #00eaff, #a855f7);
+    background: linear-gradient(90deg, #ffe600, #00eaff, #a855f7);
     background-size: 200% 100%;
     animation: ls-shift 1s linear infinite;
     transition: width .12s linear;
@@ -770,9 +777,9 @@
   @keyframes ls-shine { 0%{left:-60%;} 100%{left:120%;} }
   .loader-bar-pct {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; color: #00ff88;
+    font-size: 10px; color: #ffe600;
     min-width: 36px; text-align: right;
-    text-shadow: 0 0 6px #00ff88;
+    text-shadow: 0 0 6px #ffe600;
   }
 
   /* bottom */
@@ -798,8 +805,8 @@
 <div id="loader-screen">
   <canvas id="loader-stars"></canvas>
 
-  <!-- grid overlay -->
-  <div class="loader-grid"></div>
+  <!-- matrix terminal overlay -->
+  <canvas id="loader-matrix"></canvas>
 
   <!-- scanline sweep -->
   <div class="loader-scanline"></div>
@@ -860,38 +867,7 @@
 </div>
 
 
-<!-- ═══ STATUS BAR ═══ -->
-<div id="status-bar">
-  <div class="sb-tag">BUDAHACK</div>
-  <div class="sb-ticker">
-    <div class="sb-ticker-inner">
-      PENTEST LABS ONLINE <span>★</span> RED TEAM DOCS UPDATED <span>★</span>
-      CTF WRITE-UPS AVAILABLE <span>★</span> ETHICAL HACKING ONLY <span>★</span>
-      JOIN DISCORD <span>★</span> LEVEL UP YOUR SKILLS <span>★</span>
-      NEW STAGE UNLOCKED <span>★</span>
-      PENTEST LABS ONLINE <span>★</span> RED TEAM DOCS UPDATED <span>★</span>
-      CTF WRITE-UPS AVAILABLE <span>★</span> ETHICAL HACKING ONLY <span>★</span>
-      JOIN DISCORD <span>★</span> LEVEL UP YOUR SKILLS <span>★</span>
-      NEW STAGE UNLOCKED <span>★</span>
-    </div>
-  </div>
-  <div class="sb-right">
-    <div class="sb-indicator"><span class="sb-dot"></span><span>SYSTEMS ONLINE</span></div>
-  </div>
-</div>
 
-<!-- ═══ META BAR ═══ -->
-<div id="coin-bar">
-  <div class="coin-score">
-    <div class="coin-score-item"><span class="cs-label">Score</span><span class="cs-val" id="score-val">000000</span></div>
-    <div class="coin-score-item"><span class="cs-label">Hi-Score</span><span class="cs-val">999999</span></div>
-  </div>
-  <div class="coin-center">BUDA HACK SECURITY</div>
-  <div class="coin-right">
-    <div class="coin-score-item" style="align-items:flex-end"><span class="cs-label">Stage</span><span class="cs-val" id="stage-val">01</span></div>
-    <span class="life-icon">♥ ♥ ♥</span>
-  </div>
-</div>
 
 <div class="content-wrapper">
 
@@ -906,19 +882,19 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto ms-4 gap-1 mb-2 mb-lg-0">
+        <ul class="navbar-nav ms-auto gap-1 mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
           <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
         </ul>
-        <a href="writeups.html" class="nav-link nav-cta">View Projects</a>
+        <a href="projects.html" class="nav-link nav-cta">View Projects</a>
       </div>
     </div>
   </nav>
 
   <!-- ═══ HERO ═══ -->
   <section class="hero">
-    <canvas id="star-canvas"></canvas>
+    <canvas id="hero-matrix" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.28;"></canvas><canvas id="star-canvas"></canvas>
     <div class="hero-blob hero-blob-1"></div>
     <div class="hero-blob hero-blob-2"></div>
     <div class="container">
@@ -994,7 +970,7 @@
         <div class="module-card">
           <div class="module-card-header">
             <div class="mch-left">
-              <div class="mch-icon" style="background:rgba(0,255,136,.1);color:var(--green)"><i class="bi bi-bug-fill"></i></div>
+              <div class="mch-icon" style="background:rgba(255,230,0,.1);color:var(--green)"><i class="bi bi-bug-fill"></i></div>
               <span class="mch-name">Malware Labs</span>
             </div>
             <span class="mch-tag">STAGE 01</span>
@@ -1128,8 +1104,8 @@
         </div>
         <div class="skills-list">
           <div class="skill-item">
-            <div class="skill-meta"><span class="skill-name-text">Pentesting</span><span class="skill-pct" style="color:#00ff88">40%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-val="40" style="background:linear-gradient(90deg,#00ff88,#00cc6a)"></div></div>
+            <div class="skill-meta"><span class="skill-name-text">Pentesting</span><span class="skill-pct" style="color:#ffe600">40%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-val="40" style="background:linear-gradient(90deg,#ffe600,#00cc6a)"></div></div>
           </div>
           <div class="skill-item">
             <div class="skill-meta"><span class="skill-name-text">Scripting</span><span class="skill-pct" style="color:#8b5cf6">25%</span></div>
@@ -1140,8 +1116,8 @@
             <div class="skill-track"><div class="skill-fill" data-val="20" style="background:linear-gradient(90deg,#22d3ee,#67e8f9)"></div></div>
           </div>
           <div class="skill-item">
-            <div class="skill-meta"><span class="skill-name-text">OSINT</span><span class="skill-pct" style="color:#00ff88">2%</span></div>
-            <div class="skill-track"><div class="skill-fill" data-val="2" style="background:linear-gradient(90deg,#00ff88,#4ade80)"></div></div>
+            <div class="skill-meta"><span class="skill-name-text">OSINT</span><span class="skill-pct" style="color:#ffe600">2%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-val="2" style="background:linear-gradient(90deg,#ffe600,#4ade80)"></div></div>
           </div>
           <div class="skill-item">
             <div class="skill-meta"><span class="skill-name-text">Red Team</span><span class="skill-pct" style="color:#f472b6">10%</span></div>
@@ -1186,6 +1162,13 @@
    LOADING SCREEN
 ════════════════════════════════════════ */
 (function () {
+  /* Only play the boot sequence once per browser session (flag set early in <head>) */
+  if (document.documentElement.classList.contains('loader-skip')) {
+    var loaderEl = document.getElementById('loader-screen');
+    if (loaderEl) loaderEl.style.display = 'none';
+    return;
+  }
+
   document.body.classList.add('loading');
 
   /* ── STARS inside loader ── */
@@ -1212,6 +1195,39 @@
     }
     draw();
     window._loaderStarsStop = function () { running = false; };
+  })();
+
+  /* ── MATRIX terminal rain inside loader ── */
+  (function () {
+    var cv = document.getElementById('loader-matrix');
+    if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ⌬⌭⍙⍜⍟⍾⎊⎋⏣⏦⌀⌁⍀⍁⍂⌯⌰⌱⌲⌳⌴⌵⌶⌷⌸⌹⌺⌻⌼⌽⌾⌿⍃⍄⍅⍆⍇⍈⍉⍊⍋⍌⍍⍎⍏⍐⍑⍒⍓⍔⍕⍖⍗⍘01234';
+    var palette = ['rgba(255,230,0,0.9)', 'rgba(0,234,255,0.9)', 'rgba(168,85,247,0.9)', 'rgba(244,114,182,0.9)'];
+    var cols, drops, colors;
+    function resize() {
+      cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
+      cols = Math.floor(cv.width / 18);
+      drops = Array.from({ length: cols }, function () { return (Math.random() * -cv.height / 18) | 0; });
+      colors = Array.from({ length: cols }, function () { return palette[Math.random() * palette.length | 0]; });
+    }
+    resize(); window.addEventListener('resize', resize);
+    var running = true;
+    var timer = setInterval(function () {
+      if (!running) return;
+      ctx.fillStyle = 'rgba(0,0,0,0.08)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < cols; i++) {
+        var ch = glyphs[Math.random() * glyphs.length | 0];
+        var y = drops[i] * 18;
+        ctx.fillStyle = colors[i];
+        ctx.font = 'bold 13px "JetBrains Mono",monospace';
+        ctx.fillText(ch, i * 18, y);
+        if (drops[i] * 18 > cv.height && Math.random() > 0.975) { drops[i] = 0; colors[i] = palette[Math.random() * palette.length | 0]; }
+        drops[i]++;
+      }
+    }, 80);
+    window._loaderMatrixStop = function () { running = false; clearInterval(timer); };
   })();
 
   /* ── BOOT terminal lines ── */
@@ -1271,6 +1287,7 @@
           el.style.display = 'none';
           document.body.classList.remove('loading');
           if (window._loaderStarsStop) window._loaderStarsStop();
+          if (window._loaderMatrixStop) window._loaderMatrixStop();
         }, 750);
       }
     }, 500);
@@ -1300,8 +1317,8 @@
     { prompt: false, text: 'Initializing Buda Hack Security...',   color: '#6b6b6b' },
     { prompt: false, text: 'Loading modules............. done',    color: '#6b6b6b' },
     { prompt: false, text: '',                                      color: null },
-    { prompt: false, text: '✔  ACCESS GRANTED',                    color: '#00ff88' },
-    { prompt: false, text: '✔  WELCOME, OPERATOR',                 color: '#00ff88' },
+    { prompt: false, text: '✔  ACCESS GRANTED',                    color: '#ffe600' },
+    { prompt: false, text: '✔  WELCOME, OPERATOR',                 color: '#ffe600' },
     { prompt: false, text: '',                                      color: null },
     { prompt: false, text: 'Modules: [██████████] 100%',           color: '#a855f7' },
     { prompt: false, text: 'Stage   : 01 → ACTIVE',                color: '#00eaff' },
@@ -1376,8 +1393,8 @@
     var textSpan = document.createElement('span');
     if (lineObj.color) {
       textSpan.style.color = lineObj.color;
-      if (lineObj.color === '#00ff88') {
-        textSpan.style.textShadow = '0 0 8px #00ff88';
+      if (lineObj.color === '#ffe600') {
+        textSpan.style.textShadow = '0 0 8px #ffe600';
         textSpan.style.fontWeight = '600';
       }
     } else if (lineObj.prompt) {
@@ -1415,7 +1432,7 @@
 /* ── RADAR CHART ── */
 (function () {
   var skills = [
-    { label: 'Pentesting', val: 62, color: '#00ff88' },
+    { label: 'Pentesting', val: 62, color: '#ffe600' },
     { label: 'Scripting',  val: 44, color: '#8b5cf6' },
     { label: 'Networking', val: 35, color: '#22d3ee' },
     { label: 'OSINT',      val: 10, color: '#4ade80' },
@@ -1457,9 +1474,9 @@
     skills.forEach(function(s,i){var p=pt(i,s.val*pct);i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);});
     ctx.closePath();
     var g=ctx.createRadialGradient(cx,cy,0,cx,cy,R);
-    g.addColorStop(0,'rgba(0,255,136,.18)');g.addColorStop(1,'rgba(139,92,246,.05)');
+    g.addColorStop(0,'rgba(255,230,0,.18)');g.addColorStop(1,'rgba(139,92,246,.05)');
     ctx.fillStyle=g; ctx.fill();
-    ctx.strokeStyle='rgba(0,255,136,.35)'; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.strokeStyle='rgba(255,230,0,.35)'; ctx.lineWidth=1.5; ctx.stroke();
     skills.forEach(function(s,i){
       var p=pt(i,s.val*pct);
       ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);
@@ -1476,6 +1493,49 @@
     draw(p); if(p<1) requestAnimationFrame(animate); else draw(1);
   }
   setTimeout(function(){requestAnimationFrame(animate);},300);
+})();
+
+
+/* ── HERO MATRIX ALIEN ── */
+(function () {
+  var cv = document.getElementById('hero-matrix');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ⌬⌭⍙⍜⍟⍾⎊⎋⏣⏦⌀⌁⍀⍁⍂⌯⌰⌱⌲⌳⌴⌵⌶⌷⌸⌹⌺⌻⌼⌽⌾⌿⍃⍄⍅⍆⍇⍈⍉⍊⍋⍌⍍⍎⍏⍐⍑⍒⍓⍔⍕⍖⍗⍘01234';
+  var palette = [
+    { head: 'rgba(255,230,0,0.9)',  trail: 'rgba(255,200,0,0.35)'  },
+    { head: 'rgba(0,234,255,0.9)',  trail: 'rgba(0,234,255,0.32)'  },
+    { head: 'rgba(168,85,247,0.9)', trail: 'rgba(168,85,247,0.32)' },
+    { head: 'rgba(244,114,182,0.9)',trail: 'rgba(244,114,182,0.32)'}
+  ];
+  var cols, drops, colors;
+  function resize() {
+    cv.width  = cv.offsetWidth  || cv.parentElement.offsetWidth  || window.innerWidth;
+    cv.height = cv.offsetHeight || cv.parentElement.offsetHeight || 520;
+    cols  = Math.floor(cv.width / 18);
+    drops = Array.from({length: cols}, function() { return (Math.random() * -cv.height / 18) | 0; });
+    colors = Array.from({length: cols}, function() { return palette[Math.random() * palette.length | 0]; });
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  setInterval(function () {
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < cols; i++) {
+      var ch = glyphs[Math.random() * glyphs.length | 0];
+      var y  = drops[i] * 18;
+      var c  = colors[i];
+      ctx.fillStyle = c.head;
+      ctx.font = 'bold 13px "JetBrains Mono",monospace';
+      ctx.fillText(ch, i * 18, y);
+      ctx.fillStyle = c.trail;
+      ctx.font = '12px "JetBrains Mono",monospace';
+      var ch2 = glyphs[Math.random() * glyphs.length | 0];
+      if (y - 18 > 0) ctx.fillText(ch2, i * 18, y - 18);
+      if (drops[i] * 18 > cv.height && Math.random() > 0.975) { drops[i] = 0; colors[i] = palette[Math.random() * palette.length | 0]; }
+      drops[i]++;
+    }
+  }, 80);
 })();
 
 /* ── STAR FIELD ── */
@@ -1520,7 +1580,7 @@
 <script data-name="BMC-Widget" data-cfasync="false"
   src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
   data-id="krav0" data-description="Apoya a Buda Hack Security"
-  data-message="Gracias por el apoyo ☕" data-color="#00ff88"
+  data-message="Gracias por el apoyo ☕" data-color="#ffe600"
   data-position="Right" data-x_margin="18" data-y_margin="18">
 </script>
 

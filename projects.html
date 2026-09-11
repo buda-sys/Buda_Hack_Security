@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Buda Hack Security</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon_ico/favicon.ico">
+<style>
+:root{
+  --bg-base:#01040a;--bg-surface:#030812;--bg-raised:#050d1c;--bg-overlay:#081226;
+  --green:#ffe600;--green-glow:#ffee33;--green-dim:rgba(255,230,0,.12);--green-mid:rgba(255,230,0,.06);
+  --purple:#a855f7;--purple-dim:rgba(168,85,247,.18);--border-purp:rgba(168,85,247,.35);
+  --cyan:#00eaff;--cyan-dim:rgba(0,234,255,.15);--border-cyan:rgba(0,234,255,.3);
+  --yellow:#facc15;--yellow-dim:rgba(250,204,21,.12);--border-yellow:rgba(250,204,21,.35);
+  --red:#f87171;--red-dim:rgba(248,113,113,.12);--border-red:rgba(248,113,113,.35);
+  --text-hi:#ffffff;--text-body:#b5b5b5;--text-muted:#6b6b6b;--text-faint:#2a2a2a;
+  --border:rgba(255,255,255,.08);--border-hi:rgba(255,255,255,.18);--border-green:rgba(255,230,0,.35);
+  --sans:'Inter',sans-serif;--grotesk:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;
+  --r-sm:6px;--r-md:12px;--r-lg:16px;
+  --shadow-green:0 0 28px rgba(255,230,0,.3);--shadow-cyan:0 0 28px rgba(0,234,255,.3);--shadow-purp:0 0 28px rgba(168,85,247,.3);
+  --shadow-card:0 8px 40px rgba(0,0,0,.6);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;background:var(--bg-base);}
+body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--bg-base);}
+::-webkit-scrollbar-thumb{background:var(--text-faint);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--green);}
+
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes card-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes status-blink{0%,49%{opacity:1}50%,99%{opacity:0}}
+@keyframes energy-flow{0%{left:-60%}100%{left:120%}}
+@keyframes float-glow{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.7;transform:scale(1.05)}}
+@keyframes scan-h{0%{top:0%}100%{top:100%}}
+@keyframes type-cursor{50%{opacity:0}}
+
+#scroll-bar{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green),var(--purple));z-index:99999;pointer-events:none;box-shadow:0 0 8px var(--cyan);transition:width .08s linear;}
+
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:900;height:60px;background:rgba(3,8,18,.88)!important;border-bottom:1px solid var(--border);backdrop-filter:blur(20px) saturate(1.5);padding:0 32px!important;}
+.navbar-brand{font-family:var(--grotesk);font-size:16px;font-weight:700;color:var(--text-hi)!important;display:flex;align-items:center;gap:10px;}
+.navbar-logo{width:28px;height:28px;border-radius:var(--r-sm);opacity:.9;border:1px solid var(--border-green);}
+.brand-accent{color:var(--green);}
+.nav-link{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text-body)!important;padding:0 14px!important;height:60px;display:flex!important;align-items:center;transition:color .25s,text-shadow .25s;position:relative;letter-spacing:.3px;}
+.nav-link::after{content:'';position:absolute;bottom:0;left:14px;right:14px;height:2px;background:var(--green);border-radius:2px 2px 0 0;transform:scaleX(0);transition:transform .2s;box-shadow:0 0 8px var(--green);}
+.nav-link:hover{color:var(--text-hi)!important;text-shadow:0 0 6px var(--green);}
+.nav-link:hover::after{transform:scaleX(1);}
+.nav-link.active{color:var(--green)!important;}
+.nav-link.active::after{transform:scaleX(1);}
+
+.content-wrapper{position:relative;z-index:10;padding-bottom:80px;}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:400px;display:flex;align-items:center;padding:72px 0 60px;border-bottom:1px solid var(--border);}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
+.hero-blob-1{width:500px;height:500px;background:radial-gradient(circle,rgba(0,234,255,.1),transparent 70%);top:-120px;left:-80px;animation:float-glow 8s ease-in-out infinite;}
+.hero-blob-2{width:400px;height:400px;background:radial-gradient(circle,rgba(168,85,247,.1),transparent 70%);bottom:-80px;right:-60px;animation:float-glow 10s ease-in-out infinite reverse;}
+#hero-matrix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.28;z-index:0;}
+#star-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.4;}
+.hero-content{position:relative;z-index:2;animation:fade-up .7s ease both;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;padding:6px 14px;border:1px solid var(--border-cyan);border-radius:100px;background:var(--cyan-dim);}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:status-blink 1.5s step-end infinite;}
+.hero-title{font-family:var(--grotesk);font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:var(--text-hi);line-height:1.15;letter-spacing:-1px;margin-bottom:20px;}
+.hl-cyan{color:var(--cyan);text-shadow:0 0 14px rgba(0,234,255,.5);}
+.hl-green{color:var(--green);text-shadow:0 0 14px rgba(255,230,0,.5);}
+.hero-sub{font-size:15px;color:var(--text-body);max-width:480px;margin-bottom:0;line-height:1.75;}
+
+.hero-stats-bar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--bg-surface);animation:fade-up .7s .25s ease both;}
+.hstat-cell{padding:14px 16px;display:flex;flex-direction:column;gap:5px;border-right:1px solid var(--border);}
+.hstat-cell:last-child{border-right:none;}
+.hstat-val{font-family:var(--grotesk);font-size:20px;font-weight:700;line-height:1;}
+.hstat-label{font-family:var(--mono);font-size:7.5px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;}
+
+/* Terminal */
+.hero-terminal{position:relative;z-index:2;background:var(--bg-surface);border:1px solid var(--border-hi);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-card);animation:fade-up .7s .15s ease both;}
+.terminal-bar{background:var(--bg-raised);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.t-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.t-dot-r{background:#ff5f57;}.t-dot-y{background:#febc2e;}.t-dot-g{background:#28c840;}
+.t-title{font-family:var(--mono);font-size:10px;color:var(--text-muted);letter-spacing:1px;margin:0 auto;}
+.terminal-body{padding:18px 20px;font-family:var(--mono);font-size:12px;line-height:2.1;min-height:190px;position:relative;overflow:hidden;}
+.terminal-body::after{content:'';position:absolute;left:0;right:0;top:-2px;height:1px;background:rgba(0,234,255,.07);animation:scan-h 5s linear infinite;pointer-events:none;}
+.t-prompt{color:var(--cyan);}
+.t-cmd{color:var(--text-hi);}
+.t-out{color:var(--text-muted);padding-left:14px;}
+.t-cyan{color:var(--cyan);}
+.t-green{color:var(--green);}
+.t-purp{color:var(--purple);}
+.t-cursor{display:inline-block;width:8px;height:13px;background:var(--cyan);vertical-align:middle;animation:type-cursor .9s step-end infinite;margin-left:2px;box-shadow:0 0 6px var(--cyan);}
+
+/* Section */
+.section-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
+.section-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px;white-space:nowrap;text-shadow:0 0 6px rgba(255,230,0,.3);}
+.section-line{flex:1;height:1px;background:var(--border);max-width:120px;}
+
+/* Controls */
+.controls-wrap{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin-bottom:28px;}
+.controls-header{padding:12px 20px;background:var(--bg-raised);border-bottom:1px solid var(--border);}
+.filters{display:flex;flex-wrap:wrap;gap:6px;}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);background:transparent;border:1px solid var(--border);padding:5px 12px;border-radius:100px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.pill:hover{color:var(--text-body);border-color:var(--border-hi);}
+.pill.active{color:var(--cyan);border-color:var(--border-cyan);background:var(--cyan-dim);}
+.pill.active[data-type="research"]{color:var(--purple);border-color:var(--border-purp);background:var(--purple-dim);}
+.pill.active[data-type="tool"]{color:var(--cyan);border-color:var(--border-cyan);background:var(--cyan-dim);}
+.pill[data-type="research"] i{color:var(--purple);}
+.pill[data-type="tool"] i{color:var(--cyan);}
+.pill-count{font-family:var(--mono);font-size:8px;background:var(--bg-overlay);color:var(--text-muted);padding:1px 6px;border-radius:100px;border:1px solid var(--border);}
+
+.view-toggle{display:flex;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;}
+.view-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:var(--text-muted);font-size:13px;cursor:pointer;transition:all .2s;}
+.view-btn:hover{color:var(--text-body);background:var(--bg-overlay);}
+.view-btn.active{color:var(--cyan);background:var(--cyan-dim);}
+.search-row{display:flex;align-items:center;gap:10px;padding:10px 20px;transition:border-color .2s;border-top:1px solid var(--border);}
+.search-row:focus-within{border-top-color:var(--border-cyan);}
+.search-row i{color:var(--text-muted);font-size:14px;flex-shrink:0;}
+#searchInput{background:transparent;border:none;outline:none;font-family:var(--mono);font-size:13px;color:var(--text-hi);width:100%;letter-spacing:.3px;}
+#searchInput::placeholder{color:var(--text-faint);}
+#search-count{font-family:var(--mono);font-size:9px;color:var(--text-muted);white-space:nowrap;letter-spacing:1px;}
+
+/* PROJECT CARDS — default = compact grid (short) */
+.projects-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.proj-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;animation:card-in .5s ease both;transition:border-color .3s,box-shadow .3s;display:flex;flex-direction:column;}
+.proj-card.hide{display:none!important;}
+.proj-card:hover{box-shadow:var(--shadow-card);}
+.proj-card.c-green:hover{border-color:var(--border-green);}
+.proj-card.c-purple:hover{border-color:var(--border-purp);}
+.proj-card.c-cyan:hover{border-color:var(--border-cyan);}
+
+/* Big thumbnail banner */
+.proj-thumb{position:relative;height:170px;overflow:hidden;background:var(--bg-base);flex-shrink:0;}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.75);transition:transform .4s ease,filter .4s ease;}
+.proj-thumb-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.c-purple .proj-thumb-fallback{color:var(--purple);background:var(--purple-dim);}
+.c-cyan .proj-thumb-fallback{color:var(--cyan);background:var(--cyan-dim);}
+.proj-thumb-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75));pointer-events:none;}
+.proj-card:hover .proj-thumb img{transform:scale(1.05);filter:brightness(.95) saturate(.9);}
+.proj-type-badge{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:8px;letter-spacing:1px;padding:3px 9px;border-radius:100px;text-transform:uppercase;background:rgba(0,0,0,.65);border:1px solid var(--border-hi);backdrop-filter:blur(4px);}
+.c-purple .proj-type-badge{color:var(--purple);border-color:var(--border-purp);}
+.c-cyan .proj-type-badge{color:var(--cyan);border-color:var(--border-cyan);}
+
+.proj-main{display:flex;flex-direction:column;flex:1;min-width:0;}
+.proj-head{padding:14px 20px;background:var(--bg-raised);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.proj-head-left{display:flex;align-items:center;gap:12px;min-width:0;}
+.proj-title{font-family:var(--grotesk);font-size:16px;font-weight:700;color:var(--text-hi);letter-spacing:-.2px;}
+.proj-id{font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:2px;margin-top:2px;text-transform:uppercase;}
+
+.proj-status{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;padding:4px 12px;border-radius:100px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.proj-status::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;}
+.st-active{color:var(--green);background:var(--green-dim);border:1px solid var(--border-green);}
+.st-dev{color:var(--purple);background:var(--purple-dim);border:1px solid var(--border-purp);}
+.st-stable{color:var(--cyan);background:var(--cyan-dim);border:1px solid var(--border-cyan);}
+
+.proj-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px;flex:1;}
+.proj-desc{font-family:var(--sans);font-size:13.5px;color:var(--text-body);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.proj-tags{display:none;flex-wrap:wrap;gap:6px;}
+.proj-tag{font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--text-muted);background:var(--bg-overlay);border:1px solid var(--border);padding:4px 10px;border-radius:100px;text-transform:uppercase;}
+
+.proj-side{display:flex;flex-direction:column;gap:10px;margin-top:auto;}
+.proj-meta-row{display:none;flex-direction:column;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--text-muted);}
+.proj-meta-row span b{color:var(--text-body);font-weight:600;}
+.proj-actions{display:flex;gap:8px;}
+
+.proj-btn{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:600;padding:9px 14px;border-radius:var(--r-sm);text-decoration:none;transition:all .2s;border:1px solid transparent;flex:1;}
+.c-green .proj-btn.primary{color:#000;background:var(--green);}
+.c-green .proj-btn.primary:hover{opacity:.88;transform:translateY(-1px);box-shadow:var(--shadow-green);color:#000;}
+.c-purple .proj-btn.primary{color:var(--purple);background:var(--purple-dim);border-color:var(--border-purp);}
+.c-purple .proj-btn.primary:hover{background:rgba(168,85,247,.28);transform:translateY(-1px);color:var(--purple);}
+.c-cyan .proj-btn.primary{color:var(--cyan);background:var(--cyan-dim);border-color:var(--border-cyan);}
+.c-cyan .proj-btn.primary:hover{background:rgba(0,234,255,.22);transform:translateY(-1px);color:var(--cyan);}
+.proj-btn.repo{color:var(--text-body);background:transparent;border-color:var(--border-hi);}
+.proj-btn.repo:hover{color:var(--text-hi);border-color:rgba(255,255,255,.35);transform:translateY(-1px);}
+
+/* LIST VIEW — long, full detail */
+.projects-list.list-view{display:flex;flex-direction:column;gap:24px;}
+.projects-list.list-view .proj-card{flex-direction:row;}
+.projects-list.list-view .proj-thumb{width:260px;height:auto;flex-shrink:0;}
+.projects-list.list-view .proj-head{padding:16px 24px;}
+.projects-list.list-view .proj-title{font-size:17px;}
+.projects-list.list-view .proj-body{padding:24px;display:grid;grid-template-columns:1fr 220px;gap:28px;}
+.projects-list.list-view .proj-desc{font-size:14.5px;line-height:1.85;-webkit-line-clamp:unset;display:block;overflow:visible;}
+.projects-list.list-view .proj-tags{display:flex;margin-top:4px;}
+.projects-list.list-view .proj-side{margin-top:0;}
+.projects-list.list-view .proj-meta-row{display:flex;margin-bottom:6px;}
+.projects-list.list-view .proj-actions{flex-direction:column;}
+.projects-list.list-view .proj-btn{font-size:12.5px;padding:10px 16px;}
+
+#emptyMsg{display:none;text-align:center;padding:64px 24px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);}
+#emptyMsg i{font-size:36px;color:var(--text-faint);display:block;margin-bottom:16px;}
+#emptyMsg p{font-family:var(--mono);font-size:11px;color:var(--text-muted);letter-spacing:1px;line-height:2;}
+
+@media(max-width:768px){.proj-body{grid-template-columns:1fr;}.projects-list.list-view .proj-card{flex-direction:column;}.projects-list.list-view .proj-thumb{width:100%;height:170px;}}
+@media(max-width:991px){.hero-terminal{margin-top:32px;}}
+@media(max-width:768px){.navbar{top:0;padding:0 16px!important;}.hero{padding:48px 0;}}
+
+.footer{background:var(--bg-base)!important;border-top:1px solid var(--border)!important;padding:48px 24px 64px!important;}
+.footer-logo{font-family:var(--grotesk);font-size:18px;font-weight:700;color:var(--text-hi);margin-bottom:6px;}
+.footer-logo .hl{color:var(--green);}
+.footer-tagline{font-family:var(--mono);font-size:11px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;}
+.footer-social{display:flex;justify-content:center;gap:8px;}
+.social-link{width:38px;height:38px;border:1px solid var(--border);background:var(--bg-surface);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:14px;text-decoration:none;border-radius:var(--r-sm);transition:all .2s;}
+.social-link:hover{border-color:var(--border-green);color:var(--green);background:var(--green-mid);transform:translateY(-3px);box-shadow:var(--shadow-green);}
+.footer-divider{height:1px;background:var(--border);margin:24px 0;}
+.footer-copy{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--text-muted);}
+.text-accent{color:var(--green)!important;}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.1s;}
+</style>
+</head>
+<body>
+
+<div id="scroll-bar"></div>
+
+<div class="content-wrapper">
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/img/la.png" alt="Logo" class="navbar-logo">
+        Buda<span class="brand-accent">Hack</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="box-shadow:none">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-1 mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="hero-matrix"></canvas>
+    <canvas id="star-canvas"></canvas>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-content">
+            <div class="hero-eyebrow">Tools &amp; Personal Builds</div>
+            <h1 class="hero-title">My <span class="hl-cyan">Projects</span><br>&amp; <span class="hl-green">Builds</span></h1>
+            <p class="hero-sub">Tools, scripts and platforms I've built around offensive security — from this site itself to lab RATs and web attack tooling. Each one links to a full write-up with the details.</p>
+            <div class="hero-stats-bar" style="margin-top:28px">
+              <div class="hstat-cell" style="color:var(--cyan)" data-filter-type="all">
+                <span class="hstat-val" id="stat-total" style="color:var(--cyan)">—</span>
+                <span class="hstat-label">Total</span>
+              </div>
+              <div class="hstat-cell" style="color:var(--purple)" data-filter-type="research">
+                <span class="hstat-val" style="color:var(--purple)" id="stat-research">—</span>
+                <span class="hstat-label">In Dev</span>
+              </div>
+              <div class="hstat-cell" style="color:var(--cyan)" data-filter-type="tool">
+                <span class="hstat-val" style="color:var(--cyan)" id="stat-tool">—</span>
+                <span class="hstat-label">Open Source</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-terminal">
+            <div class="terminal-bar">
+              <span class="t-dot t-dot-r"></span><span class="t-dot t-dot-y"></span><span class="t-dot t-dot-g"></span>
+              <span class="t-title">projects ~ overview</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="t-prompt">buda-sys@ops:~# </span><span class="t-cmd">ls -la projects/</span></div>
+              <div class="t-out">drwxr-xr-x &nbsp;buda-hack-security/</div>
+              <div class="t-out">drwxr-xr-x &nbsp;kayrat/</div>
+              <div class="t-out">drwxr-xr-x &nbsp;forceweb/</div>
+              <div>&nbsp;</div>
+              <div><span class="t-prompt">buda-sys@ops:~# </span><span class="t-cmd">cat status.txt</span></div>
+              <div class="t-out"><span class="t-cyan">Loaded:</span> <span id="term-count">--</span> projects</div>
+              <div class="t-out"><span class="t-green">Status:</span> All systems go</div>
+              <div>&nbsp;</div>
+              <div><span class="t-prompt">buda-sys@ops:~# </span><span class="t-cursor"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <div class="container my-5">
+
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Featured Builds</span>
+      <div class="section-line"></div>
+      <div class="view-toggle ms-auto">
+        <button class="view-btn active" id="btn-grid" title="Short view"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+        <button class="view-btn" id="btn-list" title="Long view"><i class="bi bi-list-ul"></i></button>
+      </div>
+    </div>
+
+    <div class="controls-wrap reveal reveal-d1">
+      <div class="controls-header">
+        <div class="filters" id="typeFilters">
+          <button class="pill active" data-type="all">All <span class="pill-count" id="cnt-all">0</span></button>
+          <button class="pill" data-type="research"><i class="bi bi-hdd-network"></i> Research <span class="pill-count" id="cnt-research">0</span></button>
+          <button class="pill" data-type="tool"><i class="bi bi-diagram-3"></i> Tools <span class="pill-count" id="cnt-tool">0</span></button>
+        </div>
+      </div>
+      <div class="search-row">
+        <i class="bi bi-search"></i>
+        <input id="searchInput" type="text" placeholder="Search projects… (e.g. windows, web, RAT)">
+        <span id="search-count"></span>
+      </div>
+    </div>
+
+    <div class="projects-list" id="projectsList"></div>
+    <div id="emptyMsg">
+      <i class="bi bi-exclamation-triangle"></i>
+      <p>No projects found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
+    </div>
+
+  </div>
+
+  <footer class="footer text-center">
+    <div class="container">
+      <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
+      <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+      <div class="footer-social">
+        <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
+        <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
+        <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+      </div>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · All rights reserved</p>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+window.addEventListener('scroll',function(){var t=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-bar').style.width=(t>0?(scrollY/t)*100:0)+'%';},{passive:true});
+
+/* STARFIELD */
+(function(){var sc=document.getElementById('star-canvas');if(!sc)return;var ctx=sc.getContext('2d');function resize(){sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;}resize();window.addEventListener('resize',resize);var stars=Array.from({length:80},function(){return{x:Math.random()*sc.width,y:Math.random()*sc.height,s:Math.random()>.88?1.5:.8,b:Math.random()*Math.PI*2,sp:Math.random()*.008+.003};});(function draw(){ctx.clearRect(0,0,sc.width,sc.height);stars.forEach(function(s){s.b+=s.sp;ctx.fillStyle='rgba(255,255,255,'+(.07+.3*Math.abs(Math.sin(s.b)))+')';ctx.fillRect(s.x,s.y,s.s,s.s);});requestAnimationFrame(draw);})();})();
+
+/* MATRIX TERMINAL */
+(function () {
+  var cv = document.getElementById('hero-matrix');
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ⌬⌭⍙⍜⍟⍾⎊⎋⏣⏦⌀⌁⍀⍁⍂⌯⌰⌱⌲⌳⌴⌵⌶⌷⌸⌹⌺⌻⌼⌽⌾⌿⍃⍄⍅⍆⍇⍈⍉⍊⍋⍌⍍⍎⍏⍐⍑⍒⍓⍔⍕⍖⍗⍘01234';
+  var palette = [
+    { head: 'rgba(0,234,255,0.9)',  trail: 'rgba(0,234,255,0.32)'  },
+    { head: 'rgba(255,230,0,0.9)',  trail: 'rgba(255,200,0,0.32)'  },
+    { head: 'rgba(168,85,247,0.9)', trail: 'rgba(168,85,247,0.32)' }
+  ];
+  var cols, drops, colors;
+  function resize() {
+    cv.width  = cv.offsetWidth  || cv.parentElement.offsetWidth  || window.innerWidth;
+    cv.height = cv.offsetHeight || cv.parentElement.offsetHeight || 400;
+    cols  = Math.floor(cv.width / 18);
+    drops = Array.from({length: cols}, function() { return (Math.random() * -cv.height / 18) | 0; });
+    colors = Array.from({length: cols}, function() { return palette[Math.random() * palette.length | 0]; });
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  setInterval(function () {
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    for (var i = 0; i < cols; i++) {
+      var ch = glyphs[Math.random() * glyphs.length | 0];
+      var y  = drops[i] * 18;
+      var c  = colors[i];
+      ctx.fillStyle = c.head;
+      ctx.font = 'bold 13px "JetBrains Mono",monospace';
+      ctx.fillText(ch, i * 18, y);
+      ctx.fillStyle = c.trail;
+      ctx.font = '12px "JetBrains Mono",monospace';
+      var ch2 = glyphs[Math.random() * glyphs.length | 0];
+      if (y - 18 > 0) ctx.fillText(ch2, i * 18, y - 18);
+      if (drops[i] * 18 > cv.height && Math.random() > 0.975) { drops[i] = 0; colors[i] = palette[Math.random() * palette.length | 0]; }
+      drops[i]++;
+    }
+  }, 80);
+})();
+
+(function(){var els=document.querySelectorAll('.reveal');var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});})();
+
+document.addEventListener('DOMContentLoaded', async function () {
+  var list = document.getElementById('projectsList');
+  var emptyMsg = document.getElementById('emptyMsg');
+  var searchInput = document.getElementById('searchInput');
+  var searchCount = document.getElementById('search-count');
+  var termCount = document.getElementById('term-count');
+
+  function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  var typeMeta = {
+    research: { label: 'Research', icon: 'bi-hdd-network',  colorCls: 'c-purple', statusCls: 'st-dev'    },
+    tool:     { label: 'Tool',     icon: 'bi-diagram-3',    colorCls: 'c-cyan',   statusCls: 'st-stable' }
+  };
+  function statusClass(status){
+    var s=(status||'').toLowerCase();
+    if(s.indexOf('dev')!==-1) return 'st-dev';
+    if(s.indexOf('stable')!==-1) return 'st-stable';
+    return 'st-active';
+  }
+
+  var items = [];
+  try {
+    var res = await fetch('data/projects.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    items = await res.json();
+  } catch (e) {
+    console.error(e);
+    emptyMsg.style.display = 'block';
+    return;
+  }
+  if (!Array.isArray(items) || items.length === 0) {
+    emptyMsg.style.display = 'block';
+    return;
+  }
+
+  var counts = { all: items.length, research: 0, tool: 0 };
+  items.forEach(function (it) { var t = it.type || 'tool'; if (counts[t] !== undefined) counts[t]++; });
+  Object.keys(counts).forEach(function (k) { var el = document.getElementById('cnt-' + k); if (el) el.textContent = counts[k]; });
+  if (termCount) termCount.textContent = counts.all;
+
+  function animCount(el, target){ if(!el) return; var start=null; (function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/900,1); el.textContent=Math.floor(p*target); if(p<1) requestAnimationFrame(step); else el.textContent=target; })(performance.now()); }
+  var statsObs = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (!e.isIntersecting) return; animCount(document.getElementById('stat-total'), counts.all); animCount(document.getElementById('stat-research'), counts.research); animCount(document.getElementById('stat-tool'), counts.tool); statsObs.disconnect(); }); }, { threshold: .4 });
+  var statsBar = document.querySelector('.hero-stats-bar'); if (statsBar) statsObs.observe(statsBar);
+
+  var frag = document.createDocumentFragment();
+  items.forEach(function (it, idx) {
+    var type = typeMeta[it.type] ? it.type : 'tool';
+    var meta = typeMeta[type];
+    var title = esc(it.title || 'Untitled');
+    var desc = esc(it.description || '');
+    var tools = (it.tools || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    var link = 'ver.html?' + new URLSearchParams({
+      file: it.link || '', title: it.title || '', category: meta.label,
+      difficulty: '—', date: it.date || '—', back: 'projects.html'
+    }).toString();
+
+    var card = document.createElement('div');
+    card.className = 'proj-card reveal ' + meta.colorCls;
+    card.dataset.type = type;
+    card.dataset.search = (title + ' ' + (it.description || '') + ' ' + (it.tags || '')).toLowerCase();
+
+    card.innerHTML =
+      '<div class="proj-thumb">' +
+        (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="">' : '<div class="proj-thumb-fallback"><i class="bi ' + meta.icon + '"></i></div>') +
+        '<div class="proj-thumb-overlay"></div>' +
+        '<span class="proj-type-badge">' + meta.label + '</span>' +
+      '</div>' +
+      '<div class="proj-main">' +
+      '<div class="proj-head">' +
+        '<div class="proj-head-left">' +
+          '<div><div class="proj-title">' + title + '</div><div class="proj-id">P-0' + (idx + 1) + ' · ' + meta.label.toUpperCase() + '</div></div>' +
+        '</div>' +
+        '<span class="proj-status ' + statusClass(it.status) + '">' + esc(it.status || meta.label) + '</span>' +
+      '</div>' +
+      '<div class="proj-body">' +
+        '<div>' +
+          '<p class="proj-desc">' + desc + '</p>' +
+          (tools.length ? '<div class="proj-tags">' + tools.map(function (t) { return '<span class="proj-tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+        '</div>' +
+        '<div class="proj-side">' +
+          '<div class="proj-meta-row"><span>Type: <b>' + meta.label + '</b></span><span>Updated: <b>' + esc(it.date || '—') + '</b></span></div>' +
+          '<div class="proj-actions">' +
+            '<a href="' + link + '" class="proj-btn primary"><i class="bi bi-file-earmark-text"></i> Read Write-up</a>' +
+            (it.repo ? '<a href="' + esc(it.repo) + '" target="_blank" class="proj-btn repo"><i class="bi bi-github"></i> Repo</a>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '</div>';
+    frag.appendChild(card);
+  });
+  list.appendChild(frag);
+
+  var cards = Array.from(list.querySelectorAll('.proj-card'));
+  var activeType = 'all';
+
+  function applyFilters() {
+    var q = (searchInput.value || '').trim().toLowerCase(), visible = 0;
+    cards.forEach(function (card) {
+      var show = (activeType === 'all' || card.dataset.type === activeType) && (!q || (card.dataset.search || '').includes(q));
+      card.classList.toggle('hide', !show);
+      if (show) visible++;
+    });
+    emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+    searchCount.textContent = q ? visible + ' results' : '';
+  }
+
+  document.querySelectorAll('#typeFilters .pill[data-type]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#typeFilters .pill').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeType = (btn.dataset.type || 'all').toLowerCase();
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.hstat-cell[data-filter-type]').forEach(function (cell) {
+    cell.style.cursor = 'pointer';
+    cell.addEventListener('click', function () {
+      var type = cell.dataset.filterType;
+      var target = document.querySelector('#typeFilters .pill[data-type="' + type + '"]');
+      if (target) target.click();
+    });
+  });
+  searchInput.addEventListener('input', applyFilters);
+
+  var btnGrid = document.getElementById('btn-grid');
+  var btnList = document.getElementById('btn-list');
+  if (btnGrid && btnList) {
+    btnGrid.addEventListener('click', function () { list.classList.remove('list-view'); btnGrid.classList.add('active'); btnList.classList.remove('active'); });
+    btnList.addEventListener('click', function () { list.classList.add('list-view'); btnList.classList.add('active'); btnGrid.classList.remove('active'); });
+  }
+});
+</script>
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="krav0" data-description="Apoya a Buda Hack Security" data-message="Gracias por el apoyo ☕" data-color="#ffe600" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
