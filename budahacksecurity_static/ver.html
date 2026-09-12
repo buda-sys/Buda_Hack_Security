@@ -50,31 +50,46 @@
       return n.replace(/\.(md|markdown)$/i,"").replaceAll("_"," ").replaceAll("-"," ").trim()||"Write-up";
     }
 
-    function diffHTML(d) {
+    function diffCanon(d) {
+      var s=(d||"").toLowerCase().trim();
+      var m={easy:"easy","fácil":"easy",facil:"easy",
+             medium:"medium",media:"medium",medio:"medium",
+             hard:"hard","difícil":"hard",dificil:"hard",
+             insane:"insane",extrema:"insane",extreme:"insane",loco:"insane"};
+      return m[s]||"";
+    }
+
+    function diffHTML(d,lang) {
       if (!d||d==="—") return '<span style="color:var(--text-muted)">—</span>';
+      var canon=diffCanon(d);
       var map={easy:"db-easy",medium:"db-medium",hard:"db-hard",insane:"db-insane"};
-      var label=d.charAt(0).toUpperCase()+d.slice(1).toLowerCase();
-      return '<span class="dbadge '+(map[d.toLowerCase()]||"")+'">' + label + "</span>";
+      var labels={easy:{en:"Easy",es:"Fácil"},medium:{en:"Medium",es:"Media"},hard:{en:"Hard",es:"Difícil"},insane:{en:"Insane",es:"Extrema"}};
+      var label=(canon&&labels[canon])?(lang==="es"?labels[canon].es:labels[canon].en):(d.charAt(0).toUpperCase()+d.slice(1).toLowerCase());
+      return '<span class="dbadge '+(map[canon]||"")+'">' + label + "</span>";
     }
 
     function diffBarW(d) {
-      return ({easy:25,medium:55,hard:80,insane:100})[(d||"").toLowerCase()]||40;
+      return ({easy:25,medium:55,hard:80,insane:100})[diffCanon(d)]||40;
     }
 
+    window._verMeta = null;
     function applyMeta(title,cat,diff,date) {
+      window._verMeta = {title:title,cat:cat,diff:diff,date:date};
       function run(){
+        var lang=(window.bhsGetLang&&window.bhsGetLang())||"en";
         var s=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v||"—";};
         var h=function(id,v){var el=document.getElementById(id);if(el)el.innerHTML=v;};
         s("doc-title",title); s("doc-category",cat); s("doc-date",date);
-        h("doc-diff",diffHTML(diff));
+        h("doc-diff",diffHTML(diff,lang));
         s("meta-category",cat); s("meta-date",date);
-        h("meta-diff",diffHTML(diff));
-        s("holo-title",title||"WRITE-UP");
+        h("meta-diff",diffHTML(diff,lang));
+        s("holo-title",title||(lang==="es"?"WRITE-UP":"WRITE-UP"));
         document.getElementById("page-title").textContent=(title||"Write-up")+" | Buda Hack Security";
         var db=document.getElementById("diff-bar"); if(db) db.style.width=diffBarW(diff)+"%";
       }
       if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",run);
       else run();
+      document.addEventListener("bhs:langchange",run);
     }
 
     /* Direct ?file= param — MD_FILE set synchronously */
@@ -234,6 +249,11 @@ body{
 }
 .nav-cta::after{display:none!important;}
 .nav-cta:hover{opacity:.88;transform:translateY(-1px)!important;color:#000!important;text-shadow:none!important;}
+.lang-switch{display:flex;align-items:center;gap:2px;margin:0 4px;background:rgba(255,255,255,.04);border:1px solid var(--border-hi);border-radius:100px;padding:2px;}
+.lang-switch-btn{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.5px;color:var(--text-muted);background:transparent;border:none;padding:5px 11px;border-radius:100px;cursor:pointer;transition:color .2s,background .2s;}
+.lang-switch-btn:hover{color:var(--text-hi);}
+.lang-switch-btn.active{color:#000;background:var(--green);}
+@media(max-width:991.98px){.lang-switch{margin:10px 0;}}
 
 /* ════════════════════════════════════════
    LAYOUT
@@ -452,11 +472,15 @@ body{
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto ms-4 gap-1 mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
         </ul>
-        <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+          <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+        </div>
+        <a href="projects.html" class="nav-link nav-cta" data-i18n="nav.viewProjects">View Projects</a>
       </div>
     </div>
   </nav>
@@ -467,23 +491,23 @@ body{
     <!-- SIDEBAR -->
     <aside>
       <div class="sidebar">
-        <div class="back-btn" id="backBtn"><i class="bi bi-arrow-left"></i> Back</div>
+        <div class="back-btn" id="backBtn"><i class="bi bi-arrow-left"></i> <span data-i18n="ver.back">Back</span></div>
         <div class="sb-card">
           <div class="sb-head">
-            <span class="sb-head-label">Intel File</span>
-            <div class="live-badge"><span class="live-dot"></span>Live</div>
+            <span class="sb-head-label" data-i18n="ver.intelFile">Intel File</span>
+            <div class="live-badge"><span class="live-dot"></span><span data-i18n="ver.live">Live</span></div>
           </div>
           <div class="sb-meta">
-            <div class="sb-row"><span class="sb-key">Title</span><span class="sb-val" id="doc-title">—</span></div>
-            <div class="sb-row"><span class="sb-key">Category</span><span class="sb-val" id="doc-category">—</span></div>
-            <div class="sb-row"><span class="sb-key">Difficulty</span><span class="sb-val" id="doc-diff">—</span></div>
-            <div class="sb-row"><span class="sb-key">Date</span><span class="sb-val" id="doc-date">—</span></div>
+            <div class="sb-row"><span class="sb-key" data-i18n="ver.title">Title</span><span class="sb-val" id="doc-title">—</span></div>
+            <div class="sb-row"><span class="sb-key" data-i18n="ver.category">Category</span><span class="sb-val" id="doc-category">—</span></div>
+            <div class="sb-row"><span class="sb-key" data-i18n="ver.difficulty">Difficulty</span><span class="sb-val" id="doc-diff">—</span></div>
+            <div class="sb-row"><span class="sb-key" data-i18n="ver.date">Date</span><span class="sb-val" id="doc-date">—</span></div>
           </div>
           <div id="debugBox" class="debug-box"></div>
         </div>
         <div class="sb-card">
           <div class="sb-idx-toggle open" id="toggleIndex">
-            <span class="sb-idx-label">Contents</span>
+            <span class="sb-idx-label" data-i18n="ver.contents">Contents</span>
             <span class="idx-arrow">▲</span>
           </div>
           <ul id="sidebar-index"></ul>
@@ -498,22 +522,22 @@ body{
         <canvas id="star-canvas"></canvas>
         <div class="hero-score"><div class="hs-label">SCORE</div><div class="hs-val" id="hero-score">000000</div></div>
         <div class="hero-content">
-          <div class="player-tag">CLASSIFIED LOG UNLOCKED</div>
+          <div class="player-tag" data-i18n="ver.classified">CLASSIFIED LOG UNLOCKED</div>
           <h1 id="holo-title">WRITE-UP</h1>
           <div class="hero-meta">
-            <div class="hm-stat"><span class="hm-label">Category</span><span class="hm-val" id="meta-category">—</span><div class="hm-bar"><div class="hm-bar-fill" id="cat-bar" style="width:80%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div></div>
-            <div class="hm-stat"><span class="hm-label">Difficulty</span><span class="hm-val" id="meta-diff">—</span><div class="hm-bar"><div class="hm-bar-fill" id="diff-bar" style="width:60%;background:linear-gradient(90deg,var(--purple),var(--cyan))"></div></div></div>
-            <div class="hm-stat"><span class="hm-label">Date</span><span class="hm-val" id="meta-date">—</span><div class="hm-bar"><div class="hm-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div></div>
-            <div class="hm-stat"><span class="hm-label">Read Time</span><span class="hm-val" id="read-time-hero">— min</span><div class="hm-bar"><div class="hm-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--purple),var(--cyan))"></div></div></div>
+            <div class="hm-stat"><span class="hm-label" data-i18n="ver.category">Category</span><span class="hm-val" id="meta-category">—</span><div class="hm-bar"><div class="hm-bar-fill" id="cat-bar" style="width:80%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div></div>
+            <div class="hm-stat"><span class="hm-label" data-i18n="ver.difficulty">Difficulty</span><span class="hm-val" id="meta-diff">—</span><div class="hm-bar"><div class="hm-bar-fill" id="diff-bar" style="width:60%;background:linear-gradient(90deg,var(--purple),var(--cyan))"></div></div></div>
+            <div class="hm-stat"><span class="hm-label" data-i18n="ver.date">Date</span><span class="hm-val" id="meta-date">—</span><div class="hm-bar"><div class="hm-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--green),var(--cyan))"></div></div></div>
+            <div class="hm-stat"><span class="hm-label" data-i18n="ver.readTime">Read Time</span><span class="hm-val" id="read-time-hero">— min</span><div class="hm-bar"><div class="hm-bar-fill" style="width:50%;background:linear-gradient(90deg,var(--purple),var(--cyan))"></div></div></div>
           </div>
         </div>
       </div>
 
       <div class="md-wrapper">
         <div class="md-chrome">
-          <div class="mdc-left">Intel File — Decrypted</div>
+          <div class="mdc-left" data-i18n="ver.decrypted">Intel File — Decrypted</div>
           <div class="mdc-right">
-            <span class="mdc-tag">Declassified</span>
+            <span class="mdc-tag" data-i18n="ver.declassified">Declassified</span>
             <span id="read-time">— min read</span>
           </div>
         </div>
@@ -528,20 +552,47 @@ body{
   <footer class="footer text-center">
     <div class="container">
       <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-      <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+      <div class="footer-tagline" data-i18n="footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
       <div class="footer-social">
         <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
         <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-        <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-        <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+        <a href="contact.html" class="social-link" title="Contact" data-i18n-title="footer.contact"><i class="bi bi-envelope"></i></a>
+        <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="footer.disclaimer"><i class="bi bi-shield-check"></i></a>
       </div>
       <div class="footer-divider"></div>
-      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · All rights reserved</p>
+      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · <span data-i18n="footer.rights">All rights reserved</span></p>
     </div>
   </footer>
 </div>
 
 <div id="volver-arriba"><i class="bi bi-arrow-up"></i></div>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "nav.viewProjects": "Ver Proyectos",
+  "ver.back": "Volver",
+  "ver.intelFile": "Archivo Intel",
+  "ver.live": "En Vivo",
+  "ver.title": "Título",
+  "ver.category": "Categoría",
+  "ver.difficulty": "Dificultad",
+  "ver.date": "Fecha",
+  "ver.contents": "Contenido",
+  "ver.classified": "REGISTRO CLASIFICADO DESBLOQUEADO",
+  "ver.readTime": "Tiempo de Lectura",
+  "ver.decrypted": "Archivo Intel — Descifrado",
+  "ver.declassified": "Desclasificado",
+  "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "footer.contact": "Contacto",
+  "footer.disclaimer": "Aviso Legal",
+  "footer.rights": "Todos los derechos reservados"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
 
 <!-- BACK BUTTON -->
 <script>
@@ -660,15 +711,22 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* Poll until writeup_superpro_static.js has rendered content, then update read time */
+  var cachedMins = null;
+  function renderReadTime(){
+    if (cachedMins===null) return;
+    var rt=document.getElementById("read-time"), rth=document.getElementById("read-time-hero");
+    var lang=(window.bhsGetLang&&window.bhsGetLang())||"en";
+    if(rt)  rt.textContent  = cachedMins+(lang==="es"?" min de lectura":" min read");
+    if(rth) rth.textContent = cachedMins+" min";
+  }
   var poll = setInterval(function(){
     var mc = document.getElementById("markdown-container");
     if (!mc||!mc.textContent.trim()) return;
     clearInterval(poll);
-    var mins = Math.max(1,Math.round(mc.textContent.trim().split(/\s+/).length/200));
-    var rt=document.getElementById("read-time"), rth=document.getElementById("read-time-hero");
-    if(rt)  rt.textContent  = mins+" min read";
-    if(rth) rth.textContent = mins+" min";
+    cachedMins = Math.max(1,Math.round(mc.textContent.trim().split(/\s+/).length/200));
+    renderReadTime();
   },300);
+  document.addEventListener("bhs:langchange", renderReadTime);
 });
 </script>
 

@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "buda-hack-security-blog",
+    "title": "Buda Hack Security Blog",
+    "type": "tool",
+    "status": "Active",
+    "description": "This website — a custom-built terminal-styled portal documenting CTF write-ups, red team notes and malware analysis labs.",
+    "description_es": "Este sitio web — un portal con estilo de terminal construido a medida que documenta write-ups de CTF, notas de red team y laboratorios de análisis de malware.",
+    "tools": "HTML5, CSS3, Vanilla JS, Bootstrap 5, Markdown",
+    "thumb": "assets/img/la.png",
+    "link": "uploads/buda-hack-security-blog.md",
+    "tags": "web platform blog terminal ui markdown",
+    "date": "2025-01-01",
+    "repo": "https://github.com/buda-sys/buda-sys"
+  },
+  {
+    "slug": "kayrat",
+    "title": "KAYRAT",
+    "type": "research",
+    "status": "In Development",
+    "description": "Educational Remote Access Tool for Windows, built for controlled lab environments to study persistence and C2 techniques.",
+    "description_es": "Herramienta de Acceso Remoto educativa para Windows, creada para entornos de laboratorio controlados con el fin de estudiar técnicas de persistencia y C2.",
+    "tools": "Windows Internals, Persistence, C2 Research",
+    "thumb": "assets/img/labs/rat.png",
+    "link": "uploads/kayrat.md",
+    "tags": "windows rat persistence c2 research sandbox",
+    "date": "2025-06-01",
+    "repo": ""
+  },
+  {
+    "slug": "forceweb",
+    "title": "ForceWeb",
+    "type": "tool",
+    "status": "Stable",
+    "description": "Advanced web login brute-forcer with customizable POST requests and intelligent failure-response detection.",
+    "description_es": "Herramienta avanzada de fuerza bruta para logins web, con peticiones POST personalizables y detección inteligente de respuestas fallidas.",
+    "tools": "Auth Testing, Custom POST Requests, Wordlist Attacks, CLI",
+    "thumb": "assets/img/labs/pspraying.png",
+    "link": "uploads/forceweb.md",
+    "tags": "web auth brute force cli pentesting",
+    "date": "2025-09-01",
+    "repo": "https://github.com/buda-sys/forceweb"
+  }
+]

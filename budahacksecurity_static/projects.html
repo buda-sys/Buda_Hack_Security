@@ -52,6 +52,11 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .nav-link:hover::after{transform:scaleX(1);}
 .nav-link.active{color:var(--green)!important;}
 .nav-link.active::after{transform:scaleX(1);}
+.lang-switch{display:flex;align-items:center;gap:2px;margin:0 4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:2px;}
+.lang-switch-btn{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.5px;color:var(--text-muted);background:transparent;border:none;padding:5px 11px;border-radius:100px;cursor:pointer;transition:color .2s,background .2s;}
+.lang-switch-btn:hover{color:var(--text-hi);}
+.lang-switch-btn.active{color:#000;background:var(--green);}
+@media(max-width:991.98px){.lang-switch{margin:10px 0;}}
 
 .content-wrapper{position:relative;z-index:10;padding-bottom:80px;}
 
@@ -229,11 +234,15 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto gap-1 mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
         </ul>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+          <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+        </div>
       </div>
     </div>
   </nav>
@@ -248,21 +257,21 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
           <div class="hero-content">
-            <div class="hero-eyebrow">Tools &amp; Personal Builds</div>
-            <h1 class="hero-title">My <span class="hl-cyan">Projects</span><br>&amp; <span class="hl-green">Builds</span></h1>
-            <p class="hero-sub">Tools, scripts and platforms I've built around offensive security — from this site itself to lab RATs and web attack tooling. Each one links to a full write-up with the details.</p>
+            <div class="hero-eyebrow" data-i18n="hero.eyebrow">Tools &amp; Personal Builds</div>
+            <h1 class="hero-title"><span data-i18n="hero.my">My</span> <span class="hl-cyan">Projects</span><br><span data-i18n="hero.and">&amp;</span> <span class="hl-green">Builds</span></h1>
+            <p class="hero-sub" data-i18n="hero.sub">Tools, scripts and platforms I've built around offensive security — from this site itself to lab RATs and web attack tooling. Each one links to a full write-up with the details.</p>
             <div class="hero-stats-bar" style="margin-top:28px">
               <div class="hstat-cell" style="color:var(--cyan)" data-filter-type="all">
                 <span class="hstat-val" id="stat-total" style="color:var(--cyan)">—</span>
-                <span class="hstat-label">Total</span>
+                <span class="hstat-label" data-i18n="hero.total">Total</span>
               </div>
               <div class="hstat-cell" style="color:var(--purple)" data-filter-type="research">
                 <span class="hstat-val" style="color:var(--purple)" id="stat-research">—</span>
-                <span class="hstat-label">In Dev</span>
+                <span class="hstat-label" data-i18n="hero.inDev">In Dev</span>
               </div>
               <div class="hstat-cell" style="color:var(--cyan)" data-filter-type="tool">
                 <span class="hstat-val" style="color:var(--cyan)" id="stat-tool">—</span>
-                <span class="hstat-label">Open Source</span>
+                <span class="hstat-label" data-i18n="hero.openSource">Open Source</span>
               </div>
             </div>
           </div>
@@ -280,8 +289,8 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
               <div class="t-out">drwxr-xr-x &nbsp;forceweb/</div>
               <div>&nbsp;</div>
               <div><span class="t-prompt">buda-sys@ops:~# </span><span class="t-cmd">cat status.txt</span></div>
-              <div class="t-out"><span class="t-cyan">Loaded:</span> <span id="term-count">--</span> projects</div>
-              <div class="t-out"><span class="t-green">Status:</span> All systems go</div>
+              <div class="t-out"><span class="t-cyan" data-i18n="term.loaded">Loaded:</span> <span id="term-count">--</span> <span data-i18n="term.projectsWord">projects</span></div>
+              <div class="t-out"><span class="t-green" data-i18n="term.status">Status:</span> <span data-i18n="term.allGood">All systems go</span></div>
               <div>&nbsp;</div>
               <div><span class="t-prompt">buda-sys@ops:~# </span><span class="t-cursor"></span></div>
             </div>
@@ -295,25 +304,25 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
   <div class="container my-5">
 
     <div class="section-header reveal">
-      <span class="section-eyebrow">Featured Builds</span>
+      <span class="section-eyebrow" data-i18n="section.featured">Featured Builds</span>
       <div class="section-line"></div>
       <div class="view-toggle ms-auto">
-        <button class="view-btn active" id="btn-grid" title="Short view"><i class="bi bi-grid-3x3-gap-fill"></i></button>
-        <button class="view-btn" id="btn-list" title="Long view"><i class="bi bi-list-ul"></i></button>
+        <button class="view-btn active" id="btn-grid" title="Short view" data-i18n-title="view.short"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+        <button class="view-btn" id="btn-list" title="Long view" data-i18n-title="view.long"><i class="bi bi-list-ul"></i></button>
       </div>
     </div>
 
     <div class="controls-wrap reveal reveal-d1">
       <div class="controls-header">
         <div class="filters" id="typeFilters">
-          <button class="pill active" data-type="all">All <span class="pill-count" id="cnt-all">0</span></button>
-          <button class="pill" data-type="research"><i class="bi bi-hdd-network"></i> Research <span class="pill-count" id="cnt-research">0</span></button>
-          <button class="pill" data-type="tool"><i class="bi bi-diagram-3"></i> Tools <span class="pill-count" id="cnt-tool">0</span></button>
+          <button class="pill active" data-type="all"><span data-i18n="filter.all">All</span> <span class="pill-count" id="cnt-all">0</span></button>
+          <button class="pill" data-type="research"><i class="bi bi-hdd-network"></i> <span data-i18n="filter.research">Research</span> <span class="pill-count" id="cnt-research">0</span></button>
+          <button class="pill" data-type="tool"><i class="bi bi-diagram-3"></i> <span data-i18n="filter.tools">Tools</span> <span class="pill-count" id="cnt-tool">0</span></button>
         </div>
       </div>
       <div class="search-row">
         <i class="bi bi-search"></i>
-        <input id="searchInput" type="text" placeholder="Search projects… (e.g. windows, web, RAT)">
+        <input id="searchInput" type="text" placeholder="Search projects… (e.g. windows, web, RAT)" data-i18n-placeholder="search.placeholder">
         <span id="search-count"></span>
       </div>
     </div>
@@ -321,7 +330,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
     <div class="projects-list" id="projectsList"></div>
     <div id="emptyMsg">
       <i class="bi bi-exclamation-triangle"></i>
-      <p>No projects found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
+      <p data-i18n-html="empty.msg">No projects found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
     </div>
 
   </div>
@@ -329,20 +338,55 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
   <footer class="footer text-center">
     <div class="container">
       <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-      <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+      <div class="footer-tagline" data-i18n="footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
       <div class="footer-social">
         <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
         <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-        <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-        <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+        <a href="contact.html" class="social-link" title="Contact" data-i18n-title="footer.contact"><i class="bi bi-envelope"></i></a>
+        <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="footer.disclaimer"><i class="bi bi-shield-check"></i></a>
       </div>
       <div class="footer-divider"></div>
-      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · All rights reserved</p>
+      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · <span data-i18n="footer.rights">All rights reserved</span></p>
     </div>
   </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.projects": "Proyectos",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "hero.eyebrow": "Herramientas y Proyectos Personales",
+  "hero.my": "Mis",
+  "hero.and": "y",
+  "hero.sub": "Herramientas, scripts y plataformas que he construido en torno a la seguridad ofensiva — desde este mismo sitio hasta RATs de laboratorio y herramientas de ataque web. Cada uno enlaza a un write-up completo con los detalles.",
+  "hero.total": "Total",
+  "hero.inDev": "En Desarrollo",
+  "hero.openSource": "Código Abierto",
+  "term.loaded": "Cargados:",
+  "term.projectsWord": "proyectos",
+  "term.status": "Estado:",
+  "term.allGood": "Todos los sistemas operativos",
+  "section.featured": "Proyectos Destacados",
+  "view.short": "Vista corta",
+  "view.long": "Vista larga",
+  "filter.all": "Todos",
+  "filter.research": "Investigación",
+  "filter.tools": "Herramientas",
+  "search.placeholder": "Buscar proyectos… (ej. windows, web, RAT)",
+  "empty.msg": "No se encontraron proyectos<br><span style=\"font-size:10px;color:var(--text-faint)\">Prueba un filtro o término de búsqueda diferente</span>",
+  "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "footer.contact": "Contacto",
+  "footer.disclaimer": "Aviso Legal",
+  "footer.rights": "Todos los derechos reservados"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
+
 <script>
 window.addEventListener('scroll',function(){var t=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-bar').style.width=(t>0?(scrollY/t)*100:0)+'%';},{passive:true});
 
@@ -402,14 +446,24 @@ document.addEventListener('DOMContentLoaded', async function () {
   function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
   var typeMeta = {
-    research: { label: 'Research', icon: 'bi-hdd-network',  colorCls: 'c-purple', statusCls: 'st-dev'    },
-    tool:     { label: 'Tool',     icon: 'bi-diagram-3',    colorCls: 'c-cyan',   statusCls: 'st-stable' }
+    research: { label: 'Research', label_es: 'Investigación', icon: 'bi-hdd-network',  colorCls: 'c-purple', statusCls: 'st-dev'    },
+    tool:     { label: 'Tool',     label_es: 'Herramienta',   icon: 'bi-diagram-3',    colorCls: 'c-cyan',   statusCls: 'st-stable' }
+  };
+  var statusEs = { 'active': 'Activo', 'in development': 'En Desarrollo', 'stable': 'Estable' };
+  var uiText = {
+    en: { type: 'Type:', updated: 'Updated:', readWriteup: 'Read Write-up', repo: 'Repo' },
+    es: { type: 'Tipo:', updated: 'Actualizado:', readWriteup: 'Leer Write-up', repo: 'Repo' }
   };
   function statusClass(status){
     var s=(status||'').toLowerCase();
     if(s.indexOf('dev')!==-1) return 'st-dev';
     if(s.indexOf('stable')!==-1) return 'st-stable';
     return 'st-active';
+  }
+  function localizedStatus(status, lang){
+    if (lang !== 'es') return status;
+    var key = (status || '').toLowerCase().trim();
+    return statusEs[key] || status;
   }
 
   var items = [];
@@ -436,67 +490,80 @@ document.addEventListener('DOMContentLoaded', async function () {
   var statsObs = new IntersectionObserver(function (entries) { entries.forEach(function (e) { if (!e.isIntersecting) return; animCount(document.getElementById('stat-total'), counts.all); animCount(document.getElementById('stat-research'), counts.research); animCount(document.getElementById('stat-tool'), counts.tool); statsObs.disconnect(); }); }, { threshold: .4 });
   var statsBar = document.querySelector('.hero-stats-bar'); if (statsBar) statsObs.observe(statsBar);
 
-  var frag = document.createDocumentFragment();
-  items.forEach(function (it, idx) {
-    var type = typeMeta[it.type] ? it.type : 'tool';
-    var meta = typeMeta[type];
-    var title = esc(it.title || 'Untitled');
-    var desc = esc(it.description || '');
-    var tools = (it.tools || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-    var link = 'ver.html?' + new URLSearchParams({
-      file: it.link || '', title: it.title || '', category: meta.label,
-      difficulty: '—', date: it.date || '—', back: 'projects.html'
-    }).toString();
+  function renderCards() {
+    var lang = (window.bhsGetLang && window.bhsGetLang()) || 'en';
+    var t = uiText[lang] || uiText.en;
+    list.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    items.forEach(function (it, idx) {
+      var type = typeMeta[it.type] ? it.type : 'tool';
+      var meta = typeMeta[type];
+      var metaLabel = (lang === 'es' && meta.label_es) ? meta.label_es : meta.label;
+      var title = esc(it.title || 'Untitled');
+      var descSrc = (lang === 'es' && it.description_es) ? it.description_es : (it.description || '');
+      var desc = esc(descSrc);
+      var tools = (it.tools || '').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+      var link = 'ver.html?' + new URLSearchParams({
+        file: it.link || '', title: it.title || '', category: meta.label,
+        difficulty: '—', date: it.date || '—', back: 'projects.html'
+      }).toString();
 
-    var card = document.createElement('div');
-    card.className = 'proj-card reveal ' + meta.colorCls;
-    card.dataset.type = type;
-    card.dataset.search = (title + ' ' + (it.description || '') + ' ' + (it.tags || '')).toLowerCase();
+      var card = document.createElement('div');
+      card.className = 'proj-card reveal visible ' + meta.colorCls;
+      card.dataset.type = type;
+      card.dataset.search = (title + ' ' + (it.description || '') + ' ' + (it.tags || '')).toLowerCase();
 
-    card.innerHTML =
-      '<div class="proj-thumb">' +
-        (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="">' : '<div class="proj-thumb-fallback"><i class="bi ' + meta.icon + '"></i></div>') +
-        '<div class="proj-thumb-overlay"></div>' +
-        '<span class="proj-type-badge">' + meta.label + '</span>' +
-      '</div>' +
-      '<div class="proj-main">' +
-      '<div class="proj-head">' +
-        '<div class="proj-head-left">' +
-          '<div><div class="proj-title">' + title + '</div><div class="proj-id">P-0' + (idx + 1) + ' · ' + meta.label.toUpperCase() + '</div></div>' +
+      card.innerHTML =
+        '<div class="proj-thumb">' +
+          (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="">' : '<div class="proj-thumb-fallback"><i class="bi ' + meta.icon + '"></i></div>') +
+          '<div class="proj-thumb-overlay"></div>' +
+          '<span class="proj-type-badge">' + metaLabel + '</span>' +
         '</div>' +
-        '<span class="proj-status ' + statusClass(it.status) + '">' + esc(it.status || meta.label) + '</span>' +
-      '</div>' +
-      '<div class="proj-body">' +
-        '<div>' +
-          '<p class="proj-desc">' + desc + '</p>' +
-          (tools.length ? '<div class="proj-tags">' + tools.map(function (t) { return '<span class="proj-tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="proj-main">' +
+        '<div class="proj-head">' +
+          '<div class="proj-head-left">' +
+            '<div><div class="proj-title">' + title + '</div><div class="proj-id">P-0' + (idx + 1) + ' · ' + metaLabel.toUpperCase() + '</div></div>' +
+          '</div>' +
+          '<span class="proj-status ' + statusClass(it.status) + '">' + esc(localizedStatus(it.status, lang) || metaLabel) + '</span>' +
         '</div>' +
-        '<div class="proj-side">' +
-          '<div class="proj-meta-row"><span>Type: <b>' + meta.label + '</b></span><span>Updated: <b>' + esc(it.date || '—') + '</b></span></div>' +
-          '<div class="proj-actions">' +
-            '<a href="' + link + '" class="proj-btn primary"><i class="bi bi-file-earmark-text"></i> Read Write-up</a>' +
-            (it.repo ? '<a href="' + esc(it.repo) + '" target="_blank" class="proj-btn repo"><i class="bi bi-github"></i> Repo</a>' : '') +
+        '<div class="proj-body">' +
+          '<div>' +
+            '<p class="proj-desc">' + desc + '</p>' +
+            (tools.length ? '<div class="proj-tags">' + tools.map(function (t) { return '<span class="proj-tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+          '</div>' +
+          '<div class="proj-side">' +
+            '<div class="proj-meta-row"><span>' + t.type + ' <b>' + metaLabel + '</b></span><span>' + t.updated + ' <b>' + esc(it.date || '—') + '</b></span></div>' +
+            '<div class="proj-actions">' +
+              '<a href="' + link + '" class="proj-btn primary"><i class="bi bi-file-earmark-text"></i> ' + t.readWriteup + '</a>' +
+              (it.repo ? '<a href="' + esc(it.repo) + '" target="_blank" class="proj-btn repo"><i class="bi bi-github"></i> ' + t.repo + '</a>' : '') +
+            '</div>' +
           '</div>' +
         '</div>' +
-      '</div>' +
-      '</div>';
-    frag.appendChild(card);
-  });
-  list.appendChild(frag);
+        '</div>';
+      frag.appendChild(card);
+    });
+    list.appendChild(frag);
+    cards = Array.from(list.querySelectorAll('.proj-card'));
+    applyFilters();
+  }
 
-  var cards = Array.from(list.querySelectorAll('.proj-card'));
+  var cards = [];
   var activeType = 'all';
 
   function applyFilters() {
     var q = (searchInput.value || '').trim().toLowerCase(), visible = 0;
+    var lang = (window.bhsGetLang && window.bhsGetLang()) || 'en';
     cards.forEach(function (card) {
       var show = (activeType === 'all' || card.dataset.type === activeType) && (!q || (card.dataset.search || '').includes(q));
       card.classList.toggle('hide', !show);
       if (show) visible++;
     });
     emptyMsg.style.display = visible === 0 ? 'block' : 'none';
-    searchCount.textContent = q ? visible + ' results' : '';
+    searchCount.textContent = q ? visible + (lang === 'es' ? ' resultados' : ' results') : '';
   }
+
+  renderCards();
+  document.addEventListener('bhs:langchange', renderCards);
 
   document.querySelectorAll('#typeFilters .pill[data-type]').forEach(function (btn) {
     btn.addEventListener('click', function () {

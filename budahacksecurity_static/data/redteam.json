@@ -5,6 +5,7 @@
     "title": "Active Directory Enumeration | Password Spraying",
     "type": "pentester",
     "description": "Password spraying technique against an Active Directory environment.",
+    "description_es": "Técnica de password spraying contra un entorno de Active Directory.",
     "duration": "20–35 min",
     "tools": "Kali Linux",
     "thumb": "assets/img/labs/pspraying.png",
@@ -21,6 +22,7 @@
     "title": "Command Injection",
     "type": "pentester",
     "description": "Hacking Web | Command Injection",
+    "description_es": "Hacking Web | Inyección de Comandos",
     "duration": "30 min",
     "tools": "Kali Linux",
     "thumb": "assets/img/labs/injection.png",
@@ -28,147 +30,5 @@
     "tags": "web exploitation command injection rce filter bypass linux",
     "date": "2026-02-25",
     "difficulty": "Medium"
-},
-
-  {
-    "slug": "pivoting",
-    "title": "Pivoting",
-    "type": "pentester",
-    "description": "Pivoting, tunneling and lateral movement across internal networks. Using SSH, Chisel, Ligolo-ng and Metasploit to reach otherwise inaccessible network segments.",
-    "duration": "45–60 min",
-    "tools": "Kali Linux",
-    "thumb": "assets/img/labs/pivoting.png",
-    "link": "uploads/pivoting.md",
-    "tags": "pivoting tunneling lateral movement ssh chisel ligolo metasploit red team network",
-    "date": "2026-03-16",
-    "difficulty": "Medium"
-  },
-
-  {
-  "slug": "llmnr-nbtns-poisoning",
-  "title": "LLMNR & NBT-NS Poisoning",
-  "type": "pentester",
-  "description": "Exploiting LLMNR and NBT-NS fallback resolution in Windows environments to capture NTLMv2 hashes. Using Responder from Linux and Inveigh from Windows, followed by offline cracking with Hashcat and John the Ripper.",
-  "duration": "30–45 min",
-  "tools": "Kali Linux",
-  "thumb": "assets/img/labs/llmnr-poisoning.png",
-  "link": "uploads/llmnr-poisoning.md",
-  "tags": "llmnr nbtns poisoning responder inveigh ntlmv2 hashcat john-the-ripper credential-capture windows active-directory",
-  "date": "2026-03-29",
-  "difficulty": "Easy"
-},
-
-{
-  "slug": "llmnr-nbtns-mitigation",
-  "title": "LLMNR & NBT-NS Mitigation",
-  "type": "mitigations",
-  "description": "Hardening Windows environments against LLMNR, NBT-NS and mDNS poisoning attacks. Disabling fallback name resolution protocols via Group Policy and registry, with verification that the mitigations fully block NTLMv2 hash capture.",
-  "duration": "15–20 min",
-  "tools": "Windows 10 / Kali Linux",
-  "thumb": "assets/img/labs/llmnr-mitigation.png",
-  "link": "uploads/llmnr-mitigation.md",
-  "tags": "llmnr nbtns mdns mitigation hardening group-policy smb-signing windows active-directory blue-team defense",
-  "date": "2026-03-29",
-  "difficulty": "Easy"
-},
-
-{
-  "slug": "pentester-tests",
-  "title": "Introduction to Penetration Testing",
-  "type": "pentester",
-  "description": "Learn the fundamentals of penetration testing by exploring basic reconnaissance, scanning, and exploitation techniques in a controlled lab environment. Understand how attackers identify targets, gather information, and discover vulnerabilities in systems.",
-  "duration": "5–10 min",
-  "tools": "Windows 10 / Kali Linux",
-  "thumb": "assets/img/labs/pentester.png",
-  "link": "uploads/pentester.md",
-  "tags": "reconnaissance nmap exploitation vulnerability-scanning penetration-testing-basics information-gathering ethical-hacking",
-  "date": "2026-04-16",
-  "difficulty": "Easy"
-},
-
-{
-  "slug": "aircrack-ng-wireless-auditing",
-  "title": "Wireless Network Auditing with Aircrack-ng",
-  "type": "pentester",
-  "description": "the Aircrack-ng suite by learning how to capture Wi-Fi traffic, perform deauthentication attacks, crack WEP and WPA2 keys, bypass MAC filtering, and discover hidden SSIDs in a controlled lab environment.",
-  "duration": "20–30 min",
-  "tools": "Kali Linux / Arch Linux / Wireless Adapter",
-  "thumb": "assets/img/labs/aircrack.png",
-  "link": "uploads/air.md",
-  "tags": "aircrack-ng wireless wifi wpa2 wep monitor-mode packet-capture handshake deauthentication mac-spoofing hidden-ssid airodump aireplay airmon",
-  "date": "2026-05-04",
-  "difficulty": "Medium"
-},
-
-{
-  "slug": "cryptography-fundamentals",
-  "title": "Cryptography Fundamentals",
-  "type": "pentester",
-  "description": "Explore the foundations of cryptography from classical ciphers (Caesar, Atbash, Vigenère, Rail Fence) to modern algorithms (AES, RSA, SHA). Learn how hash functions work, perform rainbow table and dictionary attacks with John The Ripper, extract Linux shadow hashes using unshadow, and hide data inside images using steganography with Steghide.",
-  "duration": "30–45 min",
-  "tools": "Kali Linux / John The Ripper / Steghide / Hashcat",
-  "thumb": "assets/img/labs/cryptography.png",
-  "link": "uploads/cryptography.md",
-  "tags": "cryptography hashing md5 sha256 aes rsa caesar vigenere rainbow-tables john-the-ripper steghide steganography unshadow shadow password-cracking salt lsb",
-  "date": "2026-05-08",
-  "difficulty": "Easy"
-},
-
-{
-  "slug": "metasploit-framework",
-  "title": "Metasploit Framework",
-  "type": "pentester",
-  "description": "Learn how to use the Metasploit Framework from installation and database configuration to exploitation, Meterpreter sessions, post-exploitation modules, privilege escalation techniques, payload generation with MSFVenom, encoders, scanners, pivoting, and persistence concepts in controlled environments.",
-  "duration": "60–90 min",
-  "tools": "Kali Linux / Metasploit Framework / MSFVenom / PostgreSQL / Meterpreter",
-  "thumb": "assets/img/labs/metasploit.png",
-  "link": "uploads/metasploit.md",
-  "tags": "metasploit msfconsole meterpreter msfvenom payload reverse-shell eternalblue ms17-010 smb exploitation post-exploitation kiwi hashdump privilege-escalation scanners auxiliary pivoting persistence windows pentesting",
-  "date": "2026-05-26",
-  "difficulty": "Easy"
-},
-
-{
-  "slug": "linux-privilege-escalation",
-  "title": "Linux Privilege Escalation",
-  "type": "pentester",
-  "description": "Master Linux privilege escalation from enumeration through exploitation. Learn to identify and abuse weak file permissions, SUID/SGID binaries, cron jobs, sudo misconfigurations, kernel vulnerabilities, path hijacking, LXD/Docker groups, capability abuses, shared object hijacking, and environment variable exploits. Includes practical techniques for horizontal and vertical escalation in controlled environments.",
-  "duration": "60–90 min",
-  "tools": "Kali Linux / strings / readelf / GTFOBins  / gcc",
-  "thumb": "assets/img/labs/linux-privesc.png",
-  "link": "uploads/privilege_linux.md",
-  "tags": "linux privilege-escalation enumeration suid sgid binaries weak-permissions cron-jobs sudo-exploit kernel-vulnerabilities path-hijacking  capabilities shared-object-hijacking library-hijacking ld-preload env-variables vertical-escalation horizontal-escalation pentesting post-exploitation",
-  "date": "2026-05-26",
-  "difficulty": "Intermediate"
-},
-
-{
-  "slug": "google-dorks",
-  "title": "Google Dorks for Pentesting and Red Team",
-  "type": "pentester",
-  "description": "Master Google Dorking as a passive OSINT and reconnaissance technique for pentesting and red team engagements. Learn basic and advanced search operators, how to chain them for real-world scenarios (exposed login panels, sensitive files, misconfigured directories, leaked config files, exposed code repos), and how to leverage the Google Hacking Database (GHDB) effectively.",
-  "duration": "45–60 min",
-  "tools": "Google Search / Exploit-DB (GHDB) ",
-  "thumb": "assets/img/labs/google-dorks.png",
-  "link": "uploads/google-dorks-guide.md",
-  "tags": "google-dorks google-hacking osint reconnaissance ghdb information-disclosure passive-recon fingerprinting exposed-files login-panels config-files subdomain-enumeration exiftool metadata social-engineering pentesting red-team",
-  "date": "2026-08-24",
-  "difficulty": "Beginner"
-},
-
-{
-  "slug": "ssrf",
-  "title": "Server-Side Request Forgery (SSRF) Exploitation",
-  "type": "pentester",
-  "description": "Learn how to identify and exploit Server-Side Request Forgery vulnerabilities to reach internal resources, bypass firewalls, and pull sensitive data. Covers protocol scheme abuse (http, file, gopher), non-blind SSRF confirmation, internal port enumeration with ffuf, manual gopher payload construction to send POST requests to internal panels, automated payload generation with Gopherus, and chaining SSRF into Local File Inclusion (LFI).",
-  "duration": "45–60 min",
-  "tools": "Burp Suite / ffuf / Gopherus / Python HTTP Server",
-  "thumb": "assets/img/labs/ssrf.png",
-  "link": "uploads/SSRF.md",
-  "tags": "ssrf server-side-request-forgery gopher file-protocol lfi internal-enumeration port-scanning ffuf gopherus burp-suite redis smtp aws-metadata firewall-bypass non-blind-ssrf web-exploitation pentesting red-team",
-  "date": "2026-09-11",
-  "difficulty": "Intermediate"
 }
-
-
 ]

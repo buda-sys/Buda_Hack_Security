@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -188,6 +188,20 @@
   }
   .nav-cta::after { display: none !important; }
   .nav-cta:hover  { opacity: .88; transform: translateY(-1px) !important; color: #000 !important; }
+  .lang-switch {
+    display: flex; align-items: center; gap: 2px; margin: 0 4px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--border-hi);
+    border-radius: 100px; padding: 2px;
+  }
+  .lang-switch-btn {
+    font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .5px;
+    color: var(--text-muted); background: transparent; border: none;
+    padding: 5px 11px; border-radius: 100px; cursor: pointer;
+    transition: color .2s, background .2s;
+  }
+  .lang-switch-btn:hover { color: var(--text-hi); }
+  .lang-switch-btn.active { color: #000; background: var(--green); }
+  @media (max-width: 991.98px) { .lang-switch { margin: 10px 0; } }
 
   /* ════════════════════════════════════════
      LAYOUT
@@ -820,7 +834,7 @@
     <!-- blinking tag -->
     <div class="loader-tag">
       <span class="loader-dot"></span>
-      BUDA HACK SECURITY — INITIALIZING
+      <span data-i18n="loader.tag">BUDA HACK SECURITY — INITIALIZING</span>
     </div>
 
     <!-- ASCII BANNER -->
@@ -860,7 +874,7 @@
 
     <!-- bottom label -->
     <div class="loader-bottom">
-      <span class="loader-bottom-key">PRESS ANY KEY TO SKIP</span>
+      <span class="loader-bottom-key" data-i18n="loader.skip">PRESS ANY KEY TO SKIP</span>
     </div>
 
   </div>
@@ -883,11 +897,15 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto gap-1 mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html" data-i18n="nav.home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
         </ul>
-        <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+          <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+        </div>
+        <a href="projects.html" class="nav-link nav-cta" data-i18n="nav.viewProjects">View Projects</a>
       </div>
     </div>
   </nav>
@@ -903,38 +921,38 @@
         <!-- LEFT: Content -->
         <div class="col-lg-6">
           <div class="hero-content">
-            <div class="hero-eyebrow">Cybersecurity Student &amp; Pentester</div>
+            <div class="hero-eyebrow" data-i18n="hero.eyebrow">Cybersecurity Student &amp; Pentester</div>
             <h1 class="hero-title">
-              Welcome to<br>
+              <span data-i18n="hero.welcome">Welcome to</span><br>
               <span class="hl-green">Buda Hack</span><br>
               <span class="hl-purple">Security</span>
             </h1>
-            <p class="hero-sub">
+            <p class="hero-sub" data-i18n="hero.sub">
               Pentest explorations, offensive security labs and CTF write-ups.
               Built for learning, shared with the community.
             </p>
             <div class="hero-actions">
               <a href="writeups.html" class="btn-primary-custom">
                 <i class="bi bi-arrow-right-circle-fill"></i>
-                View Projects
+                <span data-i18n="nav.viewProjects">View Projects</span>
               </a>
               <a href="about.html" class="btn-ghost">
                 <i class="bi bi-person"></i>
-                About Me
+                <span data-i18n="hero.aboutMe">About Me</span>
               </a>
             </div>
             <div class="hero-stats">
               <div class="hstat">
                 <span class="hstat-val" style="color:var(--green)">ROOT</span>
-                <span class="hstat-label">Access Level</span>
+                <span class="hstat-label" data-i18n="hero.accessLevel">Access Level</span>
               </div>
               <div class="hstat">
                 <span class="hstat-val" id="hero-score-val">000000</span>
-                <span class="hstat-label">Score</span>
+                <span class="hstat-label" data-i18n="hero.score">Score</span>
               </div>
               <div class="hstat">
                 <span class="hstat-val">3+</span>
-                <span class="hstat-label">Active Modules</span>
+                <span class="hstat-label" data-i18n="hero.activeModules">Active Modules</span>
               </div>
             </div>
           </div>
@@ -961,7 +979,7 @@
   <!-- ═══ MODULES ═══ -->
   <div class="container my-5">
     <div class="section-header reveal">
-      <span class="section-eyebrow">Authorized Modules</span>
+      <span class="section-eyebrow" data-i18n="modules.eyebrow">Authorized Modules</span>
       <div class="section-line"></div>
     </div>
     <div class="row g-4 mt-1">
@@ -971,20 +989,20 @@
           <div class="module-card-header">
             <div class="mch-left">
               <div class="mch-icon" style="background:rgba(255,230,0,.1);color:var(--green)"><i class="bi bi-bug-fill"></i></div>
-              <span class="mch-name">Malware Labs</span>
+              <span class="mch-name" data-i18n="modules.malware.name">Malware Labs</span>
             </div>
-            <span class="mch-tag">STAGE 01</span>
+            <span class="mch-tag" data-i18n="modules.stage01">STAGE 01</span>
           </div>
           <div class="card-arcade-img-wrap">
             <img src="assets/img/logi.png" class="card-arcade-img" alt="Malware Labs">
           </div>
           <div class="module-card-body">
             <div class="module-card-progress">
-              <div class="progress-label"><span>Completion</span><span>72%</span></div>
+              <div class="progress-label"><span data-i18n="modules.completion">Completion</span><span>72%</span></div>
               <div class="progress-track"><div class="progress-fill" style="width:72%;background:linear-gradient(90deg,var(--green),#00cc6a)"></div></div>
             </div>
-            <p class="module-card-text">Step-by-step labs on attack techniques and malware development for educational purposes.</p>
-            <a href="malwarelabs.html" class="btn-card btn-card-green"><i class="bi bi-arrow-right"></i> Enter Module</a>
+            <p class="module-card-text" data-i18n="modules.malware.text">Step-by-step labs on attack techniques and malware development for educational purposes.</p>
+            <a href="malwarelabs.html" class="btn-card btn-card-green"><i class="bi bi-arrow-right"></i> <span data-i18n="modules.enter">Enter Module</span></a>
           </div>
         </div>
       </div>
@@ -994,20 +1012,20 @@
           <div class="module-card-header">
             <div class="mch-left">
               <div class="mch-icon" style="background:rgba(139,92,246,.12);color:var(--purple)"><i class="bi bi-shield-shaded"></i></div>
-              <span class="mch-name">Red Team Docs</span>
+              <span class="mch-name" data-i18n="modules.redteam.name">Red Team Docs</span>
             </div>
-            <span class="mch-tag">STAGE 02</span>
+            <span class="mch-tag" data-i18n="modules.stage02">STAGE 02</span>
           </div>
           <div class="card-arcade-img-wrap">
             <img src="assets/img/logo.png" class="card-arcade-img" alt="Red Team">
           </div>
           <div class="module-card-body">
             <div class="module-card-progress">
-              <div class="progress-label"><span>Completion</span><span>85%</span></div>
+              <div class="progress-label"><span data-i18n="modules.completion">Completion</span><span>85%</span></div>
               <div class="progress-track"><div class="progress-fill" style="width:85%;background:linear-gradient(90deg,var(--purple),#a78bfa)"></div></div>
             </div>
-            <p class="module-card-text">Practical documentation for pentesting and Red Teams — guides, procedures and techniques.</p>
-            <a href="redteam.html" class="btn-card btn-card-purple"><i class="bi bi-arrow-right"></i> Enter Module</a>
+            <p class="module-card-text" data-i18n="modules.redteam.text">Practical documentation for pentesting and Red Teams — guides, procedures and techniques.</p>
+            <a href="redteam.html" class="btn-card btn-card-purple"><i class="bi bi-arrow-right"></i> <span data-i18n="modules.enter">Enter Module</span></a>
           </div>
         </div>
       </div>
@@ -1017,20 +1035,20 @@
           <div class="module-card-header">
             <div class="mch-left">
               <div class="mch-icon" style="background:rgba(34,211,238,.1);color:var(--cyan)"><i class="bi bi-flag-fill"></i></div>
-              <span class="mch-name">CTF Write-Ups</span>
+              <span class="mch-name" data-i18n="modules.writeups.name">CTF Write-Ups</span>
             </div>
-            <span class="mch-tag">STAGE 03</span>
+            <span class="mch-tag" data-i18n="modules.stage03">STAGE 03</span>
           </div>
           <div class="card-arcade-img-wrap">
             <img src="assets/img/write.png" class="card-arcade-img" alt="CTF">
           </div>
           <div class="module-card-body">
             <div class="module-card-progress">
-              <div class="progress-label"><span>Completion</span><span>60%</span></div>
+              <div class="progress-label"><span data-i18n="modules.completion">Completion</span><span>60%</span></div>
               <div class="progress-track"><div class="progress-fill" style="width:60%;background:linear-gradient(90deg,var(--cyan),#67e8f9)"></div></div>
             </div>
-            <p class="module-card-text">CTF machine write-ups (TryHackMe, Hack The Box, DockerLabs) with step-by-step solutions.</p>
-            <a href="writeups.html" class="btn-card btn-card-cyan"><i class="bi bi-arrow-right"></i> Enter Module</a>
+            <p class="module-card-text" data-i18n="modules.writeups.text">CTF machine write-ups (TryHackMe, Hack The Box, DockerLabs) with step-by-step solutions.</p>
+            <a href="writeups.html" class="btn-card btn-card-cyan"><i class="bi bi-arrow-right"></i> <span data-i18n="modules.enter">Enter Module</span></a>
           </div>
         </div>
       </div>
@@ -1077,8 +1095,8 @@
     <div class="notice-bar" role="alert">
       <i class="bi bi-info-circle-fill notice-icon"></i>
       <div>
-        <div class="notice-label">System Notice</div>
-        <p class="notice-text">
+        <div class="notice-label" data-i18n="notice.label">System Notice</div>
+        <p class="notice-text" data-i18n-html="notice.text">
           <strong>⚠️ WARNING:</strong> All content on this site is for
           <strong>educational and ethical</strong> informational purposes only.
           I am not responsible for the misuse of the information learned.
@@ -1090,13 +1108,13 @@
   <!-- ═══ SKILL MATRIX ═══ -->
   <section class="container mb-5 reveal">
     <div class="section-header">
-      <span class="section-eyebrow">Operator Profile</span>
+      <span class="section-eyebrow" data-i18n="skills.eyebrow">Operator Profile</span>
       <div class="section-line"></div>
     </div>
     <div class="skills-section">
       <div class="skills-header">
-        <div class="skills-header-left">Skill Matrix — Buda-Sys Operator Profile</div>
-        <div class="skills-status"><span class="sb-dot"></span>LIVE STATS</div>
+        <div class="skills-header-left" data-i18n="skills.header">Skill Matrix — Buda-Sys Operator Profile</div>
+        <div class="skills-status"><span class="sb-dot"></span><span data-i18n="skills.live">LIVE STATS</span></div>
       </div>
       <div class="skills-body">
         <div class="skills-chart-wrap">
@@ -1128,9 +1146,9 @@
             <div class="skill-track"><div class="skill-fill" data-val="5" style="background:linear-gradient(90deg,#60a5fa,#93c5fd)"></div></div>
           </div>
           <div class="overall-card">
-            <div class="overall-label">Overall Level</div>
+            <div class="overall-label" data-i18n="skills.overall">Overall Level</div>
             <div class="overall-val" id="overall-val">--</div>
-            <div class="overall-sub">avg across all domains</div>
+            <div class="overall-sub" data-i18n="skills.avg">avg across all domains</div>
           </div>
         </div>
       </div>
@@ -1141,21 +1159,65 @@
   <footer class="footer text-center">
     <div class="container">
       <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-      <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+      <div class="footer-tagline" data-i18n="footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
       <div class="footer-social">
         <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
         <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-        <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-        <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+        <a href="contact.html" class="social-link" title="Contact" data-i18n-title="footer.contact"><i class="bi bi-envelope"></i></a>
+        <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="footer.disclaimer"><i class="bi bi-shield-check"></i></a>
       </div>
       <div class="footer-divider"></div>
-      <p class="footer-copy">© 2025 <span class="text-danger">BUDA HACK SECURITY</span> · All rights reserved</p>
+      <p class="footer-copy">© 2025 <span class="text-danger">BUDA HACK SECURITY</span> · <span data-i18n="footer.rights">All rights reserved</span></p>
     </div>
   </footer>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "nav.viewProjects": "Ver Proyectos",
+  "hero.eyebrow": "Estudiante de Ciberseguridad y Pentester",
+  "hero.welcome": "Bienvenido a",
+  "hero.sub": "Exploraciones de pentesting, laboratorios de seguridad ofensiva y write-ups de CTF. Creado para aprender, compartido con la comunidad.",
+  "hero.aboutMe": "Sobre Mí",
+  "hero.accessLevel": "Nivel de Acceso",
+  "hero.score": "Puntaje",
+  "hero.activeModules": "Módulos Activos",
+  "modules.eyebrow": "Módulos Autorizados",
+  "modules.completion": "Progreso",
+  "modules.enter": "Entrar al Módulo",
+  "modules.stage01": "ETAPA 01",
+  "modules.stage02": "ETAPA 02",
+  "modules.stage03": "ETAPA 03",
+  "modules.malware.name": "Laboratorios de Malware",
+  "modules.malware.text": "Laboratorios paso a paso sobre técnicas de ataque y desarrollo de malware con fines educativos.",
+  "modules.redteam.name": "Documentos Red Team",
+  "modules.redteam.text": "Documentación práctica de pentesting y Red Teams — guías, procedimientos y técnicas.",
+  "modules.writeups.name": "Write-Ups de CTF",
+  "modules.writeups.text": "Write-ups de máquinas CTF (TryHackMe, Hack The Box, DockerLabs) con soluciones paso a paso.",
+  "notice.label": "Aviso del Sistema",
+  "notice.text": "<strong>⚠️ ADVERTENCIA:</strong> Todo el contenido de este sitio tiene fines <strong>educativos y éticos</strong> exclusivamente. No me hago responsable del mal uso de la información aquí aprendida.",
+  "skills.eyebrow": "Perfil del Operador",
+  "skills.header": "Matriz de Habilidades — Perfil del Operador Buda-Sys",
+  "skills.live": "ESTADÍSTICAS EN VIVO",
+  "skills.overall": "Nivel General",
+  "skills.avg": "promedio de todos los dominios",
+  "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "footer.contact": "Contacto",
+  "footer.disclaimer": "Aviso Legal",
+  "footer.rights": "Todos los derechos reservados",
+  "loader.tag": "BUDA HACK SECURITY — INICIALIZANDO",
+  "loader.skip": "PRESIONA CUALQUIER TECLA PARA OMITIR"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
+
 <script>
 
 /* ════════════════════════════════════════
@@ -1231,7 +1293,7 @@
   })();
 
   /* ── BOOT terminal lines ── */
-  var bootLines = [
+  var bootLinesEn = [
     { text: '> Initializing kernel modules...',    cls: '' },
     { text: '> Mounting encrypted volumes...',     cls: '' },
     { text: '> Loading exploit frameworks...',     cls: '' },
@@ -1242,6 +1304,18 @@
     { text: '> Root access acquired.',             cls: 'lt-green' },
     { text: '> Welcome, Operator.',                cls: 'lt-green' },
   ];
+  var bootLinesEs = [
+    { text: '> Inicializando módulos del kernel...',  cls: '' },
+    { text: '> Montando volúmenes cifrados...',        cls: '' },
+    { text: '> Cargando frameworks de explotación...', cls: '' },
+    { text: '> Estableciendo túnel seguro...',         cls: 'lt-cyan' },
+    { text: '> Escaneando superficie de ataque...',    cls: '' },
+    { text: '> Inyectando payloads...',                cls: 'lt-purple' },
+    { text: '> Evadiendo reglas del firewall...',      cls: '' },
+    { text: '> Acceso root adquirido.',                cls: 'lt-green' },
+    { text: '> Bienvenido, Operador.',                 cls: 'lt-green' },
+  ];
+  var bootLines = (window.bhsGetLang && window.bhsGetLang() === 'es') ? bootLinesEs : bootLinesEn;
 
   var termEl  = document.getElementById('loader-terminal');
   var barEl   = document.getElementById('loader-bar');
@@ -1277,7 +1351,7 @@
     clearInterval(lineTimer);
     if (barEl) barEl.style.width = '100%';
     if (pctEl) pctEl.textContent = '100%';
-    if (termEl) termEl.innerHTML = '<span class="lt-green">&gt; SYSTEM READY — ENTERING CYBERSPACE</span>';
+    if (termEl) termEl.innerHTML = '<span class="lt-green">&gt; ' + ((window.bhsGetLang && window.bhsGetLang() === 'es') ? 'SISTEMA LISTO — ENTRANDO AL CIBERESPACIO' : 'SYSTEM READY — ENTERING CYBERSPACE') + '</span>';
 
     setTimeout(function () {
       var el = document.getElementById('loader-screen');
@@ -1308,7 +1382,7 @@
 
 /* ── HERO TYPEWRITER ── */
 (function () {
-  var lines = [
+  var linesEn = [
     { prompt: true,  text: 'ssh operator@budahack.sec',           color: null },
     { prompt: false, text: 'Connecting to cyberspace...',          color: '#6b6b6b' },
     { prompt: false, text: 'Handshake OK. Tunnel established.',    color: '#6b6b6b' },
@@ -1326,6 +1400,25 @@
     { prompt: false, text: '',                                      color: null },
     { prompt: true,  text: '',                                      color: null, cursor: true }
   ];
+  var linesEs = [
+    { prompt: true,  text: 'ssh operador@budahack.sec',            color: null },
+    { prompt: false, text: 'Conectando al ciberespacio...',        color: '#6b6b6b' },
+    { prompt: false, text: 'Handshake OK. Túnel establecido.',     color: '#6b6b6b' },
+    { prompt: false, text: '',                                      color: null },
+    { prompt: true,  text: 'sudo ./init --module buda-hack-sec',  color: null },
+    { prompt: false, text: 'Inicializando Buda Hack Security...',  color: '#6b6b6b' },
+    { prompt: false, text: 'Cargando módulos............. listo',  color: '#6b6b6b' },
+    { prompt: false, text: '',                                      color: null },
+    { prompt: false, text: '✔  ACCESO CONCEDIDO',                  color: '#ffe600' },
+    { prompt: false, text: '✔  BIENVENIDO, OPERADOR',              color: '#ffe600' },
+    { prompt: false, text: '',                                      color: null },
+    { prompt: false, text: 'Módulos : [██████████] 100%',          color: '#a855f7' },
+    { prompt: false, text: 'Etapa   : 01 → ACTIVA',                color: '#00eaff' },
+    { prompt: false, text: 'Vidas   : ♥ ♥ ♥',                      color: '#f472b6' },
+    { prompt: false, text: '',                                      color: null },
+    { prompt: true,  text: '',                                      color: null, cursor: true }
+  ];
+  var lines = (window.bhsGetLang && window.bhsGetLang() === 'es') ? linesEs : linesEn;
 
   var container = document.getElementById('hero-typewriter-body');
   if (!container) return;

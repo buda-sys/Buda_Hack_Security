@@ -51,6 +51,21 @@
     .nav-cta:hover{opacity:.88;transform:translateY(-1px);color:#000!important;}
     @media(max-width:768px){.navbar{padding:0 16px;}}
 
+    .lang-switch {
+      display: flex; align-items: center; gap: 2px; margin: 0 4px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 100px; padding: 2px;
+    }
+    .lang-switch-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .5px;
+      color: #6b6b6b; background: transparent; border: none;
+      padding: 5px 11px; border-radius: 100px; cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+    .lang-switch-btn:hover { color: #ffffff; }
+    .lang-switch-btn.active { color: #000; background: #ffe600; }
+    @media (max-width: 991.98px) { .lang-switch { margin: 10px 0; } }
+
     .content{position:relative;z-index:10;padding-bottom:60px;}
 
     /* HERO (igual que index) */
@@ -170,10 +185,14 @@
       Buda<span class="brand-accent">Hack</span>
     </a>
     <div class="navbar-nav-wrap">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="about.html">About</a>
-      <a class="nav-link" href="gallery.html">Gallery</a>
-      <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+      <a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+        <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+      </div>
+      <a href="projects.html" class="nav-link nav-cta" data-i18n="nav.viewProjects">View Projects</a>
     </div>
   </div>
 </nav>
@@ -188,15 +207,15 @@
     <div class="hero-blob hero-blob-2"></div>
     <div class="container">
       <div class="hero-content">
-        <div class="hero-eyebrow">Secure Transmission — Encrypted</div>
-        <h1 class="hero-title"><i class="bi bi-envelope-fill" style="margin-right:12px;color:var(--green)"></i>Contact</h1>
-        <p class="hero-sub">Send a message through a secure channel.</p>
+        <div class="hero-eyebrow" data-i18n="contact.hero.eyebrow">Secure Transmission — Encrypted</div>
+        <h1 class="hero-title"><i class="bi bi-envelope-fill" style="margin-right:12px;color:var(--green)"></i><span data-i18n="contact.hero.title">Contact</span></h1>
+        <p class="hero-sub" data-i18n="contact.hero.sub">Send a message through a secure channel.</p>
       </div>
     </div>
   </section>
 
   <div class="section-header">
-    <span class="section-eyebrow">Open Comms — Initialize Transmission</span>
+    <span class="section-eyebrow" data-i18n="contact.section.eyebrow">Open Comms — Initialize Transmission</span>
     <div class="section-line"></div>
   </div>
 
@@ -206,9 +225,9 @@
     <!-- FORM PANEL -->
     <div class="form-panel" style="position:relative;">
       <div id="transmit-overlay">
-        <div class="tx-label" id="tx-label">Initializing transmission...</div>
+        <div class="tx-label" id="tx-label" data-i18n="contact.tx.initializing">Initializing transmission...</div>
         <div class="tx-bar-wrap"><div class="tx-bar" id="tx-bar"></div></div>
-        <div class="tx-log" id="tx-log">Encrypting payload...</div>
+        <div class="tx-log" id="tx-log" data-i18n="contact.tx.encrypting">Encrypting payload...</div>
       </div>
       <div class="panel-chrome">
         <span class="chrome-dot" style="background:#ff5f57"></span>
@@ -217,8 +236,8 @@
         <span class="panel-chrome-title">contact@buda-hack-security ~ secure-msg</span>
       </div>
       <div class="panel-body">
-        <div class="section-eyebrow" style="margin-bottom:6px;">Send Message</div>
-        <div style="font-size:14px;color:var(--text-body);margin-bottom:20px;">Comment, suggestion, or report? Write to me.</div>
+        <div class="section-eyebrow" style="margin-bottom:6px;" data-i18n="contact.form.eyebrow">Send Message</div>
+        <div style="font-size:14px;color:var(--text-body);margin-bottom:20px;" data-i18n="contact.form.intro">Comment, suggestion, or report? Write to me.</div>
 
         <form id="contact-form" action="https://formsubmit.co/hackbuda5@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New message from Buda Hack Security">
@@ -229,37 +248,37 @@
           <!-- NAME -->
           <div class="field-group">
             <div class="field-label">
-              <span>Name</span>
+              <span data-i18n="contact.form.nameLabel">Name</span>
               <span class="field-status" id="name-status"></span>
             </div>
-            <input type="text" name="name" id="field-name" class="field-input" placeholder="Your name" required>
+            <input type="text" name="name" id="field-name" class="field-input" placeholder="Your name" data-i18n-placeholder="contact.form.namePlaceholder" required>
           </div>
 
           <!-- EMAIL -->
           <div class="field-group">
             <div class="field-label">
-              <span>Email</span>
+              <span data-i18n="contact.form.emailLabel">Email</span>
               <span class="field-status" id="email-status"></span>
             </div>
-            <input type="email" name="email" id="field-email" class="field-input" placeholder="user@mail.com" required>
+            <input type="email" name="email" id="field-email" class="field-input" placeholder="user@mail.com" data-i18n-placeholder="contact.form.emailPlaceholder" required>
           </div>
 
           <!-- MESSAGE -->
           <div class="field-group">
             <div class="field-label">
-              <span>Message</span>
+              <span data-i18n="contact.form.msgLabel">Message</span>
               <span class="field-status" id="msg-status"></span>
             </div>
-            <textarea name="message" id="field-msg" class="field-input" placeholder="Write your message..." required maxlength="1000"></textarea>
+            <textarea name="message" id="field-msg" class="field-input" placeholder="Write your message..." data-i18n-placeholder="contact.form.msgPlaceholder" required maxlength="1000"></textarea>
             <div class="char-counter ok" id="char-counter"><span id="char-count">0</span> / 1000</div>
           </div>
 
           <button type="submit" class="transmit-btn" id="submit-btn">
-            <i class="bi bi-send-fill"></i> Transmit Message
+            <i class="bi bi-send-fill"></i> <span data-i18n="contact.form.submit">Transmit Message</span>
             <div class="transmit-progress" id="transmit-progress"></div>
           </button>
         </form>
-        <a href="index.html" class="back-link">Back to home</a>
+        <a href="index.html" class="back-link" data-i18n="contact.back">Back to home</a>
       </div>
     </div>
 
@@ -268,16 +287,16 @@
 
       <!-- STATUS -->
       <div class="info-card">
-        <div class="info-card-chrome"><span class="info-card-title">Operator Status</span></div>
+        <div class="info-card-chrome"><span class="info-card-title" data-i18n="contact.sidebar.statusTitle">Operator Status</span></div>
         <div class="info-card-body">
           <div class="online-row">
             <div class="online-dot active"></div>
-            <span class="online-text">Status:</span>
-            <span class="online-val" style="color:var(--ok)">ONLINE</span>
+            <span class="online-text" data-i18n="contact.sidebar.statusLabel">Status:</span>
+            <span class="online-val" style="color:var(--ok)" data-i18n="contact.sidebar.online">ONLINE</span>
           </div>
           <div class="online-row">
             <div class="online-dot away"></div>
-            <span class="online-text">Response time:</span>
+            <span class="online-text" data-i18n="contact.sidebar.responseLabel">Response time:</span>
             <span class="online-val" style="color:var(--green)">24-48h</span>
           </div>
           <div style="height:1px;background:var(--border);margin:10px 0;"></div>
@@ -291,7 +310,7 @@
 
       <!-- CONTACT METHODS -->
       <div class="info-card">
-        <div class="info-card-chrome"><span class="info-card-title">Contact Channels</span></div>
+        <div class="info-card-chrome"><span class="info-card-title" data-i18n="contact.sidebar.channelsTitle">Contact Channels</span></div>
         <div class="info-card-body">
           <a href="https://github.com/buda-sys/buda-sys" target="_blank" class="contact-method">
             <div class="cm-icon" style="color:var(--text-hi)"><i class="bi bi-github"></i></div>
@@ -304,7 +323,7 @@
             <div class="cm-icon" style="color:#7289da;border-color:rgba(114,137,218,.3)"><i class="bi bi-discord"></i></div>
             <div class="cm-info">
               <span class="cm-platform">Discord</span>
-              <span class="cm-label" style="color:#7289da">Join Server</span>
+              <span class="cm-label" style="color:#7289da" data-i18n="contact.sidebar.joinServer">Join Server</span>
             </div>
           </a>
           <a href="https://tryhackme.com/p/budasys" target="_blank" class="contact-method">
@@ -326,12 +345,12 @@
 
       <!-- NOTE -->
       <div class="info-card">
-        <div class="info-card-chrome"><span class="info-card-title">System Note</span></div>
+        <div class="info-card-chrome"><span class="info-card-title" data-i18n="contact.sidebar.noteTitle">System Note</span></div>
         <div class="info-card-body">
           <div class="term-lines">
-            <span style="color:var(--ok)">$</span> Messages are processed through a secure channel.<br>
-            <span style="color:var(--ok)">$</span> Check <span style="color:var(--green)">SPAM</span> folder if expecting a reply.<br>
-            <span style="color:var(--ok)">$</span> For urgent matters use <span style="color:#7289da">Discord</span>.
+            <span style="color:var(--ok)">$</span> <span data-i18n="contact.note.line1">Messages are processed through a secure channel.</span><br>
+            <span style="color:var(--ok)">$</span> <span data-i18n-html="contact.note.line2">Check <span style="color:var(--green)">SPAM</span> folder if expecting a reply.</span><br>
+            <span style="color:var(--ok)">$</span> <span data-i18n-html="contact.note.line3">For urgent matters use <span style="color:#7289da">Discord</span>.</span>
           </div>
         </div>
       </div>
@@ -342,17 +361,58 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-    <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+    <div class="footer-tagline" data-i18n="contact.footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
     <div class="footer-social">
       <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
       <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-      <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-      <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+      <a href="contact.html" class="social-link" title="Contact" data-i18n-title="contact.footer.contactTitle"><i class="bi bi-envelope"></i></a>
+      <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="contact.footer.disclaimerTitle"><i class="bi bi-shield-check"></i></a>
     </div>
     <div class="footer-divider"></div>
-    <p class="footer-copy">© 2025 <span style="color:var(--green)">BUDA HACK SECURITY</span> · All rights reserved</p>
+    <p class="footer-copy">© 2025 <span style="color:var(--green)">BUDA HACK SECURITY</span> · <span data-i18n="contact.footer.rights">All rights reserved</span></p>
   </footer>
 </div>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "nav.viewProjects": "Ver Proyectos",
+  "contact.hero.eyebrow": "Transmisión Segura — Cifrada",
+  "contact.hero.title": "Contacto",
+  "contact.hero.sub": "Envía un mensaje a través de un canal seguro.",
+  "contact.section.eyebrow": "Comunicación Abierta — Iniciar Transmisión",
+  "contact.tx.initializing": "Inicializando transmisión...",
+  "contact.tx.encrypting": "Cifrando payload...",
+  "contact.form.eyebrow": "Enviar Mensaje",
+  "contact.form.intro": "¿Comentario, sugerencia o reporte? Escríbeme.",
+  "contact.form.nameLabel": "Nombre",
+  "contact.form.namePlaceholder": "Tu nombre",
+  "contact.form.emailLabel": "Correo",
+  "contact.form.emailPlaceholder": "usuario@correo.com",
+  "contact.form.msgLabel": "Mensaje",
+  "contact.form.msgPlaceholder": "Escribe tu mensaje...",
+  "contact.form.submit": "Transmitir Mensaje",
+  "contact.back": "Volver al inicio",
+  "contact.sidebar.statusTitle": "Estado del Operador",
+  "contact.sidebar.statusLabel": "Estado:",
+  "contact.sidebar.online": "EN LÍNEA",
+  "contact.sidebar.responseLabel": "Tiempo de respuesta:",
+  "contact.sidebar.channelsTitle": "Canales de Contacto",
+  "contact.sidebar.joinServer": "Unirse al Servidor",
+  "contact.sidebar.noteTitle": "Nota del Sistema",
+  "contact.note.line1": "Los mensajes se procesan a través de un canal seguro.",
+  "contact.note.line2": "Revisa la carpeta <span style=\"color:var(--green)\">SPAM</span> si esperas una respuesta.",
+  "contact.note.line3": "Para asuntos urgentes usa <span style=\"color:#7289da\">Discord</span>.",
+  "contact.footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "contact.footer.contactTitle": "Contacto",
+  "contact.footer.disclaimerTitle": "Aviso Legal",
+  "contact.footer.rights": "Todos los derechos reservados"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 // MATRIX TERMINAL

@@ -57,6 +57,21 @@
     .nav-cta:hover{opacity:.88;transform:translateY(-1px);color:#000!important;}
     @media(max-width:768px){.navbar{padding:0 16px;}}
 
+    .lang-switch {
+      display: flex; align-items: center; gap: 2px; margin: 0 4px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 100px; padding: 2px;
+    }
+    .lang-switch-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .5px;
+      color: #6b6b6b; background: transparent; border: none;
+      padding: 5px 11px; border-radius: 100px; cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+    .lang-switch-btn:hover { color: #ffffff; }
+    .lang-switch-btn.active { color: #000; background: #ffe600; }
+    @media (max-width: 991.98px) { .lang-switch { margin: 10px 0; } }
+
     .content{position:relative;z-index:10;padding-bottom:60px;}
 
     /* HERO */
@@ -154,10 +169,14 @@
       Buda<span class="brand-accent">Hack</span>
     </a>
     <div class="navbar-nav-wrap">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="about.html">About</a>
-      <a class="nav-link" href="gallery.html">Gallery</a>
-      <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+      <a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+        <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+      </div>
+      <a href="projects.html" class="nav-link nav-cta" data-i18n="nav.viewProjects">View Projects</a>
     </div>
   </div>
 </nav>
@@ -171,14 +190,14 @@
     <div class="hero-blob hero-blob-1"></div>
     <div class="hero-blob hero-blob-2"></div>
     <div class="hero-inner">
-      <div class="hero-eyebrow"><i class="bi bi-check-circle-fill"></i> Transmission Status — Success</div>
-      <h1 class="hero-title">Message <span class="hl-green">Sent</span></h1>
-      <p class="hero-sub">Secure transmission completed successfully</p>
+      <div class="hero-eyebrow"><i class="bi bi-check-circle-fill"></i> <span data-i18n="thanks.hero.eyebrow">Transmission Status — Success</span></div>
+      <h1 class="hero-title" data-i18n-html="thanks.hero.title">Message <span class="hl-green">Sent</span></h1>
+      <p class="hero-sub" data-i18n="thanks.hero.sub">Secure transmission completed successfully</p>
     </div>
   </section>
 
   <div class="section-header">
-    <span class="section-eyebrow">Tx Confirm — Delivery Acknowledged</span>
+    <span class="section-eyebrow" data-i18n="thanks.section.eyebrow">Tx Confirm — Delivery Acknowledged</span>
     <div class="section-line"></div>
   </div>
 
@@ -187,7 +206,7 @@
     <div class="status-panel">
       <div class="sp-chrome">
         <span class="sp-chrome-title">status@buda-hack-security ~ tx-confirm</span>
-        <span class="sp-chrome-badge">● DELIVERED</span>
+        <span class="sp-chrome-badge" data-i18n="thanks.status.badge">● DELIVERED</span>
       </div>
       <div class="sp-body">
 
@@ -196,8 +215,8 @@
           <img src="assets/img/success.gif" alt="Message sent">
         </div>
 
-        <div class="sp-msg-title">Message Received</div>
-        <p class="sp-msg-text">Thanks for reaching out. I'll review your message as soon as possible.</p>
+        <div class="sp-msg-title" data-i18n="thanks.msg.title">Message Received</div>
+        <p class="sp-msg-text" data-i18n="thanks.msg.text">Thanks for reaching out. I'll review your message as soon as possible.</p>
 
         <!-- TERMINAL TYPING -->
         <div class="terminal-box">
@@ -210,9 +229,9 @@
 
         <!-- COUNTDOWN -->
         <div class="countdown-box">
-          <span>Redirecting to home in</span>
+          <span data-i18n="thanks.countdown.prefix">Redirecting to home in</span>
           <span class="countdown-num" id="countdown-num">15</span>
-          <span>seconds</span>
+          <span data-i18n="thanks.countdown.suffix">seconds</span>
         </div>
         <div class="countdown-bar-wrap">
           <div class="countdown-bar" id="countdown-bar"></div>
@@ -220,29 +239,29 @@
 
         <!-- BUTTONS -->
         <div class="action-btns">
-          <a href="contact.html" class="btn-ghost"><i class="bi bi-arrow-left"></i> Send Another</a>
-          <a href="index.html"   class="btn-primary-custom"><i class="bi bi-house-door"></i> Back to Home</a>
+          <a href="contact.html" class="btn-ghost"><i class="bi bi-arrow-left"></i> <span data-i18n="thanks.btn.sendAnother">Send Another</span></a>
+          <a href="index.html"   class="btn-primary-custom"><i class="bi bi-house-door"></i> <span data-i18n="thanks.btn.backHome">Back to Home</span></a>
         </div>
 
         <!-- QUICK LINKS -->
         <div class="quick-links">
-          <div class="ql-title">Quick Access</div>
+          <div class="ql-title" data-i18n="thanks.quick.title">Quick Access</div>
           <div class="ql-grid">
             <a href="writeups.html" class="ql-item">
               <span class="ql-icon" style="color:var(--green)"><i class="bi bi-file-earmark-code"></i></span>
-              <span class="ql-label">CTF Write-ups</span>
+              <span class="ql-label" data-i18n="thanks.quick.writeups">CTF Write-ups</span>
             </a>
             <a href="about.html" class="ql-item">
               <span class="ql-icon" style="color:var(--cyan)"><i class="bi bi-person-fill"></i></span>
-              <span class="ql-label">About</span>
+              <span class="ql-label" data-i18n="thanks.quick.about">About</span>
             </a>
             <a href="gallery.html" class="ql-item">
               <span class="ql-icon" style="color:var(--purple)"><i class="bi bi-images"></i></span>
-              <span class="ql-label">Gallery</span>
+              <span class="ql-label" data-i18n="thanks.quick.gallery">Gallery</span>
             </a>
             <a href="malwarelabs.html" class="ql-item">
               <span class="ql-icon" style="color:var(--red)"><i class="bi bi-bug-fill"></i></span>
-              <span class="ql-label">Malware Labs</span>
+              <span class="ql-label" data-i18n="thanks.quick.malware">Malware Labs</span>
             </a>
             <a href="redteam.html" class="ql-item">
               <span class="ql-icon" style="color:var(--red)"><i class="bi bi-shield-fill-x"></i></span>
@@ -255,7 +274,7 @@
           </div>
         </div>
 
-        <div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-top:20px;letter-spacing:.3px;">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-top:20px;letter-spacing:.3px;" data-i18n-html="thanks.tip">
           <span style="color:var(--green)">$</span> tip: check <span style="color:var(--cyan)">SPAM/Promotions</span> folder if expecting a reply.
         </div>
 
@@ -266,17 +285,49 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-    <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+    <div class="footer-tagline" data-i18n="footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
     <div class="footer-social">
       <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
       <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-      <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-      <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+      <a href="contact.html" class="social-link" title="Contact" data-i18n-title="footer.contact"><i class="bi bi-envelope"></i></a>
+      <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="footer.disclaimer"><i class="bi bi-shield-check"></i></a>
     </div>
     <div class="footer-divider"></div>
-    <p class="footer-copy">© 2025 <span style="color:var(--green)">BUDA HACK SECURITY</span> · All rights reserved</p>
+    <p class="footer-copy">© 2025 <span style="color:var(--green)">BUDA HACK SECURITY</span> · <span data-i18n="footer.rights">All rights reserved</span></p>
   </footer>
 </div>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "nav.viewProjects": "Ver Proyectos",
+  "thanks.hero.eyebrow": "Estado de Transmisión — Éxito",
+  "thanks.hero.title": "Mensaje <span class=\"hl-green\">Enviado</span>",
+  "thanks.hero.sub": "Transmisión segura completada con éxito",
+  "thanks.section.eyebrow": "Confirmación de Envío — Entrega Reconocida",
+  "thanks.status.badge": "● ENTREGADO",
+  "thanks.msg.title": "Mensaje Recibido",
+  "thanks.msg.text": "Gracias por escribir. Revisaré tu mensaje lo antes posible.",
+  "thanks.countdown.prefix": "Redirigiendo al inicio en",
+  "thanks.countdown.suffix": "segundos",
+  "thanks.btn.sendAnother": "Enviar Otro",
+  "thanks.btn.backHome": "Volver al Inicio",
+  "thanks.quick.title": "Acceso Rápido",
+  "thanks.quick.writeups": "Write-Ups de CTF",
+  "thanks.quick.about": "Sobre Mí",
+  "thanks.quick.gallery": "Galería",
+  "thanks.quick.malware": "Laboratorios de Malware",
+  "thanks.tip": "<span style=\"color:var(--green)\">$</span> consejo: revisa la carpeta <span style=\"color:var(--cyan)\">SPAM/Promociones</span> si esperas una respuesta.",
+  "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "footer.contact": "Contacto",
+  "footer.disclaimer": "Aviso Legal",
+  "footer.rights": "Todos los derechos reservados"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 // MATRIX TERMINAL

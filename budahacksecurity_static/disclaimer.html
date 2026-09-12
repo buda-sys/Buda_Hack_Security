@@ -50,6 +50,22 @@
     .nav-cta:hover{opacity:.88;transform:translateY(-1px);color:#000!important;}
     @media(max-width:768px){.navbar{padding:0 16px;}}
 
+    /* LANGUAGE SWITCH */
+    .lang-switch {
+      display: flex; align-items: center; gap: 2px; margin: 0 4px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 100px; padding: 2px;
+    }
+    .lang-switch-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: .5px;
+      color: #6b6b6b; background: transparent; border: none;
+      padding: 5px 11px; border-radius: 100px; cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+    .lang-switch-btn:hover { color: #ffffff; }
+    .lang-switch-btn.active { color: #000; background: #ffe600; }
+    @media (max-width: 991.98px) { .lang-switch { margin: 10px 0; } }
+
     /* CONTENT */
     .content{position:relative;z-index:10;padding-bottom:60px;}
 
@@ -152,10 +168,14 @@
       Buda<span class="brand-accent">Hack</span>
     </a>
     <div class="navbar-nav-wrap">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="about.html">About</a>
-      <a class="nav-link" href="gallery.html">Gallery</a>
-      <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+      <a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+        <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+      </div>
+      <a href="projects.html" class="nav-link nav-cta" data-i18n="nav.viewProjects">View Projects</a>
     </div>
   </div>
 </nav>
@@ -169,40 +189,40 @@
     <div class="hero-blob hero-blob-1"></div>
     <div class="hero-blob hero-blob-2"></div>
     <div class="hero-inner">
-      <div class="hero-eyebrow">Legal Notice — Read Before Proceeding</div>
-      <h1 class="hero-title"><i class="bi bi-shield-lock-fill" style="margin-right:12px"></i>Legal <span class="hl-purple">Disclaimer</span></h1>
-      <p class="hero-sub">Responsible Use · Ethical Hacking Commitment</p>
+      <div class="hero-eyebrow" data-i18n="disclaimer.hero.eyebrow">Legal Notice — Read Before Proceeding</div>
+      <h1 class="hero-title" data-i18n-html="disclaimer.hero.title"><i class="bi bi-shield-lock-fill" style="margin-right:12px"></i>Legal <span class="hl-purple">Disclaimer</span></h1>
+      <p class="hero-sub" data-i18n="disclaimer.hero.sub">Responsible Use · Ethical Hacking Commitment</p>
     </div>
   </section>
 
   <!-- LEGAL CONTENT -->
   <div class="legal-wrap">
     <div class="section-header">
-      <span class="section-eyebrow">Terms of Use — Classified Document</span>
+      <span class="section-eyebrow" data-i18n="disclaimer.section.eyebrow">Terms of Use — Classified Document</span>
       <div class="section-line"></div>
     </div>
 
     <div class="legal-panel">
       <div class="legal-panel-head">
-        <span>Buda Hack Security — Legal Notice v1.0</span>
-        <span class="legal-badge">● Active</span>
+        <span data-i18n="disclaimer.panel.head">Buda Hack Security — Legal Notice v1.0</span>
+        <span class="legal-badge" data-i18n="disclaimer.panel.badge">● Active</span>
       </div>
       <div class="legal-panel-body">
 
-        <p class="legal-p lead">All content published on <strong>Buda Hack Security</strong> is provided strictly for <strong>educational</strong>, <strong>research</strong> and <strong>training</strong> purposes within legal and ethical boundaries.</p>
+        <p class="legal-p lead" data-i18n-html="disclaimer.lead">All content published on <strong>Buda Hack Security</strong> is provided strictly for <strong>educational</strong>, <strong>research</strong> and <strong>training</strong> purposes within legal and ethical boundaries.</p>
 
         <!-- EDUCATIONAL PURPOSE -->
         <div class="legal-section s-edu">
           <div class="legal-section-header">
             <div class="lsh-icon"><i class="bi bi-mortarboard-fill"></i></div>
-            <span class="lsh-text">Educational Purpose Only</span>
+            <span class="lsh-text" data-i18n="disclaimer.edu.title">Educational Purpose Only</span>
           </div>
-          <p class="legal-p">Techniques, tools, methodologies, and write-ups shared here are intended exclusively for use in:</p>
+          <p class="legal-p" data-i18n="disclaimer.edu.intro">Techniques, tools, methodologies, and write-ups shared here are intended exclusively for use in:</p>
           <ul class="legal-list">
-            <li>Personal learning environments and home labs</li>
-            <li>Capture The Flag (CTF) platforms — TryHackMe, Hack The Box, DockerLabs</li>
-            <li>Labs created and controlled by the user</li>
-            <li>Explicitly authorized and documented systems</li>
+            <li data-i18n="disclaimer.edu.li1">Personal learning environments and home labs</li>
+            <li data-i18n="disclaimer.edu.li2">Capture The Flag (CTF) platforms — TryHackMe, Hack The Box, DockerLabs</li>
+            <li data-i18n="disclaimer.edu.li3">Labs created and controlled by the user</li>
+            <li data-i18n="disclaimer.edu.li4">Explicitly authorized and documented systems</li>
           </ul>
         </div>
 
@@ -210,14 +230,14 @@
         <div class="legal-section s-no">
           <div class="legal-section-header">
             <div class="lsh-icon"><i class="bi bi-slash-circle-fill"></i></div>
-            <span class="lsh-text">No Illegal Use</span>
+            <span class="lsh-text" data-i18n="disclaimer.no.title">No Illegal Use</span>
           </div>
-          <p class="legal-p">You must <strong>NOT</strong> use any information from this website to:</p>
+          <p class="legal-p" data-i18n-html="disclaimer.no.intro">You must <strong>NOT</strong> use any information from this website to:</p>
           <ul class="legal-list">
-            <li>Attack systems without explicit written authorization</li>
-            <li>Access data or services unlawfully</li>
-            <li>Cause damage, disruption, or data loss to any system</li>
-            <li>Violate local, national, or international cybersecurity laws</li>
+            <li data-i18n="disclaimer.no.li1">Attack systems without explicit written authorization</li>
+            <li data-i18n="disclaimer.no.li2">Access data or services unlawfully</li>
+            <li data-i18n="disclaimer.no.li3">Cause damage, disruption, or data loss to any system</li>
+            <li data-i18n="disclaimer.no.li4">Violate local, national, or international cybersecurity laws</li>
           </ul>
         </div>
 
@@ -225,12 +245,12 @@
         <div class="legal-section s-warn">
           <div class="legal-section-header">
             <div class="lsh-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
-            <span class="lsh-text">Liability Disclaimer</span>
+            <span class="lsh-text" data-i18n="disclaimer.liability.title">Liability Disclaimer</span>
           </div>
-          <p class="legal-p">The author and owner of this website <strong>does not assume any responsibility</strong> for misuse, damage, or legal consequences resulting from the application of information published here.</p>
+          <p class="legal-p" data-i18n-html="disclaimer.liability.body">The author and owner of this website <strong>does not assume any responsibility</strong> for misuse, damage, or legal consequences resulting from the application of information published here.</p>
           <div class="notice-bar" role="alert">
             <i class="bi bi-exclamation-triangle-fill notice-icon"></i>
-            <div class="notice-text">You are <strong>solely responsible</strong> for how you apply the knowledge obtained from this site. Always act ethically, legally, and with proper authorization from the system owner.</div>
+            <div class="notice-text" data-i18n-html="disclaimer.liability.notice">You are <strong>solely responsible</strong> for how you apply the knowledge obtained from this site. Always act ethically, legally, and with proper authorization from the system owner.</div>
           </div>
         </div>
 
@@ -238,12 +258,12 @@
         <div class="legal-section s-eth">
           <div class="legal-section-header">
             <div class="lsh-icon"><i class="bi bi-check-circle-fill"></i></div>
-            <span class="lsh-text">Ethical Hacking Commitment</span>
+            <span class="lsh-text" data-i18n="disclaimer.ethics.title">Ethical Hacking Commitment</span>
           </div>
-          <p class="legal-p" style="margin-bottom:0">This website promotes <strong>ethical hacking</strong>, <strong>responsible disclosure</strong>, and continuous learning within the full boundaries of the law. All write-ups document challenges on authorized platforms only.</p>
+          <p class="legal-p" style="margin-bottom:0" data-i18n-html="disclaimer.ethics.body">This website promotes <strong>ethical hacking</strong>, <strong>responsible disclosure</strong>, and continuous learning within the full boundaries of the law. All write-ups document challenges on authorized platforms only.</p>
         </div>
 
-        <a href="index.html" class="btn-primary-custom"><i class="bi bi-arrow-left"></i> Return to Home</a>
+        <a href="index.html" class="btn-primary-custom" data-i18n-html="disclaimer.backHome"><i class="bi bi-arrow-left"></i> Return to Home</a>
 
       </div>
     </div>
@@ -252,17 +272,57 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-    <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+    <div class="footer-tagline" data-i18n="disclaimer.footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
     <div class="footer-social">
       <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
       <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-      <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-      <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+      <a href="contact.html" class="social-link" title="Contact" data-i18n-title="disclaimer.footer.contact"><i class="bi bi-envelope"></i></a>
+      <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="disclaimer.footer.disclaimer"><i class="bi bi-shield-check"></i></a>
     </div>
     <div class="footer-divider"></div>
-    <p class="footer-copy">© 2025 <span class="hl">BUDA HACK SECURITY</span> · All rights reserved</p>
+    <p class="footer-copy">© 2025 <span class="hl">BUDA HACK SECURITY</span> · <span data-i18n="disclaimer.footer.rights">All rights reserved</span></p>
   </footer>
 </div>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "nav.viewProjects": "Ver Proyectos",
+  "disclaimer.hero.eyebrow": "Aviso Legal — Leer Antes de Continuar",
+  "disclaimer.hero.title": "<i class=\"bi bi-shield-lock-fill\" style=\"margin-right:12px\"></i>Aviso <span class=\"hl-purple\">Legal</span>",
+  "disclaimer.hero.sub": "Uso Responsable · Compromiso con el Hacking Ético",
+  "disclaimer.section.eyebrow": "Términos de Uso — Documento Clasificado",
+  "disclaimer.panel.head": "Buda Hack Security — Aviso Legal v1.0",
+  "disclaimer.panel.badge": "● Activo",
+  "disclaimer.lead": "Todo el contenido publicado en <strong>Buda Hack Security</strong> se ofrece estrictamente con fines <strong>educativos</strong>, de <strong>investigación</strong> y de <strong>capacitación</strong>, dentro de límites legales y éticos.",
+  "disclaimer.edu.title": "Solo con Fines Educativos",
+  "disclaimer.edu.intro": "Las técnicas, herramientas, metodologías y write-ups compartidos aquí están destinados exclusivamente para su uso en:",
+  "disclaimer.edu.li1": "Entornos de aprendizaje personal y laboratorios caseros",
+  "disclaimer.edu.li2": "Plataformas de Capture The Flag (CTF) — TryHackMe, Hack The Box, DockerLabs",
+  "disclaimer.edu.li3": "Laboratorios creados y controlados por el propio usuario",
+  "disclaimer.edu.li4": "Sistemas explícitamente autorizados y documentados",
+  "disclaimer.no.title": "Uso Ilegal Prohibido",
+  "disclaimer.no.intro": "<strong>NO</strong> debes usar ninguna información de este sitio web para:",
+  "disclaimer.no.li1": "Atacar sistemas sin autorización explícita por escrito",
+  "disclaimer.no.li2": "Acceder a datos o servicios de forma ilícita",
+  "disclaimer.no.li3": "Causar daños, interrupciones o pérdida de datos en cualquier sistema",
+  "disclaimer.no.li4": "Violar leyes de ciberseguridad locales, nacionales o internacionales",
+  "disclaimer.liability.title": "Exención de Responsabilidad",
+  "disclaimer.liability.body": "El autor y propietario de este sitio web <strong>no asume responsabilidad alguna</strong> por el mal uso, los daños o las consecuencias legales derivadas de la aplicación de la información aquí publicada.",
+  "disclaimer.liability.notice": "Eres el <strong>único responsable</strong> de cómo aplicas el conocimiento obtenido en este sitio. Actúa siempre de forma ética, legal y con la debida autorización del propietario del sistema.",
+  "disclaimer.ethics.title": "Compromiso con el Hacking Ético",
+  "disclaimer.ethics.body": "Este sitio web promueve el <strong>hacking ético</strong>, la <strong>divulgación responsable</strong> y el aprendizaje continuo dentro de los límites de la ley. Todos los write-ups documentan retos únicamente en plataformas autorizadas.",
+  "disclaimer.backHome": "<i class=\"bi bi-arrow-left\"></i> Volver al Inicio",
+  "disclaimer.footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "disclaimer.footer.contact": "Contacto",
+  "disclaimer.footer.disclaimer": "Aviso Legal",
+  "disclaimer.footer.rights": "Todos los derechos reservados"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 // SCROLL BAR

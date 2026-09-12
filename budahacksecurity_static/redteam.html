@@ -78,6 +78,11 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .nav-cta{font-family:var(--sans);font-size:12px;font-weight:600;color:#000!important;background:var(--green);padding:7px 18px!important;border-radius:var(--r-sm);height:auto!important;margin-left:8px;transition:opacity .2s,transform .2s!important;}
 .nav-cta::after{display:none!important;}
 .nav-cta:hover{opacity:.88;transform:translateY(-1px)!important;color:#000!important;text-shadow:none!important;}
+.lang-switch{display:flex;align-items:center;gap:2px;margin:0 4px;background:rgba(255,255,255,.04);border:1px solid var(--border-hi);border-radius:100px;padding:2px;}
+.lang-switch-btn{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.5px;color:var(--text-muted);background:transparent;border:none;padding:5px 11px;border-radius:100px;cursor:pointer;transition:color .2s,background .2s;}
+.lang-switch-btn:hover{color:var(--text-hi);}
+.lang-switch-btn.active{color:#000;background:var(--green);}
+@media(max-width:991.98px){.lang-switch{margin:10px 0;}}
 
 .content-wrapper{position:relative;z-index:10;padding-bottom:80px;}
 
@@ -283,12 +288,16 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto gap-1 mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="redteam.html">Red Team</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="redteam.html" data-i18n="nav.redteam">Red Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
         </ul>
-        <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+          <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+        </div>
+        <a href="projects.html" class="nav-link nav-cta" data-i18n="nav.viewProjects">View Projects</a>
       </div>
     </div>
   </nav>
@@ -303,32 +312,32 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
           <div class="hero-content">
-            <div class="hero-eyebrow">Pentesting Challenges &amp; Mitigations</div>
-            <h1 class="hero-title"><span class="hl-purp">Red Team</span><br>Write-ups &amp; <span class="hl-cyan">Docs</span></h1>
-            <p class="hero-sub">Practical documentation for pentesting and Red Teams — guides, procedures, techniques and mitigations.</p>
+            <div class="hero-eyebrow" data-i18n="hero.eyebrow">Pentesting Challenges &amp; Mitigations</div>
+            <h1 class="hero-title"><span class="hl-purp" data-i18n="hero.redteam">Red Team</span><br><span data-i18n="hero.writeupsAnd">Write-ups &amp;</span> <span class="hl-cyan">Docs</span></h1>
+            <p class="hero-sub" data-i18n="hero.sub">Practical documentation for pentesting and Red Teams — guides, procedures, techniques and mitigations.</p>
             <div class="hero-stats-bar">
               <div class="hstat-cell" style="color:var(--purple)">
                 <span class="hstat-val" id="stat-total" style="color:var(--purple)">—</span>
-                <span class="hstat-label">Total</span>
+                <span class="hstat-label" data-i18n="hero.total">Total</span>
               </div>
               <div class="hstat-cell">
                 <span class="hstat-val" style="color:var(--red)" id="stat-redteam">—</span>
-                <span class="hstat-label">Red Team</span>
+                <span class="hstat-label" data-i18n="hero.redteam">Red Team</span>
               </div>
               <div class="hstat-cell">
                 <span class="hstat-val" style="color:var(--yellow)" id="stat-pentester">—</span>
-                <span class="hstat-label">Pentester</span>
+                <span class="hstat-label" data-i18n="hero.pentester">Pentester</span>
               </div>
               <div class="hstat-cell">
                 <span class="hstat-val" style="color:var(--green)" id="stat-mitigations">—</span>
-                <span class="hstat-label">Mitigations</span>
+                <span class="hstat-label" data-i18n="hero.mitigations">Mitigations</span>
               </div>
             </div>
             <div class="notice-bar" style="margin-top:20px">
               <i class="bi bi-info-circle-fill notice-icon"></i>
               <div>
-                <div class="notice-label">System Notice</div>
-                <p class="notice-text">All content is for <strong style="color:var(--text-hi)">educational and ethical</strong> purposes only. Not responsible for misuse of the information shared.</p>
+                <div class="notice-label" data-i18n="notice.label">System Notice</div>
+                <p class="notice-text" data-i18n-html="notice.text">All content is for <strong style="color:var(--text-hi)">educational and ethical</strong> purposes only. Not responsible for misuse of the information shared.</p>
               </div>
             </div>
           </div>
@@ -346,9 +355,9 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
               <div class="t-out">drwxr-xr-x &nbsp;mitigations/</div>
               <div>&nbsp;</div>
               <div><span class="t-prompt">operator@budahack:~# </span><span class="t-cmd">nmap -sV --script vuln target</span></div>
-              <div class="t-out"><span class="t-green">Starting Nmap 7.94</span></div>
-              <div class="t-out"><span class="t-cyan">Docs loaded:</span> <span id="term-count">--</span> write-ups</div>
-              <div class="t-out"><span class="t-purp">Stage:</span> Red Team Operations</div>
+              <div class="t-out"><span class="t-green" data-i18n="term.starting">Starting Nmap 7.94</span></div>
+              <div class="t-out"><span class="t-cyan" data-i18n="term.docsLoaded">Docs loaded:</span> <span id="term-count">--</span> <span data-i18n="term.writeupsWord">write-ups</span></div>
+              <div class="t-out"><span class="t-purp" data-i18n="term.stage">Stage:</span> <span data-i18n="term.stageVal">Red Team Operations</span></div>
               <div>&nbsp;</div>
               <div><span class="t-prompt">operator@budahack:~# </span><span class="t-cursor"></span></div>
             </div>
@@ -360,66 +369,111 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 
   <div class="container my-5">
     <div class="section-header reveal">
-      <span class="section-eyebrow">Available Missions</span>
+      <span class="section-eyebrow" data-i18n="section.missions">Available Missions</span>
       <div class="section-line"></div>
     </div>
     <div class="controls-wrap reveal reveal-d1">
       <div class="controls-header">
         <div class="filters" id="filter-pills">
-          <button class="pill active" data-filter="all"><i class="bi bi-collection"></i> All <span class="pill-count" id="cnt-all">0</span></button>
-          <button class="pill" data-filter="redteam"><i class="bi bi-shield-lock"></i> Red Team <span class="pill-count" id="cnt-redteam">0</span></button>
-          <button class="pill" data-filter="pentester"><i class="bi bi-terminal"></i> Pentester <span class="pill-count" id="cnt-pentester">0</span></button>
-          <button class="pill" data-filter="mitigations"><i class="bi bi-shield-check"></i> Mitigations <span class="pill-count" id="cnt-mitigations">0</span></button>
+          <button class="pill active" data-filter="all"><i class="bi bi-collection"></i> <span data-i18n="filter.all">All</span> <span class="pill-count" id="cnt-all">0</span></button>
+          <button class="pill" data-filter="redteam"><i class="bi bi-shield-lock"></i> <span data-i18n="hero.redteam">Red Team</span> <span class="pill-count" id="cnt-redteam">0</span></button>
+          <button class="pill" data-filter="pentester"><i class="bi bi-terminal"></i> <span data-i18n="hero.pentester">Pentester</span> <span class="pill-count" id="cnt-pentester">0</span></button>
+          <button class="pill" data-filter="mitigations"><i class="bi bi-shield-check"></i> <span data-i18n="hero.mitigations">Mitigations</span> <span class="pill-count" id="cnt-mitigations">0</span></button>
         </div>
         <div class="controls-right">
           <div class="sort-wrap">
-            <span class="sort-label">Sort:</span>
+            <span class="sort-label" data-i18n="sort.label">Sort:</span>
             <select class="sort-select" id="sortSelect">
-              <option value="default">Default</option>
-              <option value="date-desc">Date ↓</option>
-              <option value="date-asc">Date ↑</option>
-              <option value="diff-asc">Difficulty ↑</option>
-              <option value="diff-desc">Difficulty ↓</option>
-              <option value="name-asc">Name A–Z</option>
-              <option value="name-desc">Name Z–A</option>
+              <option value="default" data-i18n="sort.default">Default</option>
+              <option value="date-desc" data-i18n="sort.dateDesc">Date ↓</option>
+              <option value="date-asc" data-i18n="sort.dateAsc">Date ↑</option>
+              <option value="diff-asc" data-i18n="sort.diffAsc">Difficulty ↑</option>
+              <option value="diff-desc" data-i18n="sort.diffDesc">Difficulty ↓</option>
+              <option value="name-asc" data-i18n="sort.nameAsc">Name A–Z</option>
+              <option value="name-desc" data-i18n="sort.nameDesc">Name Z–A</option>
             </select>
           </div>
           <div class="view-toggle">
-            <button class="view-btn active" id="btn-grid" title="Grid"><i class="bi bi-grid-3x3-gap-fill"></i></button>
-            <button class="view-btn" id="btn-list" title="List"><i class="bi bi-list-ul"></i></button>
+            <button class="view-btn active" id="btn-grid" title="Grid" data-i18n-title="view.grid"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+            <button class="view-btn" id="btn-list" title="List" data-i18n-title="view.list"><i class="bi bi-list-ul"></i></button>
           </div>
         </div>
       </div>
       <div class="search-row">
         <i class="bi bi-search"></i>
-        <input id="searchInput" type="text" placeholder="Search write-ups… (e.g. privilege escalation, AD, CVE)">
+        <input id="searchInput" type="text" placeholder="Search write-ups… (e.g. privilege escalation, AD, CVE)" data-i18n-placeholder="search.placeholder">
         <span id="search-count"></span>
       </div>
     </div>
     <div id="cardsGrid"></div>
     <div id="emptyState">
       <i class="bi bi-exclamation-triangle"></i>
-      <p>No results found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
+      <p data-i18n-html="empty.msg">No results found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
     </div>
   </div>
 
   <footer class="footer text-center">
     <div class="container">
       <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-      <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+      <div class="footer-tagline" data-i18n="footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
       <div class="footer-social">
         <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
         <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-        <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-        <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+        <a href="contact.html" class="social-link" title="Contact" data-i18n-title="footer.contact"><i class="bi bi-envelope"></i></a>
+        <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="footer.disclaimer"><i class="bi bi-shield-check"></i></a>
       </div>
       <div class="footer-divider"></div>
-      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · All rights reserved</p>
+      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · <span data-i18n="footer.rights">All rights reserved</span></p>
     </div>
   </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.redteam": "Red Team",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "nav.viewProjects": "Ver Proyectos",
+  "hero.eyebrow": "Retos de Pentesting y Mitigaciones",
+  "hero.redteam": "Red Team",
+  "hero.writeupsAnd": "Write-ups y",
+  "hero.sub": "Documentación práctica de pentesting y Red Teams — guías, procedimientos, técnicas y mitigaciones.",
+  "hero.total": "Total",
+  "hero.pentester": "Pentester",
+  "hero.mitigations": "Mitigaciones",
+  "notice.label": "Aviso del Sistema",
+  "notice.text": "Todo el contenido tiene fines <strong style=\"color:var(--text-hi)\">educativos y éticos</strong> exclusivamente. No me hago responsable del mal uso de la información compartida.",
+  "term.starting": "Starting Nmap 7.94",
+  "term.docsLoaded": "Docs cargados:",
+  "term.writeupsWord": "write-ups",
+  "term.stage": "Etapa:",
+  "term.stageVal": "Operaciones de Red Team",
+  "section.missions": "Misiones Disponibles",
+  "filter.all": "Todos",
+  "sort.label": "Ordenar:",
+  "sort.default": "Predeterminado",
+  "sort.dateDesc": "Fecha ↓",
+  "sort.dateAsc": "Fecha ↑",
+  "sort.diffAsc": "Dificultad ↑",
+  "sort.diffDesc": "Dificultad ↓",
+  "sort.nameAsc": "Nombre A–Z",
+  "sort.nameDesc": "Nombre Z–A",
+  "view.grid": "Cuadrícula",
+  "view.list": "Lista",
+  "search.placeholder": "Buscar write-ups… (ej. escalada de privilegios, AD, CVE)",
+  "empty.msg": "No se encontraron resultados<br><span style=\"font-size:10px;color:var(--text-faint)\">Prueba un filtro o término de búsqueda diferente</span>",
+  "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "footer.contact": "Contacto",
+  "footer.disclaimer": "Aviso Legal",
+  "footer.rights": "Todos los derechos reservados"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
+
 <script>
 window.addEventListener('scroll',function(){var t=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-bar').style.width=(t>0?(scrollY/t)*100:0)+'%';},{passive:true});
 (function(){var sc=document.getElementById('star-canvas');if(!sc)return;var ctx=sc.getContext('2d');function resize(){sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;}resize();window.addEventListener('resize',resize);var stars=Array.from({length:80},function(){return{x:Math.random()*sc.width,y:Math.random()*sc.height,s:Math.random()>.88?1.5:.8,b:Math.random()*Math.PI*2,sp:Math.random()*.008+.003};});(function draw(){ctx.clearRect(0,0,sc.width,sc.height);stars.forEach(function(s){s.b+=s.sp;ctx.fillStyle='rgba(255,255,255,'+(.07+.3*Math.abs(Math.sin(s.b)))+')';ctx.fillRect(s.x,s.y,s.s,s.s);});requestAnimationFrame(draw);})();})();
@@ -472,15 +526,23 @@ document.addEventListener('DOMContentLoaded',async function(){
   function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function normalizeType(r){var t=(r||'').toLowerCase().trim();return t||'redteam';}
   function normalizeDiff(r){return(r||'').toLowerCase().trim()||'easy';}
-  function diffInfo(d){var m={easy:{label:'Easy',cls:'diff-easy',pct:25,color:'var(--green)'},medium:{label:'Medium',cls:'diff-medium',pct:55,color:'var(--yellow)'},hard:{label:'Hard',cls:'diff-hard',pct:80,color:'var(--red)'},insane:{label:'Insane',cls:'diff-insane',pct:100,color:'var(--purple)'}};return m[d]||m.easy;}
-  function typeInfo(t){var m={redteam:{label:'Red Team',icon:'bi-shield-lock',cls:'type-redteam'},pentester:{label:'Pentester',icon:'bi-terminal',cls:'type-pentester'},mitigations:{label:'Mitigations',icon:'bi-shield-check',cls:'type-mitigations'}};return m[t]||m.redteam;}
-  function resolveLink(it){var p=(it.link||'#').toString().trim();if(!p||p==='#')return'#';var lower=p.toLowerCase();if(lower.endsWith('.md')||lower.startsWith('uploads/')){var q=new URLSearchParams({file:p,title:it.title||'',category:it.type||'Red Team',difficulty:it.difficulty||'—',date:it.date||'—',back:'redteam.html'});return'ver.html?'+q.toString();}return p;}
+  function diffInfo(d,lang){var m={easy:{label:'Easy',label_es:'Fácil',cls:'diff-easy',pct:25,color:'var(--green)'},medium:{label:'Medium',label_es:'Media',cls:'diff-medium',pct:55,color:'var(--yellow)'},hard:{label:'Hard',label_es:'Difícil',cls:'diff-hard',pct:80,color:'var(--red)'},insane:{label:'Insane',label_es:'Extrema',cls:'diff-insane',pct:100,color:'var(--purple)'}};var r=m[d]||m.easy;r.text=(lang==='es'?r.label_es:r.label);return r;}
+  function typeInfo(t,lang){var m={redteam:{label:'Red Team',label_es:'Red Team',icon:'bi-shield-lock',cls:'type-redteam'},pentester:{label:'Pentester',label_es:'Pentester',icon:'bi-terminal',cls:'type-pentester'},mitigations:{label:'Mitigations',label_es:'Mitigaciones',icon:'bi-shield-check',cls:'type-mitigations'}};var r=m[t]||m.redteam;r.text=(lang==='es'?r.label_es:r.label);return r;}
+  function resolveLink(it,ti){var p=(it.link||'#').toString().trim();if(!p||p==='#')return'#';var lower=p.toLowerCase();if(lower.endsWith('.md')||lower.startsWith('uploads/')){var q=new URLSearchParams({file:p,title:it.title||'',category:ti.text||it.type||'Red Team',difficulty:it.difficulty||'—',date:it.date||'—',back:'redteam.html'});return'ver.html?'+q.toString();}return p;}
   function makeStars(n){var s='';for(var i=1;i<=5;i++)s+='<span class="star'+(i<=n?' on':'')+'">★</span>';return s;}
+  var cardText={
+    en:{rating:'Rating',attempts:'Attempts',difficulty:'Difficulty',open:'Open Write-up',mission:'Mission'},
+    es:{rating:'Calificación',attempts:'Intentos',difficulty:'Dificultad',open:'Abrir Write-up',mission:'Misión'}
+  };
 
   function makeCard(it,idx){
-    var type=normalizeType(it.type),diff=normalizeDiff(it.difficulty),di=diffInfo(diff),ti=typeInfo(type);
-    var title=esc(it.title||'Write-up'),desc=esc(it.description||''),dur=esc(it.duration||''),tools=esc(it.tools||'');
-    var thumb=esc(it.thumb||'assets/img/labs/spyware.png'),link=resolveLink(it),tags=(it.tags||'').toLowerCase();
+    var lang=(window.bhsGetLang&&window.bhsGetLang())||'en';
+    var ct=cardText[lang]||cardText.en;
+    var type=normalizeType(it.type),diff=normalizeDiff(it.difficulty),di=diffInfo(diff,lang),ti=typeInfo(type,lang);
+    var title=esc(it.title||'Write-up');
+    var descSrc=(lang==='es'&&it.description_es)?it.description_es:(it.description||'');
+    var desc=esc(descSrc),dur=esc(it.duration||''),tools=esc(it.tools||'');
+    var thumb=esc(it.thumb||'assets/img/labs/spyware.png'),link=resolveLink(it,ti),tags=(it.tags||'').toLowerCase();
     var rating=Math.floor(Math.random()*3)+3,attempts=Math.floor(Math.random()*80)+20;
     var tagList=(it.tags||it.tools||'').split(',').map(function(t){return t.trim();}).filter(Boolean).slice(0,4);
     var tagHTML=tagList.length?'<div class="card-tags">'+tagList.map(function(t){return'<span class="card-tag">'+esc(t)+'</span>';}).join('')+'</div>':'';
@@ -490,17 +552,17 @@ document.addEventListener('DOMContentLoaded',async function(){
     col.dataset.date=it.date||'0000-00-00';col.dataset.name=title.toLowerCase();
     col.dataset.search=(title+' '+desc+' '+tags).toLowerCase();
     col.innerHTML='<div class="neon-card">'
-      +'<div class="card-panel"><div class="panel-row"><span class="panel-label">Rating</span><div class="star-rating">'+makeStars(rating)+'</div></div><div class="panel-row"><span class="panel-label">Attempts</span><span class="panel-val">'+attempts+'</span></div></div>'
+      +'<div class="card-panel"><div class="panel-row"><span class="panel-label">'+ct.rating+'</span><div class="star-rating">'+makeStars(rating)+'</div></div><div class="panel-row"><span class="panel-label">'+ct.attempts+'</span><span class="panel-val">'+attempts+'</span></div></div>'
       +'<div class="card-thumb"><img src="'+thumb+'" alt="'+title+'" loading="lazy"><div class="card-thumb-overlay"></div>'
-      +'<span class="type-badge '+ti.cls+'"><i class="bi '+ti.icon+'"></i>'+ti.label+'</span>'
-      +'<span class="diff-badge '+di.cls+'">'+di.label+'</span>'
+      +'<span class="type-badge '+ti.cls+'"><i class="bi '+ti.icon+'"></i>'+ti.text+'</span>'
+      +'<span class="diff-badge '+di.cls+'">'+di.text+'</span>'
       +'</div>'
       +'<div class="card-body-inner"><div class="card-title">'+title+'</div><div class="card-desc">'+desc+'</div>'+tagHTML
-      +'<div class="diff-bar-wrap"><div class="diff-bar-label"><span>Difficulty</span><span style="color:'+di.color+'">'+di.label+'</span></div><div class="diff-track"><div class="diff-fill" style="width:'+di.pct+'%;background:'+di.color+'"></div></div></div>'
+      +'<div class="diff-bar-wrap"><div class="diff-bar-label"><span>'+ct.difficulty+'</span><span style="color:'+di.color+'">'+di.text+'</span></div><div class="diff-track"><div class="diff-fill" style="width:'+di.pct+'%;background:'+di.color+'"></div></div></div>'
       +(dur||tools?'<div class="card-meta">'+(dur?'<span><i class="bi bi-clock-history"></i>'+dur+'</span>':'')+(tools?'<span><i class="bi bi-tools"></i>'+tools+'</span>':'')+'</div>':'')
       +'</div>'
       +'<div class="card-divider"></div>'
-      +'<div class="card-actions"><a href="'+esc(link)+'" class="open-btn"><i class="bi bi-arrow-right-circle"></i> Open Write-up</a><span class="card-stage">Mission '+String(idx+1).padStart(2,'0')+'</span></div>'
+      +'<div class="card-actions"><a href="'+esc(link)+'" class="open-btn"><i class="bi bi-arrow-right-circle"></i> '+ct.open+'</a><span class="card-stage">'+ct.mission+' '+String(idx+1).padStart(2,'0')+'</span></div>'
     +'</div>';
     return col;
   }
@@ -522,14 +584,20 @@ document.addEventListener('DOMContentLoaded',async function(){
   if(missionEl)missionEl.textContent=String(counts.all).padStart(2,'0');
   if(termCount)termCount.textContent=counts.all;
 
-  var frag=document.createDocumentFragment();
-  items.forEach(function(it,i){frag.appendChild(makeCard(it,i));});
-  grid.appendChild(frag);
-  var cards=Array.from(grid.querySelectorAll('.lab-card'));
+  var cards=[];
+  function renderGrid(){
+    grid.innerHTML='';
+    var frag=document.createDocumentFragment();
+    items.forEach(function(it,i){frag.appendChild(makeCard(it,i));});
+    grid.appendChild(frag);
+    cards=Array.from(grid.querySelectorAll('.lab-card'));
+    sortCards();
+    applyFilters();
+  }
 
   function sortCards(){var val=sortSelect.value,sorted=cards.slice();if(val==='date-desc')sorted.sort(function(a,b){return b.dataset.date.localeCompare(a.dataset.date);});if(val==='date-asc')sorted.sort(function(a,b){return a.dataset.date.localeCompare(b.dataset.date);});if(val==='diff-asc')sorted.sort(function(a,b){return+a.dataset.diffn-+b.dataset.diffn;});if(val==='diff-desc')sorted.sort(function(a,b){return+b.dataset.diffn-+a.dataset.diffn;});if(val==='name-asc')sorted.sort(function(a,b){return a.dataset.name.localeCompare(b.dataset.name);});if(val==='name-desc')sorted.sort(function(a,b){return b.dataset.name.localeCompare(a.dataset.name);});sorted.forEach(function(c){grid.appendChild(c);});}
 
-  function applyFilters(){var q=(searchInput.value||'').trim().toLowerCase(),visible=0;cards.forEach(function(card){var show=(activeFilter==='all'||card.dataset.type===activeFilter)&&(!q||(card.dataset.search||'').includes(q));card.classList.toggle('hide',!show);if(show)visible++;});empty.style.display=visible===0?'block':'none';searchCount.textContent=q?visible+' results':'';}
+  function applyFilters(){var q=(searchInput.value||'').trim().toLowerCase(),visible=0,lang=(window.bhsGetLang&&window.bhsGetLang())||'en';cards.forEach(function(card){var show=(activeFilter==='all'||card.dataset.type===activeFilter)&&(!q||(card.dataset.search||'').includes(q));card.classList.toggle('hide',!show);if(show)visible++;});empty.style.display=visible===0?'block':'none';searchCount.textContent=q?visible+(lang==='es'?' resultados':' results'):'';}
 
   document.querySelectorAll('.pill[data-filter]').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.pill[data-filter]').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');activeFilter=(btn.dataset.filter||'all').toLowerCase();applyFilters();});});
   searchInput.addEventListener('input',applyFilters);
@@ -537,9 +605,8 @@ document.addEventListener('DOMContentLoaded',async function(){
   btnGrid.addEventListener('click',function(){grid.classList.remove('list-view');btnGrid.classList.add('active');btnList.classList.remove('active');});
   btnList.addEventListener('click',function(){grid.classList.add('list-view');btnList.classList.add('active');btnGrid.classList.remove('active');});
 
-  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&!e.target.classList.contains('hide'))e.target.style.animationPlayState='running';});},{threshold:.08});
-  cards.forEach(function(c){c.style.animationPlayState='paused';io.observe(c);});
-  applyFilters();
+  renderGrid();
+  document.addEventListener('bhs:langchange', renderGrid);
 });
 </script>
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="krav0" data-description="Apoya a Buda Hack Security" data-message="Gracias por el apoyo ☕" data-color="#ffe600" data-position="Right" data-x_margin="18" data-y_margin="18"></script>

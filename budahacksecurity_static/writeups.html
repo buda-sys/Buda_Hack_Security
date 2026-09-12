@@ -78,6 +78,11 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .nav-cta{font-family:var(--sans);font-size:12px;font-weight:600;color:#000!important;background:var(--green);padding:7px 18px!important;border-radius:var(--r-sm);height:auto!important;margin-left:8px;transition:opacity .2s,transform .2s!important;}
 .nav-cta::after{display:none!important;}
 .nav-cta:hover{opacity:.88;transform:translateY(-1px)!important;color:#000!important;text-shadow:none!important;}
+.lang-switch{display:flex;align-items:center;gap:2px;margin:0 4px;background:rgba(255,255,255,.04);border:1px solid var(--border-hi);border-radius:100px;padding:2px;}
+.lang-switch-btn{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.5px;color:var(--text-muted);background:transparent;border:none;padding:5px 11px;border-radius:100px;cursor:pointer;transition:color .2s,background .2s;}
+.lang-switch-btn:hover{color:var(--text-hi);}
+.lang-switch-btn.active{color:#000;background:var(--green);}
+@media(max-width:991.98px){.lang-switch{margin:10px 0;}}
 
 .content-wrapper{position:relative;z-index:10;padding-bottom:80px;}
 
@@ -258,12 +263,16 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto gap-1 mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="writeups.html">Write-ups</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav.home">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="writeups.html" data-i18n="nav.writeups">Write-ups</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" data-i18n="nav.about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html" data-i18n="nav.gallery">Gallery</a></li>
         </ul>
-        <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-switch-btn" data-lang-btn="en" onclick="bhsSetLang('en')">EN</button>
+          <button type="button" class="lang-switch-btn" data-lang-btn="es" onclick="bhsSetLang('es')">ES</button>
+        </div>
+        <a href="projects.html" class="nav-link nav-cta" data-i18n="nav.viewProjects">View Projects</a>
       </div>
     </div>
   </nav>
@@ -278,13 +287,13 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
           <div class="hero-content">
-            <div class="hero-eyebrow">Technical Reports &amp; Walkthroughs</div>
-            <h1 class="hero-title">CTF <span class="hl-cyan">Write-ups</span><br>&amp; <span class="hl-green">Solutions</span></h1>
-            <p class="hero-sub">Machine walkthroughs from TryHackMe, Hack The Box, DockerLabs and more — with step-by-step solutions.</p>
+            <div class="hero-eyebrow" data-i18n="hero.eyebrow">Technical Reports &amp; Walkthroughs</div>
+            <h1 class="hero-title"><span data-i18n="hero.ctf">CTF</span> <span class="hl-cyan" data-i18n="hero.writeups">Write-ups</span><br><span data-i18n="hero.and">&amp;</span> <span class="hl-green">Solutions</span></h1>
+            <p class="hero-sub" data-i18n="hero.sub">Machine walkthroughs from TryHackMe, Hack The Box, DockerLabs and more — with step-by-step solutions.</p>
             <div class="hero-stats-bar" style="margin-top:28px">
               <div class="hstat-cell" style="color:var(--cyan)" data-filter-plat="all">
                 <span class="hstat-val" id="stat-total" style="color:var(--cyan)">—</span>
-                <span class="hstat-label">Total</span>
+                <span class="hstat-label" data-i18n="hero.total">Total</span>
               </div>
               <div class="hstat-cell" style="color:var(--green)" data-filter-plat="tryhackme">
                 <span class="hstat-val" style="color:var(--green)" id="stat-thm">—</span>
@@ -318,9 +327,9 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
               <div class="t-out">drwxr-xr-x &nbsp;dockerlabs/</div>
               <div>&nbsp;</div>
               <div><span class="t-prompt">hacker@budahack:~# </span><span class="t-cmd">cat summary.txt</span></div>
-              <div class="t-out"><span class="t-cyan">Loaded:</span> <span id="term-count">--</span> write-ups</div>
-              <div class="t-out"><span class="t-green">Status:</span> All systems go</div>
-              <div class="t-out"><span class="t-yellow">Mode:</span> Educational only</div>
+              <div class="t-out"><span class="t-cyan" data-i18n="term.loaded">Loaded:</span> <span id="term-count">--</span> <span data-i18n="term.writeupsWord">write-ups</span></div>
+              <div class="t-out"><span class="t-green" data-i18n="term.status">Status:</span> <span data-i18n="term.allGood">All systems go</span></div>
+              <div class="t-out"><span class="t-yellow" data-i18n="term.mode">Mode:</span> <span data-i18n="term.eduOnly">Educational only</span></div>
               <div>&nbsp;</div>
               <div><span class="t-prompt">hacker@budahack:~# </span><span class="t-cursor"></span></div>
             </div>
@@ -334,37 +343,37 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
   <div class="container my-5">
 
     <div class="section-header reveal">
-      <span class="section-eyebrow">Available Write-ups</span>
+      <span class="section-eyebrow" data-i18n="section.available">Available Write-ups</span>
       <div class="section-line"></div>
       <div class="view-toggle ms-auto">
-        <button class="view-btn active" id="btn-grid" title="Grid"><i class="bi bi-grid-3x3-gap-fill"></i></button>
-        <button class="view-btn" id="btn-list" title="List"><i class="bi bi-list-ul"></i></button>
+        <button class="view-btn active" id="btn-grid" title="Grid" data-i18n-title="view.grid"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+        <button class="view-btn" id="btn-list" title="List" data-i18n-title="view.list"><i class="bi bi-list-ul"></i></button>
       </div>
     </div>
 
     <!-- Controls -->
     <div class="controls-wrap reveal reveal-d1">
       <div class="controls-header">
-        <div class="filter-group-label"><i class="bi bi-hdd-network"></i> Platform</div>
+        <div class="filter-group-label"><i class="bi bi-hdd-network"></i> <span data-i18n="filter.platform">Platform</span></div>
         <div class="filters" id="platformFilters">
-          <button class="pill active" data-platform="all">All <span class="pill-count" id="cnt-all">0</span></button>
+          <button class="pill active" data-platform="all"><span data-i18n="filter.all">All</span> <span class="pill-count" id="cnt-all">0</span></button>
           <button class="pill" data-platform="tryhackme"><i class="bi bi-shield-fill"></i> TryHackMe <span class="pill-count" id="cnt-thm">0</span></button>
           <button class="pill" data-platform="hackthebox"><i class="bi bi-box"></i> HackTheBox <span class="pill-count" id="cnt-htb">0</span></button>
           <button class="pill" data-platform="dockerlabs"><i class="bi bi-diagram-3"></i> DockerLabs <span class="pill-count" id="cnt-docker">0</span></button>
           <button class="pill" data-platform="picoctf"><i class="bi bi-flag"></i> CTF <span class="pill-count" id="cnt-ctf">0</span></button>
         </div>
-        <div class="filter-group-label" style="margin-top:10px"><i class="bi bi-bar-chart"></i> Difficulty</div>
+        <div class="filter-group-label" style="margin-top:10px"><i class="bi bi-bar-chart"></i> <span data-i18n="filter.difficulty">Difficulty</span></div>
         <div class="filters" id="diffFilters">
-          <button class="pill active" data-diff="all">All</button>
-          <button class="pill diff-easy" data-diff="easy"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block"></span> Easy</button>
-          <button class="pill diff-medium" data-diff="medium"><span style="width:5px;height:5px;border-radius:50%;background:var(--yellow);display:inline-block"></span> Medium</button>
-          <button class="pill diff-hard" data-diff="hard"><span style="width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block"></span> Hard</button>
-          <button class="pill diff-crazy" data-diff="crazy"><span style="width:5px;height:5px;border-radius:50%;background:var(--purple);display:inline-block"></span> Insane</button>
+          <button class="pill active" data-diff="all"><span data-i18n="filter.all">All</span></button>
+          <button class="pill diff-easy" data-diff="easy"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block"></span> <span data-i18n="diff.easy">Easy</span></button>
+          <button class="pill diff-medium" data-diff="medium"><span style="width:5px;height:5px;border-radius:50%;background:var(--yellow);display:inline-block"></span> <span data-i18n="diff.medium">Medium</span></button>
+          <button class="pill diff-hard" data-diff="hard"><span style="width:5px;height:5px;border-radius:50%;background:var(--red);display:inline-block"></span> <span data-i18n="diff.hard">Hard</span></button>
+          <button class="pill diff-crazy" data-diff="crazy"><span style="width:5px;height:5px;border-radius:50%;background:var(--purple);display:inline-block"></span> <span data-i18n="diff.insane">Insane</span></button>
         </div>
       </div>
       <div class="search-row">
         <i class="bi bi-search"></i>
-        <input id="searchInput" type="text" placeholder="Search write-ups… (e.g. privilege escalation, CVE, SQLi)">
+        <input id="searchInput" type="text" placeholder="Search write-ups… (e.g. privilege escalation, CVE, SQLi)" data-i18n-placeholder="search.placeholder">
         <span id="search-count"></span>
       </div>
     </div>
@@ -372,7 +381,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
     <div id="cardsGrid"></div>
     <div id="emptyMsg">
       <i class="bi bi-exclamation-triangle"></i>
-      <p>No write-ups found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
+      <p data-i18n-html="empty.msg">No write-ups found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
     </div>
 
   </div>
@@ -380,20 +389,61 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
   <footer class="footer text-center">
     <div class="container">
       <div class="footer-logo">Buda<span class="hl">Hack</span> Security</div>
-      <div class="footer-tagline">Pentest Explorations · Labs · Write-Ups</div>
+      <div class="footer-tagline" data-i18n="footer.tagline">Pentest Explorations · Labs · Write-Ups</div>
       <div class="footer-social">
         <a href="https://github.com/buda-sys/buda-sys" class="social-link" title="GitHub"><i class="bi bi-github"></i></a>
         <a href="https://discord.gg/mqXsQYN3" class="social-link" title="Discord"><i class="bi bi-discord"></i></a>
-        <a href="contact.html" class="social-link" title="Contact"><i class="bi bi-envelope"></i></a>
-        <a href="disclaimer.html" class="social-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+        <a href="contact.html" class="social-link" title="Contact" data-i18n-title="footer.contact"><i class="bi bi-envelope"></i></a>
+        <a href="disclaimer.html" class="social-link" title="Disclaimer" data-i18n-title="footer.disclaimer"><i class="bi bi-shield-check"></i></a>
       </div>
       <div class="footer-divider"></div>
-      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · All rights reserved</p>
+      <p class="footer-copy">© 2025 <span class="text-accent">BUDA HACK SECURITY</span> · <span data-i18n="footer.rights">All rights reserved</span></p>
     </div>
   </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ═══ i18n (EN/ES) ═══ -->
+<script>
+window.I18N_ES = {
+  "nav.home": "Inicio",
+  "nav.writeups": "Write-ups",
+  "nav.about": "Sobre Mí",
+  "nav.gallery": "Galería",
+  "nav.viewProjects": "Ver Proyectos",
+  "hero.eyebrow": "Informes Técnicos y Walkthroughs",
+  "hero.ctf": "CTF",
+  "hero.writeups": "Write-ups",
+  "hero.and": "y",
+  "hero.sub": "Walkthroughs de máquinas de TryHackMe, Hack The Box, DockerLabs y más — con soluciones paso a paso.",
+  "hero.total": "Total",
+  "term.loaded": "Cargados:",
+  "term.writeupsWord": "write-ups",
+  "term.status": "Estado:",
+  "term.allGood": "Todos los sistemas operativos",
+  "term.mode": "Modo:",
+  "term.eduOnly": "Solo educativo",
+  "section.available": "Write-ups Disponibles",
+  "view.grid": "Cuadrícula",
+  "view.list": "Lista",
+  "filter.platform": "Plataforma",
+  "filter.difficulty": "Dificultad",
+  "filter.all": "Todos",
+  "diff.easy": "Fácil",
+  "diff.medium": "Media",
+  "diff.hard": "Difícil",
+  "diff.insane": "Extrema",
+  "search.placeholder": "Buscar write-ups… (ej. escalada de privilegios, CVE, SQLi)",
+  "empty.msg": "No se encontraron write-ups<br><span style=\"font-size:10px;color:var(--text-faint)\">Prueba un filtro o término de búsqueda diferente</span>",
+  "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
+  "footer.contact": "Contacto",
+  "footer.disclaimer": "Aviso Legal",
+  "footer.rights": "Todos los derechos reservados"
+};
+</script>
+<script src="assets/js/i18n.js"></script>
+
 <script>
 window.addEventListener('scroll',function(){var t=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-bar').style.width=(t>0?(scrollY/t)*100:0)+'%';},{passive:true});
 (function(){var sc=document.getElementById('star-canvas');if(!sc)return;var ctx=sc.getContext('2d');function resize(){sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;}resize();window.addEventListener('resize',resize);var stars=Array.from({length:80},function(){return{x:Math.random()*sc.width,y:Math.random()*sc.height,s:Math.random()>.88?1.5:.8,b:Math.random()*Math.PI*2,sp:Math.random()*.008+.003};});(function draw(){ctx.clearRect(0,0,sc.width,sc.height);stars.forEach(function(s){s.b+=s.sp;ctx.fillStyle='rgba(255,255,255,'+(.07+.3*Math.abs(Math.sin(s.b)))+')';ctx.fillRect(s.x,s.y,s.s,s.s);});requestAnimationFrame(draw);})();})();
@@ -451,6 +501,7 @@ document.addEventListener('DOMContentLoaded',async function(){
   function diffSlug(d){var m={easy:'easy',medium:'medium',hard:'hard',insane:'crazy',crazy:'crazy','fácil':'easy',facil:'easy',medio:'medium','difícil':'hard',dificil:'hard',loco:'crazy'};return m[(d||'').toLowerCase().trim()]||'';}
   function platCls(p){var m={tryhackme:'plat-thm',hackthebox:'plat-htb',dockerlabs:'plat-docker',picoctf:'plat-picoctf'};return m[p]||'plat-other';}
   function platLabel(p){var m={tryhackme:'TryHackMe',hackthebox:'HackTheBox',dockerlabs:'DockerLabs',picoctf:'CTF'};return m[p]||'Write-up';}
+  function diffLabel(ds,raw,lang){var m={easy:{en:'Easy',es:'Fácil'},medium:{en:'Medium',es:'Media'},hard:{en:'Hard',es:'Difícil'},crazy:{en:'Insane',es:'Extrema'}};if(m[ds])return lang==='es'?m[ds].es:m[ds].en;return raw||ds;}
 
   var data=[];
   try{var res=await fetch('data/writeups.json',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);data=await res.json();}
@@ -482,44 +533,56 @@ document.addEventListener('DOMContentLoaded',async function(){
   });
 
   /* Render cards */
-  var frag=document.createDocumentFragment();
-  data.forEach(function(doc,idx){
-    var plat=platSlug(doc.category||''),ds=diffSlug(doc.difficulty||'');
-    var thumb=esc(doc.thumb||'assets/img/autothumbs/default.png'),title=esc(doc.title||'Untitled');
-    var desc=esc((doc.description||'').slice(0,155)),dateTxt=esc(doc.date||'');
-    var link=esc('ver.html?doc='+encodeURIComponent(doc.slug||''));
-    var item=document.createElement('div');
-    item.className='wu-item';item.style.animationDelay=(idx*0.04)+'s';
-    item.dataset.platform=plat;item.dataset.diff=ds;
-    item.dataset.search=(title+' '+(doc.description||'')+' '+(doc.tags||'')).toLowerCase();
-    item.innerHTML='<div class="neon-card">'
-      +'<div class="wu-thumb"><img src="'+thumb+'" alt="'+title+'" loading="lazy"><div class="wu-thumb-overlay"></div>'
-      +'<div class="thumb-badges"><span class="plat-badge '+platCls(plat)+'">'+platLabel(plat)+'</span></div>'
-      +(ds?'<span class="diff-badge '+ds+' diff-pos">'+esc(doc.difficulty||ds)+'</span>':'')
-      +'</div>'
-      +'<div class="card-body-inner">'
-      +(dateTxt?'<span class="card-date"><i class="bi bi-calendar3"></i>'+dateTxt+'</span>':'')
-      +'<div class="card-title">'+title+'</div>'
-      +'<div class="card-desc">'+(desc||'No description.')+'</div>'
-      +'</div>'
-      +'<div class="card-divider"></div>'
-      +'<div class="card-actions"><a href="'+link+'" class="open-btn"><i class="bi bi-arrow-right-circle"></i> View Write-up</a>'
-      +'<span class="card-slug">#'+(esc(doc.slug||String(idx+1).padStart(3,'0')))+'</span></div>'
-    +'</div>';
-    frag.appendChild(item);
-  });
-  grid.appendChild(frag);
-  var items=Array.from(grid.querySelectorAll('.wu-item'));
+  var cardTextWu={
+    en:{view:'View Write-up',noDesc:'No description.'},
+    es:{view:'Ver Write-up',noDesc:'Sin descripción.'}
+  };
+  var items=[];
+  function renderCards(){
+    var lang=(window.bhsGetLang&&window.bhsGetLang())||'en';
+    var ct=cardTextWu[lang]||cardTextWu.en;
+    grid.innerHTML='';
+    var frag=document.createDocumentFragment();
+    data.forEach(function(doc,idx){
+      var plat=platSlug(doc.category||''),ds=diffSlug(doc.difficulty||'');
+      var thumb=esc(doc.thumb||'assets/img/autothumbs/default.png'),title=esc(doc.title||'Untitled');
+      var descSrc=(lang==='es'&&doc.description_es)?doc.description_es:(doc.description||'');
+      var desc=esc(descSrc.slice(0,155)),dateTxt=esc(doc.date||'');
+      var link=esc('ver.html?doc='+encodeURIComponent(doc.slug||''));
+      var item=document.createElement('div');
+      item.className='wu-item';item.style.animationDelay=(idx*0.04)+'s';
+      item.dataset.platform=plat;item.dataset.diff=ds;
+      item.dataset.search=(title+' '+(doc.description||'')+' '+(doc.tags||'')).toLowerCase();
+      item.innerHTML='<div class="neon-card">'
+        +'<div class="wu-thumb"><img src="'+thumb+'" alt="'+title+'" loading="lazy"><div class="wu-thumb-overlay"></div>'
+        +'<div class="thumb-badges"><span class="plat-badge '+platCls(plat)+'">'+platLabel(plat)+'</span></div>'
+        +(ds?'<span class="diff-badge '+ds+' diff-pos">'+esc(diffLabel(ds,doc.difficulty,lang))+'</span>':'')
+        +'</div>'
+        +'<div class="card-body-inner">'
+        +(dateTxt?'<span class="card-date"><i class="bi bi-calendar3"></i>'+dateTxt+'</span>':'')
+        +'<div class="card-title">'+title+'</div>'
+        +'<div class="card-desc">'+(desc||ct.noDesc)+'</div>'
+        +'</div>'
+        +'<div class="card-divider"></div>'
+        +'<div class="card-actions"><a href="'+link+'" class="open-btn"><i class="bi bi-arrow-right-circle"></i> '+ct.view+'</a>'
+        +'<span class="card-slug">#'+(esc(doc.slug||String(idx+1).padStart(3,'0')))+'</span></div>'
+      +'</div>';
+      frag.appendChild(item);
+    });
+    grid.appendChild(frag);
+    items=Array.from(grid.querySelectorAll('.wu-item'));
+    applyFilters();
+  }
   var activePlat='all',activeDiff='all';
 
   function applyFilters(){
-    var q=(searchInput.value||'').trim().toLowerCase(),visible=0;
+    var q=(searchInput.value||'').trim().toLowerCase(),visible=0,lang=(window.bhsGetLang&&window.bhsGetLang())||'en';
     items.forEach(function(item){
       var show=(activePlat==='all'||item.dataset.platform===activePlat)&&(activeDiff==='all'||item.dataset.diff===activeDiff)&&(!q||(item.dataset.search||'').includes(q));
       item.classList.toggle('hide',!show);if(show)visible++;
     });
     emptyMsg.style.display=visible===0?'block':'none';
-    searchCount.textContent=q?visible+' results':'';
+    searchCount.textContent=q?visible+(lang==='es'?' resultados':' results'):'';
   }
 
   document.querySelectorAll('#platformFilters .pill[data-platform]').forEach(function(btn){
@@ -538,10 +601,8 @@ document.addEventListener('DOMContentLoaded',async function(){
   btnGrid.addEventListener('click',function(){grid.classList.remove('list-view');btnGrid.classList.add('active');btnList.classList.remove('active');});
   btnList.addEventListener('click',function(){grid.classList.add('list-view');btnList.classList.add('active');btnGrid.classList.remove('active');});
 
-  /* Card reveal */
-  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&!e.target.classList.contains('hide'))e.target.style.animationPlayState='running';});},{threshold:.08});
-  items.forEach(function(c){c.style.animationPlayState='paused';io.observe(c);});
-  applyFilters();
+  renderCards();
+  document.addEventListener('bhs:langchange', renderCards);
 });
 </script>
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="krav0" data-description="Apoya a Buda Hack Security" data-message="Gracias por el apoyo ☕" data-color="#ffe600" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
