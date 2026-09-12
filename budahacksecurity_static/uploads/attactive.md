@@ -334,8 +334,6 @@ This means this account is vulnerable to the **AS-REP Roasting** attack, because
 
 From this AS-REP, we can extract a hash in a format compatible with tools like Hashcat and attempt to crack the password offline.
 
- Here is a fully improved, clear, technical, and professional version, ideal for your report or write-up:
-
 ## 2.2 Password Cracking
 
 To proceed with cracking the hash obtained via AS-REP Roasting, we first download the dictionary provided by the lab, which contains a set of possible passwords used in this environment:

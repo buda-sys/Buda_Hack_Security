@@ -138,7 +138,7 @@ Luego lo ejecutamos:
 /var/backups|ba''sh${IFS}/tmp/x
 ```
 
-!<img src="/budahacksecurity/uploads/md_images/int/vault8.png" style="max-width:100%; border-radius:8px;">
+<img src="/budahacksecurity/uploads/md_images/int/vault8.png" style="max-width:100%; border-radius:8px;">
 
 Este payload está **ofuscado** para evadir los filtros:
 
@@ -206,9 +206,7 @@ Gq4@tX7#eK2&
 
 **Movimiento Lateral — vault**
 
-En la explicación del script, agregamos algo como esto:
-
-> "Antes de crear el script, revisamos la configuración de fail2ban para entender sus límites:"
+Antes de crear el script, revisamos la configuración de fail2ban para entender sus límites:
 
 ```bash
 cat /etc/fail2ban/jail.local

@@ -138,7 +138,7 @@ Then we execute it:
 /var/backups|ba''sh${IFS}/tmp/x
 ```
 
-!<img src="/budahacksecurity/uploads/md_images/int/vault8.png" style="max-width:100%; border-radius:8px;">
+<img src="/budahacksecurity/uploads/md_images/int/vault8.png" style="max-width:100%; border-radius:8px;">
 
 This payload is **obfuscated** to bypass the filters:
 
@@ -206,9 +206,7 @@ Gq4@tX7#eK2&
 
 **Lateral Movement — vault**
 
-In the script explanation, add something like this:
-
-> "Before creating the script, we review the fail2ban configuration to understand its limits:"
+Before creating the script, we review the fail2ban configuration to understand its limits:
 
 ```bash
 cat /etc/fail2ban/jail.local
@@ -315,7 +313,9 @@ We execute the binary:
 
 By executing the binary, elevates the privileges and we obtain a **root shell**.
 
+<img src="/budahacksecurity/uploads/md_images/int/vault15.png" style="max-width:100%; border-radius:8px;">
 
+The SUID binary loads our malicious library, `setuid(0)` elevates the privileges and we obtain a **root shell**.
 
 ---
 

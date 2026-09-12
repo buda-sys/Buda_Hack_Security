@@ -1,14 +1,3 @@
-Te lo dejo **igual que el anterior**:
-
-* Traducción al **inglés**
-* **Misma estructura**
-* **Sin resumir**
-* **Solo títulos con técnicas importantes**
-* **Todas las imágenes usando `<img>` con el mismo estilo**
-* Solo mejoré **redacción y ortografía**
-
----
-
 # Nmap Enumeration
 
 We begin with the port scanning phase using the `nmap` tool:

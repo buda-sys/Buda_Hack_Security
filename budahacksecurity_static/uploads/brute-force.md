@@ -1,7 +1,3 @@
-Aquí tienes **todo el contenido traducido al inglés**, manteniendo **estructura, comandos, bloques y respuestas exactamente iguales** (solo cambia el idioma).
-
----
-
 The first part of the skills assessment will require you to brute-force the target instance. Successfully finding the correct login will provide you with the username needed to begin **Skills Assessment Part 2**.
 
 The following wordlists may be useful during this engagement:
