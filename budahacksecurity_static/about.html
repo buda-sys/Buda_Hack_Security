@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUDA-SYS // OPERATOR DOSSIER</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon_ico/favicon.ico">
+<style>
+:root {
+  --bg:      #01040a;
+  --bg1:     #030812;
+  --bg2:     #050d1c;
+  --bg3:     #081226;
+  --y:       #ffe600;
+  --y2:      #ffee33;
+  --yd:      rgba(255,230,0,.10);
+  --yg:      rgba(255,230,0,.25);
+  --p:       #a855f7;
+  --pd:      rgba(168,85,247,.12);
+  --pg:      rgba(168,85,247,.3);
+  --c:       #00eaff;
+  --cd:      rgba(0,234,255,.10);
+  --ink:     #ffffff;
+  --ink2:    #b5b5b5;
+  --ink3:    #6b6b6b;
+  --bd:      rgba(255,255,255,.08);
+  --bd2:     rgba(255,255,255,.18);
+  --mono:    'JetBrains Mono', monospace;
+  --sans:    'Inter', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+::selection{background:var(--y);color:#000;}
+html{background:var(--bg);scroll-behavior:smooth;}
+body{font-family:var(--mono);background:var(--bg);color:var(--ink2);overflow-x:hidden;-webkit-font-smoothing:antialiased;font-size:13px;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--y);border-radius:2px;}
+
+/* ── SCANLINES ── */
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.06) 3px 4px);}
+
+/* ── KEYFRAMES ── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes glow-y{0%,100%{text-shadow:0 0 6px var(--y)}50%{text-shadow:0 0 18px var(--y),0 0 36px rgba(255,230,0,.4)}}
+@keyframes glitch{0%,95%,100%{transform:none;opacity:1}96%{transform:translateX(-3px);opacity:.8}97%{transform:translateX(3px) skewX(1deg);opacity:.9}98%{transform:translateX(-2px);opacity:.85}99%{transform:translateX(1px);opacity:1}}
+@keyframes scan-down{0%{top:-8%}100%{top:108%}}
+@keyframes pulse-border{0%,100%{border-color:rgba(255,230,0,.2)}50%{border-color:rgba(255,230,0,.55)}}
+@keyframes xp-fill{from{width:0}to{width:72%}}
+@keyframes fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes matrix-drop{from{transform:translateY(-100%)}to{transform:translateY(100vh)}}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+
+/* ══════════════════════════════════
+   HERO — player profile header
+══════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:220px;display:flex;align-items:center;
+  padding:40px 0;border-bottom:1px solid var(--bd);
+  background:var(--bg);
+}
+/* matrix canvas bg */
+#hero-matrix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.3;z-index:0;}
+/* scan line */
+.hero-scan{position:absolute;left:0;right:0;height:6%;background:linear-gradient(180deg,transparent,rgba(255,230,0,.04),transparent);animation:scan-down 4s linear infinite;pointer-events:none;z-index:1;}
+/* left accent line */
+.hero::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--y),transparent);z-index:2;}
+.hero-content{position:relative;z-index:2;}
+
+/* dossier tag */
+.dossier-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:8px;letter-spacing:3px;color:var(--y);
+  border:1px solid rgba(255,230,0,.2);
+  padding:4px 12px;border-radius:2px;
+  background:rgba(255,230,0,.04);
+  margin-bottom:16px;
+}
+.dossier-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--y);box-shadow:0 0 6px var(--y);animation:blink 1.8s step-end infinite;}
+
+.hero-handle{
+  font-size:clamp(2rem,5vw,3.8rem);
+  font-weight:700;color:var(--ink);
+  letter-spacing:-1px;line-height:1;
+  animation:glitch 8s infinite;
+}
+.hero-handle .y{color:var(--y);text-shadow:0 0 20px rgba(255,230,0,.5);}
+.hero-sub{font-size:10px;letter-spacing:3px;color:var(--ink2);margin-top:8px;}
+
+/* stat pills row */
+.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+.stat-pill{
+  display:flex;align-items:center;gap:6px;
+  font-size:9px;letter-spacing:1px;
+  padding:5px 10px;
+  border:1px solid var(--bd);
+  background:var(--bg2);
+}
+.stat-pill .sp-lbl{color:var(--ink3);}
+.stat-pill .sp-val{color:var(--ink2);}
+.stat-pill.y{border-color:rgba(255,230,0,.2);}
+.stat-pill.y .sp-val{color:var(--y);}
+.stat-pill.p{border-color:rgba(168,85,247,.2);}
+.stat-pill.p .sp-val{color:var(--p);}
+.stat-pill.c{border-color:rgba(0,234,255,.15);}
+.stat-pill.c .sp-val{color:var(--c);}
+
+/* avatar frame */
+.avatar-frame{
+  position:relative;
+  width:160px;height:160px;
+  flex-shrink:0;
+}
+.avatar-frame::before,.avatar-frame::after{
+  content:'';position:absolute;
+  width:20px;height:20px;
+  border-color:var(--y);border-style:solid;
+}
+.avatar-frame::before{top:0;left:0;border-width:2px 0 0 2px;}
+.avatar-frame::after{bottom:0;right:0;border-width:0 2px 2px 0;}
+.avatar-img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.3) contrast(1.1);
+  border:1px solid rgba(255,230,0,.15);
+}
+.avatar-scan{position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(255,230,0,.06),transparent);animation:scan-down 3s linear infinite;pointer-events:none;}
+.avatar-id{
+  position:absolute;bottom:-1px;left:0;right:0;
+  font-size:7px;letter-spacing:2px;color:var(--y);
+  background:rgba(0,0,0,.8);padding:3px 6px;
+  text-align:center;border-top:1px solid rgba(255,230,0,.15);
+}
+
+/* ══════════════════════════════════
+   PAGE GRID
+══════════════════════════════════ */
+.page-grid{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:1px;background:var(--bd);
+  min-height:calc(100vh - 280px);
+  align-items:stretch;
+}
+.sidebar{background:var(--bg1);padding:20px 16px;display:flex;flex-direction:column;gap:16px;align-self:stretch;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow-y:auto;}
+.main{background:var(--bg);padding:24px 24px 8px;display:flex;flex-direction:column;gap:20px;}
+
+/* ══════════════════════════════════
+   PANEL / BLOCK
+══════════════════════════════════ */
+.blk{
+  border:1px solid var(--bd);
+  background:var(--bg2);
+  animation:fade-up .5s ease both;
+}
+.blk-head{
+  padding:8px 14px;
+  background:var(--bg3);
+  border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.blk-title{font-size:9px;letter-spacing:2px;color:var(--ink2);display:flex;align-items:center;gap:7px;}
+.blk-title i{color:var(--y);font-size:11px;}
+.blk-badge{font-size:7px;letter-spacing:1.5px;padding:2px 7px;border:1px solid;}
+.blk-badge.active{color:var(--y);border-color:rgba(255,230,0,.3);animation:blink 2s step-end infinite;}
+.blk-badge.locked{color:var(--p);border-color:rgba(168,85,247,.3);}
+.blk-badge.done{color:var(--c);border-color:rgba(0,234,255,.2);}
+.blk-body{padding:14px;}
+
+/* ══════════════════════════════════
+   STATUS BOX
+══════════════════════════════════ */
+.status-line{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--bd);font-size:10px;}
+.status-line:last-child{border-bottom:none;}
+.sk{color:var(--ink3);}
+.sv{color:var(--ink2);}
+.sv.y{color:var(--y);}
+.sv.p{color:var(--p);}
+.sv.c{color:var(--c);}
+
+/* ══════════════════════════════════
+   CTF PANELS — professional
+══════════════════════════════════ */
+.ctf-block{border:1px solid var(--bd);padding:12px;margin-bottom:10px;position:relative;overflow:hidden;}
+.ctf-block::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;}
+.ctf-block.htb::before{background:var(--y);}
+.ctf-block.thm::before{background:var(--p);}
+.ctf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.ctf-name{font-size:10px;letter-spacing:2px;font-weight:700;}
+.ctf-name.htb{color:var(--y);}
+.ctf-name.thm{color:var(--p);}
+.ctf-tier{font-size:7px;letter-spacing:1px;padding:2px 7px;border:1px solid;}
+.ctf-tier.htb{color:var(--y);border-color:rgba(255,230,0,.25);}
+.ctf-tier.thm{color:var(--p);border-color:rgba(168,85,247,.25);}
+.ctf-stat{display:flex;justify-content:space-between;font-size:10px;padding:3px 0;}
+.ctf-stat .ck{color:var(--ink3);}
+.ctf-stat .cv{color:var(--ink2);}
+
+/* mini progress */
+.mini-bar{margin-top:8px;}
+.mini-bar-label{font-size:8px;color:var(--ink3);letter-spacing:1px;margin-bottom:3px;display:flex;justify-content:space-between;}
+.mini-bar-track{height:3px;background:var(--bg3);overflow:hidden;}
+.mini-bar-fill{height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.3,1);}
+
+/* ══════════════════════════════════
+   SKILLS
+══════════════════════════════════ */
+.skill-row{margin-bottom:10px;}
+.skill-meta{display:flex;justify-content:space-between;font-size:9px;margin-bottom:4px;}
+.skill-name{color:var(--ink2);}
+.skill-pct{font-weight:700;}
+.skill-track{height:3px;background:var(--bg3);overflow:hidden;position:relative;}
+.skill-fill{height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.3,1);}
+
+/* ══════════════════════════════════
+   TOOL TAGS
+══════════════════════════════════ */
+.tool-section{margin-bottom:12px;}
+.tool-cat{font-size:8px;letter-spacing:2px;color:var(--p);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.tool-cat::after{content:'';flex:1;height:1px;background:var(--pd);}
+.tool-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.tool-tag{
+  font-size:9px;color:var(--ink2);
+  border:1px solid var(--bd2);
+  padding:3px 8px;
+  background:var(--bg3);
+  transition:all .2s;cursor:default;
+}
+.tool-tag:hover{color:var(--y);border-color:rgba(255,230,0,.3);background:var(--yd);}
+
+/* ══════════════════════════════════
+   LAB LINKS
+══════════════════════════════════ */
+.lab-link{
+  display:flex;align-items:center;gap:8px;
+  text-decoration:none;color:var(--ink2);
+  border:1px solid var(--bd);
+  padding:8px 10px;margin-bottom:5px;
+  background:var(--bg3);
+  font-size:10px;letter-spacing:.5px;
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.lab-link::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:background .2s;}
+.lab-link:hover{color:var(--y);border-color:rgba(255,230,0,.25);background:var(--yd);}
+.lab-link:hover::before{background:var(--y);}
+.lab-link .lv{margin-left:auto;font-size:9px;color:var(--y);}
+
+/* ══════════════════════════════════
+   NEOFETCH
+══════════════════════════════════ */
+.neo{
+  background:var(--bg);border:1px solid var(--bd);
+  padding:12px;font-size:10px;
+}
+.neo-prompt{color:var(--y);margin-bottom:8px;font-size:11px;}
+.neo-prompt .at{color:var(--ink3);}
+.neo-prompt .m{color:var(--p);}
+.neo-row{display:flex;gap:6px;line-height:1.8;}
+.neo-key{color:var(--y);min-width:68px;font-size:9px;}
+.neo-sep{color:var(--ink3);}
+.neo-colors{display:flex;gap:3px;margin-top:10px;padding-top:8px;border-top:1px solid var(--bd);}
+.neo-swatch{width:16px;height:11px;}
+
+/* ══════════════════════════════════
+   MAIN CONTENT BLOCKS
+══════════════════════════════════ */
+/* section eyebrow */
+.sec-label{
+  font-size:9px;letter-spacing:3px;color:var(--y);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:12px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,230,0,.2),transparent);}
+
+/* about text */
+.about-text{
+  border-left:2px solid var(--y);
+  padding:14px 18px;
+  background:rgba(255,230,0,.03);
+  font-size:12px;line-height:1.9;color:var(--ink2);
+}
+.about-text .y{color:var(--y);}
+.about-text .p{color:var(--p);}
+
+/* proj card */
+.proj{
+  border:1px solid var(--bd);
+  background:var(--bg2);
+  margin-bottom:8px;
+  position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s;
+}
+.proj:hover{border-color:rgba(255,230,0,.25);transform:translateX(2px);}
+.proj::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:background .2s;}
+.proj:hover::before,.proj.active-proj::before{background:var(--y);}
+.proj-head{
+  padding:8px 14px;background:var(--bg3);
+  border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.proj-title{font-size:10px;letter-spacing:1px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.proj-id{font-size:8px;color:var(--y);letter-spacing:1px;}
+.proj-body{padding:12px 14px;}
+.proj-desc{font-size:11px;color:var(--ink2);line-height:1.75;}
+.proj-bar{height:2px;background:var(--bg3);margin-top:10px;overflow:hidden;}
+.proj-bar-fill{height:100%;width:0;transition:width 1.4s ease;}
+.proj-repo{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:9px;letter-spacing:1px;font-weight:600;
+  color:#000;background:var(--y);
+  padding:6px 14px;margin-top:10px;
+  text-decoration:none;transition:opacity .15s;
+}
+.proj-repo:hover{opacity:.85;color:#000;}
+
+/* cert placeholder */
+.cert-box{
+  border:1px solid var(--bd);padding:56px 24px;
+  text-align:center;background:var(--bg2);
+  position:relative;overflow:hidden;
+  min-height:240px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.cert-box::before{content:'ACCESS RESTRICTED';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-15deg);font-size:4.5rem;font-weight:700;color:rgba(168,85,247,.05);letter-spacing:6px;white-space:nowrap;pointer-events:none;}
+.cert-icon{font-size:2.8rem;color:rgba(168,85,247,.35);display:block;margin-bottom:16px;}
+.cert-title{font-size:17px;letter-spacing:6px;color:var(--p);animation:blink 2.2s step-end infinite;margin-bottom:10px;}
+.cert-sub{font-size:10px;letter-spacing:5px;color:rgba(168,85,247,.3);}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer{
+  background:var(--bg);border-top:1px solid var(--bd);
+  padding:36px 24px 48px;text-align:center;
+}
+.footer-name{font-size:15px;font-weight:700;letter-spacing:2px;color:var(--ink);margin-bottom:5px;}
+.footer-name .y{color:var(--y);}
+.footer-tag{font-size:8px;letter-spacing:3px;color:var(--ink3);margin-bottom:18px;}
+.footer-links{display:flex;justify-content:center;gap:6px;margin-bottom:20px;}
+.footer-link{
+  width:34px;height:34px;border:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink3);font-size:13px;text-decoration:none;
+  transition:all .2s;
+}
+.footer-link:hover{border-color:rgba(255,230,0,.3);color:var(--y);background:var(--yd);}
+.footer-copy{font-size:8px;letter-spacing:2px;color:var(--ink3);}
+.footer-copy .y{color:var(--y);}
+
+/* ══════════════════════════════════
+   REVEAL
+══════════════════════════════════ */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease;}
+.rv.in{opacity:1;transform:none;}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media(max-width:900px){
+  .page-grid{grid-template-columns:1fr;}
+  .hero-flex{flex-direction:column;gap:20px;}
+  .stat-row{flex-wrap:wrap;}
+}
+@media(max-width:600px){
+  .hud-seg.hide-m{display:none;}
+  #nav .nav-item .ni{display:none;}
+}
+
+  /* ── NAVBAR (mismo que index) ── */
+  :root {
+    --bg-base: #01040a;
+    --bg-surface: #030812;
+    --bg-raised: #050d1c;
+    --text-hi: #ffffff;
+    --text-body: #b5b5b5;
+    --text-muted: #6b6b6b;
+    --border: rgba(255,255,255,.08);
+    --border-hi: rgba(255,255,255,.18);
+    --border-green: rgba(255,230,0,.35);
+    --grotesk: 'Space Grotesk', sans-serif;
+    --r-sm: 6px;
+  }
+  .navbar {
+    position: sticky; top: 0; z-index: 900;
+    height: 60px; background: rgba(3,8,18,.88) !important;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(20px) saturate(1.5); padding: 0 32px !important;
+  }
+  .navbar-brand {
+    font-family: var(--grotesk); font-size: 16px; font-weight: 700;
+    color: #ffffff !important; display: flex; align-items: center; gap: 10px;
+  }
+  .navbar-logo {
+    width: 28px; height: 28px; border-radius: 6px; opacity: .9;
+    border: 1px solid rgba(255,230,0,.35);
+  }
+  .brand-accent { color: var(--y); }
+  .nav-link {
+    font-family: var(--sans); font-size: 13px; font-weight: 500;
+    color: #b5b5b5 !important; padding: 0 14px !important;
+    height: 60px; display: flex !important; align-items: center;
+    transition: color .2s; position: relative; letter-spacing: .3px;
+  }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: 0; left: 14px; right: 14px;
+    height: 2px; background: var(--y); border-radius: 2px 2px 0 0;
+    transform: scaleX(0); transition: transform .2s ease; box-shadow: 0 0 8px var(--y);
+  }
+  .nav-link:hover { color: #ffffff !important; }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .nav-link.active { color: var(--y) !important; }
+  .nav-link.active::after { transform: scaleX(1); }
+  .nav-cta {
+    font-family: var(--sans); font-size: 12px; font-weight: 600;
+    color: #000 !important; background: var(--y);
+    padding: 7px 18px !important; border-radius: 6px;
+    height: auto !important; margin-left: 8px;
+    transition: opacity .2s, transform .2s !important; letter-spacing: .3px;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { opacity: .88; transform: translateY(-1px) !important; color: #000 !important; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<div class="content-wrapper-nav">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/img/la.png" alt="Logo" class="navbar-logo">
+        Buda<span class="brand-accent">Hack</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="box-shadow:none">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-1 mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        </ul>
+        <a href="projects.html" class="nav-link nav-cta">View Projects</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <canvas id="hero-matrix"></canvas>
+  <div class="hero-scan"></div>
+  <div class="container">
+    <div class="hero-flex d-flex align-items-center gap-4">
+
+      <!-- avatar -->
+      <div class="avatar-frame rv">
+        <img src="assets/img/avatar.png" alt="Buda-sys" class="avatar-img" onerror="this.style.display='none'">
+        <div class="avatar-scan"></div>
+        <div class="avatar-id">ID: BUDA-SYS // OP-001</div>
+        <!-- corner TL -->
+        <div style="position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-top:2px solid var(--y);border-right:2px solid var(--y);"></div>
+      </div>
+
+      <!-- info -->
+      <div class="hero-content rv d1">
+        <div class="dossier-tag">OPERATOR DOSSIER — STAGE 02 — CLASSIFIED</div>
+        <div class="hero-handle">BUDA<span class="y">-SYS</span></div>
+        <div class="hero-sub">PENTESTER · RED TEAM · OFFENSIVE SECURITY · PANAMA</div>
+        <div class="stat-row">
+          <div class="stat-pill y"><span class="sp-lbl">CLASS</span><span class="sp-val">Pentester</span></div>
+          <div class="stat-pill p"><span class="sp-lbl">RANK</span><span class="sp-val">Hacker</span></div>
+          <div class="stat-pill c"><span class="sp-lbl">THM</span><span class="sp-val">TOP 2%</span></div>
+          <div class="stat-pill y"><span class="sp-lbl">HTB</span><span class="sp-val">#913</span></div>
+          <div class="stat-pill"><span class="sp-lbl">UTP</span><span class="sp-val">3rd Year</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAGE GRID ══ -->
+<div class="page-grid">
+
+  <!-- ════ SIDEBAR ════ -->
+  <aside class="sidebar">
+
+    <!-- Operator Stats -->
+    <div class="blk rv">
+      <div class="blk-head" style="background:rgba(255,230,0,0.06);border-bottom:1px solid rgba(255,230,0,0.2);">
+        <div class="blk-title" style="color:var(--y)"><i class="bi bi-person-badge-fill" style="color:var(--y)"></i> OPERATOR STATS</div>
+        <span class="blk-badge active">● ACTIVE</span>
+      </div>
+      <div class="blk-body" style="padding:10px;">
+        <div class="neo">
+          <div class="neo-prompt"><span style="color:var(--y)">buda-sys</span><span style="color:var(--ink3)">@</span><span style="color:var(--p)">ops</span> ~ $ whoami</div>
+          <div class="neo-row"><span class="neo-key">HANDLE</span><span class="neo-sep">│</span><span style="color:var(--y)">Buda-sys</span></div>
+          <div class="neo-row"><span class="neo-key">ROLE</span><span class="neo-sep">│</span><span style="color:var(--p)">Pentester</span></div>
+          <div class="neo-row"><span class="neo-key">STATUS</span><span class="neo-sep">│</span><span style="color:var(--y)">▶ ACTIVE</span></div>
+          <div class="neo-row"><span class="neo-key">UPTIME</span><span class="neo-sep">│</span><span style="color:var(--ink2)" id="uptime">--</span></div>
+          <div class="neo-row"><span class="neo-key">CONN</span><span class="neo-sep">│</span><span style="color:var(--c)">TOR // VPN</span></div>
+          <div class="neo-row"><span class="neo-key">LOC</span><span class="neo-sep">│</span><span style="color:#f472b6">Panama City</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HTB -->
+    <div class="blk rv d1">
+      <div class="blk-head" style="background:rgba(255,230,0,0.06);border-bottom:1px solid rgba(255,230,0,0.25);border-left:3px solid var(--y);">
+        <div class="blk-title" style="color:var(--y)"><i class="bi bi-box-fill" style="color:var(--y)"></i> HACK THE BOX</div>
+        <span class="blk-badge active" style="color:var(--y);border-color:rgba(255,230,0,.4);background:rgba(255,230,0,.08);">● SEASON X</span>
+      </div>
+      <div class="blk-body" style="padding:10px;">
+        <div class="neo">
+          <div class="neo-prompt"><span style="color:var(--y)">buda-sys</span><span style="color:var(--ink3)">@</span><span style="color:var(--p)">htb</span> ~ $ stats</div>
+          <div class="neo-row"><span class="neo-key">RANK</span><span class="neo-sep">│</span><span style="color:var(--y)">Hacker</span></div>
+          <div class="neo-row"><span class="neo-key">GLOBAL</span><span class="neo-sep">│</span><span style="color:var(--p)">#913</span></div>
+          <div class="neo-row"><span class="neo-key">SEASON</span><span class="neo-sep">│</span><span style="color:var(--c)">#6631</span></div>
+          <div class="neo-row"><span class="neo-key">FLAGS</span><span class="neo-sep">│</span><span style="color:var(--y)">32</span></div>
+          <div class="neo-row"><span class="neo-key">POINTS</span><span class="neo-sep">│</span><span style="color:#f472b6">19 pts</span></div>
+          <div class="neo-row"><span class="neo-key">S10 FLAGS</span><span class="neo-sep">│</span><span style="color:var(--ink2)">2 / 26</span></div>
+          <div class="mini-bar" style="margin-top:8px;">
+            <div class="mini-bar-label"><span>POINTS</span><span style="color:var(--y)">19</span></div>
+            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="14" style="background:linear-gradient(90deg,#15803d,#ffe600)"></div></div>
+          </div>
+          <div class="mini-bar">
+            <div class="mini-bar-label"><span>S10 FLAGS</span><span>2/26</span></div>
+            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="8" style="background:linear-gradient(90deg,#7f1d1d,#ef4444)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THM -->
+    <div class="blk rv d2">
+      <div class="blk-head" style="background:rgba(168,85,247,0.07);border-bottom:1px solid rgba(168,85,247,0.3);border-left:3px solid var(--p);">
+        <div class="blk-title" style="color:var(--p)"><i class="bi bi-lightning-charge-fill" style="color:var(--p)"></i> TRYHACKME</div>
+        <span class="blk-badge done" style="color:var(--p);border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.1);">● TOP 2%</span>
+      </div>
+      <div class="blk-body" style="padding:10px;">
+        <div class="neo">
+          <div class="neo-prompt"><span style="color:var(--p)">buda-sys</span><span style="color:var(--ink3)">@</span><span style="color:var(--p)">thm</span> ~ $ stats</div>
+          <div class="neo-row"><span class="neo-key">TITLE</span><span class="neo-sep">│</span><span style="color:var(--p)">[0xD][LEGEND]</span></div>
+          <div class="neo-row"><span class="neo-key">RANK</span><span class="neo-sep">│</span><span style="color:var(--c)">#27395</span></div>
+          <div class="neo-row"><span class="neo-key">BADGES</span><span class="neo-sep">│</span><span style="color:var(--p)">24</span></div>
+          <div class="neo-row"><span class="neo-key">ROOMS</span><span class="neo-sep">│</span><span style="color:var(--y)">186</span></div>
+          <div class="neo-row"><span class="neo-key">TOP</span><span class="neo-sep">│</span><span style="color:#f472b6">2%</span></div>
+          <div class="mini-bar" style="margin-top:8px;">
+            <div class="mini-bar-label"><span>ROOMS DONE</span><span style="color:var(--p)">74%</span></div>
+            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="74" style="background:linear-gradient(90deg,#5b21b6,#a78bfa)"></div></div>
+          </div>
+          <div class="mini-bar">
+            <div class="mini-bar-label"><span>BADGES</span><span>48%</span></div>
+            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="48" style="background:linear-gradient(90deg,#6d28d9,#c084fc)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="blk rv d1">
+      <div class="blk-head">
+        <div class="blk-title"><i class="bi bi-bar-chart-fill"></i> SKILLS</div>
+      </div>
+      <div class="blk-body">
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">LINUX / BASH</span><span class="skill-pct" style="color:var(--y)">55%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="55" style="background:linear-gradient(90deg,var(--y),#ffee33)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">PYTHON</span><span class="skill-pct" style="color:var(--p)">40%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="40" style="background:linear-gradient(90deg,#4c1d95,#a78bfa)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">PENTESTING</span><span class="skill-pct" style="color:var(--y)">62%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="62" style="background:linear-gradient(90deg,var(--y),#ffee33)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">NETWORKING</span><span class="skill-pct" style="color:var(--c)">35%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="35" style="background:linear-gradient(90deg,#0e7490,#22d3ee)"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span class="skill-name">RED TEAM</span><span class="skill-pct" style="color:var(--p)">20%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-w="20" style="background:linear-gradient(90deg,#4c1d95,#a78bfa)"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="blk rv d2">
+      <div class="blk-head">
+        <div class="blk-title"><i class="bi bi-tools"></i> ARSENAL</div>
+      </div>
+      <div class="blk-body">
+        <div class="tool-section">
+          <div class="tool-cat" style="color:var(--y);font-size:9px;letter-spacing:2px;font-weight:700;">◈ RECON</div>
+          <div class="tool-tags">
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Nmap</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">FFUF</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Burp Suite</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Subfinder</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Katana</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Amass</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Httpx</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Nuclei</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Feroxbuster</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Shodan</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">TheHarvester</span>
+            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Waybackurls</span>
+          </div>
+        </div>
+        <div class="tool-section">
+          <div class="tool-cat" style="color:#f472b6;font-size:9px;letter-spacing:2px;font-weight:700;">◈ EXPLOITATION</div>
+          <div class="tool-tags">
+            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Metasploit</span>
+            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">SQLMap</span>
+            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Hydra</span>
+            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">NetExec</span>
+            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Mimikatz</span>
+            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Kerbrute</span>
+            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Rubeus</span>
+          </div>
+        </div>
+        <div class="tool-section">
+          <div class="tool-cat" style="color:var(--p);font-size:9px;letter-spacing:2px;font-weight:700;">◈ POST-EXPLOIT</div>
+          <div class="tool-tags">
+            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">John / Hashcat</span>
+            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">LinPEAS</span>
+            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">WinPEAS</span>
+            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">BloodHound</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Labs -->
+    <div class="blk rv">
+      <div class="blk-head" style="background:linear-gradient(90deg,rgba(255,230,0,.05),rgba(168,85,247,.05));border-bottom:1px solid rgba(255,230,0,.15);">
+        <div class="blk-title"><i class="bi bi-broadcast" style="color:var(--y)"></i> <span style="color:var(--y)">TRAINING</span> <span style="color:var(--p)">GROUNDS</span></div>
+      </div>
+      <div class="blk-body" style="padding:10px;">
+        <a href="https://tryhackme.com/p/budasys" target="_blank" class="lab-link" style="border-color:rgba(168,85,247,.25);background:rgba(168,85,247,.05);">
+          <i class="bi bi-lightning-charge-fill" style="color:var(--p)"></i> TryHackMe
+          <span class="lv">buda-sys</span>
+        </a>
+        <a href="https://app.hackthebox.com/profile/budasys" target="_blank" class="lab-link" style="border-color:rgba(255,230,0,.25);background:rgba(255,230,0,.05);">
+          <i class="bi bi-box-fill" style="color:var(--y)"></i> Hack The Box
+          <span class="lv">buda-sys</span>
+        </a>
+        <a href="https://bugcrowd.com/h/buda-sys" target="_blank" class="lab-link" style="border-color:rgba(0,234,255,.2);background:rgba(0,234,255,.04);">
+          <i class="bi bi-bug-fill" style="color:var(--y)"></i> Bugcrowd
+          <span class="lv">buda-sys</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Neofetch -->
+    <div class="blk rv d1">
+      <div class="blk-head">
+        <div class="blk-title"><i class="bi bi-terminal-fill"></i> SYSTEM INFO</div>
+      </div>
+      <div class="blk-body" style="padding:10px;">
+        <div class="neo">
+          <div class="neo-prompt">
+            <span style="color:var(--y)">buda-sys</span><span class="at">@</span><span class="m">kali</span> ~ $ neofetch
+          </div>
+          <div class="neo-row"><span class="neo-key">OS</span><span class="neo-sep">│</span><span style="color:var(--p)">Kali Linux x86_64</span></div>
+          <div class="neo-row"><span class="neo-key">KERNEL</span><span class="neo-sep">│</span><span style="color:var(--y)">6.11.2-amd64</span></div>
+          <div class="neo-row"><span class="neo-key">SHELL</span><span class="neo-sep">│</span><span style="color:var(--y)">zsh 5.9</span></div>
+          <div class="neo-row"><span class="neo-key">TERMINAL</span><span class="neo-sep">│</span><span style="color:var(--y)">kitty</span></div>
+          <div class="neo-row"><span class="neo-key">DE</span><span class="neo-sep">│</span><span style="color:var(--p)">i3wm</span></div>
+          <div class="neo-row"><span class="neo-key">CPU</span><span class="neo-sep">│</span><span style="color:var(--y)">Intel i5 @ 2.40GHz</span></div>
+          <div class="neo-row"><span class="neo-key">MEMORY</span><span class="neo-sep">│</span><span style="color:var(--y)">6GB / 16GB</span></div>
+          <div class="neo-row"><span class="neo-key">TIME</span><span class="neo-sep">│</span><span style="color:var(--ink2)" id="neo-time">--:--:-- UTC</span></div>
+          <div class="neo-colors">
+            <div class="neo-swatch" style="background:var(--y)"></div>
+            <div class="neo-swatch" style="background:var(--c)"></div>
+            <div class="neo-swatch" style="background:var(--p)"></div>
+            <div class="neo-swatch" style="background:#c084fc"></div>
+            <div class="neo-swatch" style="background:#f472b6"></div>
+            <div class="neo-swatch" style="background:var(--ink)"></div>
+            <div class="neo-swatch" style="background:var(--ink3)"></div>
+            <div class="neo-swatch" style="background:var(--bg3)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ════ MAIN ════ -->
+  <main class="main">
+
+    <!-- Dossier -->
+    <div>
+      <div class="sec-label">OPERATOR DOSSIER</div>
+      <div class="about-text rv">
+        I am <span class="y">Buda-sys</span>, a pentester and cybersecurity undergraduate student at
+        <span class="p">Universidad Tecnológica de Panamá</span>, focused on red team operations.
+        Passionate about vulnerability research, offensive automation and building lab environments to
+        develop and test security tools. <span class="y">Buda Hack Security</span> is my personal space
+        to document explorations, write-ups and technical reflections on offensive security.
+      </div>
+    </div>
+
+    <!-- Current Projects -->
+    <div>
+      <div class="sec-label rv">ACTIVE OPERATIONS</div>
+      <div class="blk rv d1">
+        <div class="blk-head">
+          <div class="blk-title"><i class="bi bi-code-slash"></i> CURRENT PROJECTS</div>
+          <span class="blk-badge active">● ACTIVE</span>
+        </div>
+        <div class="blk-body">
+
+          <div class="proj active-proj rv">
+            <div class="proj-head">
+              <div class="proj-title" style="color:var(--y)">
+                <i class="bi bi-globe" style="color:var(--y)"></i> BUDA HACK SECURITY BLOG
+              </div>
+              <span class="proj-id">P-01</span>
+            </div>
+            <div class="proj-body">
+              <p class="proj-desc">Personal blog documenting write-ups, vulnerabilities and ethical hacking practices with a terminal-inspired design.</p>
+              <div class="proj-bar"><div class="proj-bar-fill" data-w="70" style="background:linear-gradient(90deg,var(--y),#ffee33)"></div></div>
+            </div>
+          </div>
+
+          <div class="proj rv d1">
+            <div class="proj-head">
+              <div class="proj-title" style="color:var(--p)">
+                <i class="bi bi-hdd-network" style="color:var(--p)"></i> KAYRAT
+              </div>
+              <span class="proj-id">P-02</span>
+            </div>
+            <div class="proj-body">
+              <p class="proj-desc">Educational RAT for Windows, designed for controlled lab environments to study persistence techniques.</p>
+              <div class="proj-bar"><div class="proj-bar-fill" data-w="45" style="background:linear-gradient(90deg,#4c1d95,#a78bfa)"></div></div>
+            </div>
+          </div>
+
+          <div class="proj rv d2">
+            <div class="proj-head">
+              <div class="proj-title" style="color:var(--c)">
+                <i class="bi bi-diagram-3" style="color:var(--c)"></i> FORCEWEB
+              </div>
+              <span class="proj-id">P-03</span>
+            </div>
+            <div class="proj-body">
+              <p class="proj-desc">Advanced web login brute forcer designed to test authentication systems using customizable POST requests and intelligent failure detection.</p>
+              <div class="proj-bar"><div class="proj-bar-fill" data-w="90" style="background:linear-gradient(90deg,#1e3a8a,#38bdf8)"></div></div>
+              <a href="https://github.com/buda-sys/forceweb" target="_blank" class="proj-repo">
+                <i class="bi bi-github"></i> VIEW REPOSITORY
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div>
+      <div class="sec-label rv">PROFESSIONAL CERTIFICATIONS</div>
+      <div class="blk rv d1">
+        <div class="blk-head">
+          <div class="blk-title"><i class="bi bi-award-fill"></i> CERTIFICATIONS</div>
+          <span class="blk-badge locked">● LOCKED</span>
+        </div>
+        <div class="blk-body" style="padding:0;">
+          <div class="cert-box" style="border:none;">
+            <i class="bi bi-hourglass-split cert-icon"></i>
+            <div class="cert-title">COMING SOON...</div>
+            <div class="cert-sub">ACCESS LOCKED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-name">Buda<span class="y">Hack</span> Security</div>
+  <div class="footer-tag">PENTEST EXPLORATIONS · LABS · WRITE-UPS</div>
+  <div class="footer-links">
+    <a href="https://github.com/buda-sys/buda-sys" class="footer-link" title="GitHub"><i class="bi bi-github"></i></a>
+    <a href="https://discord.gg/mqXsQYN3"          class="footer-link" title="Discord"><i class="bi bi-discord"></i></a>
+    <a href="contact.html"                          class="footer-link" title="Contact"><i class="bi bi-envelope"></i></a>
+    <a href="disclaimer.html"                       class="footer-link" title="Disclaimer"><i class="bi bi-shield-check"></i></a>
+  </div>
+  <div class="footer-copy">© 2025 <span class="y">BUDA HACK SECURITY</span> · ALL RIGHTS RESERVED</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ── MATRIX HERO ── */
+(function(){
+  var cv=document.getElementById('hero-matrix');if(!cv)return;
+  var ctx=cv.getContext('2d');
+  var g='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ⌬⌭⍙⍜⍟⍾⎊⎋⏣⏦⌀⍀⍁⌯⌰⌱⌴⌵⌶⌷⌸⌹⌺⌻⌼⌽⌾⌿⍃⍄⍅⍆⍇⍈⍉⍊⍋⍌⍍⍎⍏⍐01234ABCDEF';
+  var palette=[
+    { head:'rgba(255,230,0,0.9)',  trail:'rgba(255,200,0,0.32)'  },
+    { head:'rgba(168,85,247,0.9)', trail:'rgba(168,85,247,0.32)' },
+    { head:'rgba(0,234,255,0.9)',  trail:'rgba(0,234,255,0.3)'   },
+    { head:'rgba(244,114,182,0.9)',trail:'rgba(244,114,182,0.3)' }
+  ];
+  var cols,drops,colors;
+  function resize(){
+    cv.width=cv.offsetWidth||window.innerWidth;cv.height=cv.offsetHeight||220;
+    cols=Math.floor(cv.width/18);
+    drops=Array.from({length:cols},function(){return(Math.random()*-cv.height/18)|0;});
+    colors=Array.from({length:cols},function(){return palette[Math.random()*palette.length|0];});
+  }
+  resize();window.addEventListener('resize',resize);
+  setInterval(function(){
+    ctx.fillStyle='rgba(0,0,0,0.06)';ctx.fillRect(0,0,cv.width,cv.height);
+    for(var i=0;i<cols;i++){
+      var ch=g[Math.random()*g.length|0],y=drops[i]*18,c=colors[i];
+      ctx.fillStyle=c.head;ctx.font='bold 13px "JetBrains Mono",monospace';ctx.fillText(ch,i*18,y);
+      ctx.fillStyle=c.trail;ctx.font='12px "JetBrains Mono",monospace';
+      if(y-18>0)ctx.fillText(g[Math.random()*g.length|0],i*18,y-18);
+      if(drops[i]*18>cv.height&&Math.random()>.975){drops[i]=0;colors[i]=palette[Math.random()*palette.length|0];}
+      drops[i]++;
+    }
+  },45);
+})();
+
+/* ── HUD SCORE ── */
+(function(){
+  var sc=48920,el=document.getElementById('hud-score');
+  setInterval(function(){sc+=Math.floor(Math.random()*80+20);if(el)el.textContent=String(Math.min(sc,999999)).padStart(6,'0');},700);
+})();
+
+/* ── HUD SESSION TIMER ── */
+(function(){
+  var start=Date.now(),el=document.getElementById('hud-session');
+  setInterval(function(){
+    var s=Math.floor((Date.now()-start)/1000);
+    var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+    if(el)el.textContent=[h,m,sec].map(function(n){return String(n).padStart(2,'0');}).join(':');
+  },1000);
+})();
+
+/* ── UPTIME ── */
+(function(){
+  var BASE=7*24*3600+4*3600+22*60+11,start=Date.now();
+  function fmt(s){var d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60),sec=s%60;return d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';}
+  setInterval(function(){var el=document.getElementById('uptime');if(el)el.textContent=fmt(Math.floor((Date.now()-start)/1000)+BASE);},1000);
+})();
+
+/* ── CLOCK ── */
+(function(){
+  function tick(){var d=new Date(),p=function(n){return String(n).padStart(2,'0');},el=document.getElementById('neo-time');if(el)el.textContent=p(d.getUTCHours())+':'+p(d.getUTCMinutes())+':'+p(d.getUTCSeconds())+' UTC';}
+  tick();setInterval(tick,1000);
+})();
+
+/* ── BARS ── */
+setTimeout(function(){
+  document.querySelectorAll('.skill-fill,.mini-bar-fill,.proj-bar-fill').forEach(function(el){
+    el.style.width=(el.dataset.w||'0')+'%';
+  });
+},400);
+
+/* ── REVEAL ── */
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+</script>
+
+<script data-name="BMC-Widget" data-cfasync="false"
+  src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+  data-id="krav0" data-description="Apoya a Buda Hack Security"
+  data-message="Gracias por el apoyo ☕" data-color="#ffe600"
+  data-position="Right" data-x_margin="18" data-y_margin="18">
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
