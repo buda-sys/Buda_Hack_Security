@@ -4,6 +4,7 @@
     "title": "Digital Forensics | Evidence Acquisition & Analysis",
     "type": "forensics",
     "description": "Complete digital forensics workflow: RAM acquisition, disk imaging, rapid triage and memory analysis with Volatility3 and FTK Imager.",
+    "description_es": "Flujo completo de forense digital: adquisición de RAM, imagen de disco, triaje rápido y análisis de memoria con Volatility3 y FTK Imager.",
     "duration": "60–90 min",
     "tools": "Kali Linux, FTK Imager, Volatility3, Guymager, Velociraptor, LiME",
     "thumb": "assets/img/labs/forense.png",

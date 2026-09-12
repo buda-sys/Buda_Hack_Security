@@ -1,0 +1,83 @@
+
+**Nivel:** Medio
+
+**Categoría:** Criptografía
+
+### 1. Descripción del Reto
+
+Recibimos un mensaje cifrado. El módulo está construido con primos lo suficientemente grandes como para que factorizarlos no sea una opción, al menos no hoy. Veamos si podemos darle sentido a los números y revelar la flag. Descarga el mensaje
+
+```
+n = 386376273698621493303464281578577800913241420037523749740689251191626834661728606797079135683490399569535610983077162789945701685914505670949260831115348871112934310141724002468718062461380012185381101979184465706438417497121935544388728996558674331941918450859320488429870319416071086042947050532904337232713367496601794329984108885100435870305501964352947171384455413244567835672609901795526935939433307257666750867293411903758477024875838982752466758954972294019743743703080314027372450174301566069715691355858550012057582910861745512458555559008092690007119935596481566060068547928106796373301810194657232636333262353559342409181559826855896796274815543761080969972775811770457517141485085579473180857971449899988311847638423923174232062071821160925127045435670648781602951917910127559673487977318235783137713317782015306203685007113293060862923550204201996615886361308086115843201837808395160475490912402518878797792784126756166230366088622752671650575600426552846067238125861269938020014363163295845174957486210790024084820550360933912964157314371741254532689253108709952441581937478957506399997263982886286052356399162427616002569731831900502290281623628108680331546785529713252550535607953936304409918221799161450274091176263
+e = 20
+c = 640637430810406857500566702096274080123723748207686420381579475273059378076458958252646084522104121379647765184090310031680930194784521633906596392080006536717015167769872384003892043769501066336180246002918140657967387286628754967423432424340646270680815827102181180538191523822602754203251639310292509074764258470361192362596602819424227295188838843539602419593628734378881387238773996415874888485018026113499096600195258443920408381725179342927135200126403272581991194171190584620752520868678346998178035251134384552972307837244436646980440882223690128670605368587367306801637214420844094483615132548401305357420722727945198947271045632959634978821988836146980445842667625977221494728446927005410724818250861788957930250004614242458767767567224411817312989766181256455892433966400264046095387257086975640996977691201205917336879652796306957800575050367004669506403264549786269619267919784618254466270915214706083766251533119147115113809006753825675686446644287699596100804689130844525574932938877038017120516829937107559335912106997499576625102129926770002207474776895070149693640635903258898583748738270737773619792409935988249465150729426074001
+
+```
+### 2. Reconocimiento y Análisis
+
+Para resolver el reto, se realizaron los siguientes pasos de auditoría criptográfica:
+
+Extracción de Parámetros: Se extrajeron los valores de n, e y c del archivo fuente.
+
+Búsqueda del Módulo: Se usó la base de datos pública FactorDB para verificar si n ya había sido factorizado previamente.
+
+Resultado: Estado: Compuesto. El número se confirma como no primo, pero sus factores no están indexados.
+
+<img src="/budahacksecurity/uploads/md_images/crackp/crackP.png" style="max-width:100%; border-radius:8px; border: 1px solid #333;">
+
+Evaluación del Exponente: Un valor de e = 20 indica una alta vulnerabilidad a un ataque de raíz directa (Direct Root Attack).
+
+<p style="background-color: #1a1a1a; padding: 15px; border-left: 4px solid #00ff00; color: #e0e0e0; font-family: 'Courier New', monospace;">
+<strong>Lógica Técnica:</strong>
+
+
+En RSA, si el mensaje (m) elevado a la potencia (e) es menor que el módulo (n), el "desbordamiento" matemático nunca ocurre.
+
+
+
+Condición: <em>m<sup>e</sup> < n</em>
+
+
+Simplificado: <strong>c = m<sup>20</sup></strong>
+</p>
+
+### 3. Metodología de Explotación
+Dado que el mensaje elevado a la potencia 20 no superó el límite impuesto por el módulo n, el cifrado es simplemente una potencia matemática estándar. Podemos recuperar el mensaje simplemente revirtiendo la operación mediante la raíz 20 de c.
+
+Algoritmo de Resolución:
+
+
+Cálculo de la Raíz: Usar la función `gmpy2.iroot` para encontrar la raíz 20.
+
+Decodificación: Convertir el entero resultante nuevamente en una cadena legible.
+
+### 4. Implementación del Exploit
+
+```python
+import gmpy2
+from Crypto.Util.number import long_to_bytes
+
+c = 640637...001 # Full ciphertext
+e = 20
+
+m, exact = gmpy2.iroot(c, e)
+
+if exact:
+    print(f"Raiz exacta -> {m}")
+    try:
+        flag = long_to_bytes(int(m)).decode()
+        print(f"flag -> {flag}")
+    except:
+        print("Integer recovered but decoding failed.")
+else:
+    print("Attack failed: The root is not a perfect integer.")
+```
+
+<img src="/budahacksecurity/uploads/md_images/crackp/crackP2.png" style="max-width:100%; border-radius:8px; border: 1px solid #333;">
+
+### 5. Conclusión y Remediación
+Este reto demuestra que una longitud de clave masiva (módulo de 4096 bits) es inútil si los parámetros de cifrado se eligen de forma incorrecta.
+
+Mitigación Recomendada: Usar siempre el exponente estándar e = 65537. Esto garantiza que la potencia siempre supere el módulo, haciendo imposible el ataque de raíz.
+
+Implementación de Padding: RSA siempre debe incluir OAEP (Optimal Asymmetric Encryption Padding) para asegurar que el mensaje sea largo y aleatorizado antes de la operación de potencia.

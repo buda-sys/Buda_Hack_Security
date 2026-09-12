@@ -330,25 +330,46 @@
     enhanceVideos(container);
     renderMermaid(container);
     const rt = $("#read-time");
-    if (rt) rt.textContent = `${Math.max(1, Math.round(container.textContent.trim().split(/\s+/).length / 200))} MIN READ`;
+    if (rt) {
+      const mins = Math.max(1, Math.round(container.textContent.trim().split(/\s+/).length / 200));
+      const lang = (window.bhsGetLang && window.bhsGetLang()) || "en";
+      rt.textContent = lang === "es" ? `${mins} MIN DE LECTURA` : `${mins} MIN READ`;
+    }
   }
 
-  /* ── Init ── */
-  async function init() {
-    const mc = $("#markdown-container"); if (!mc) return;
-    setupMarked(); setupMermaid(); initProgress(); initBackToTop();
+  /* ── Bilingual markdown loading ── */
+  function esVariantPath(file) {
+    return file.replace(/\.md$/i, ".es.md");
+  }
 
-    const raw = await waitForMdFile();
-    if (!raw) { mc.innerHTML = `<p style="color:#ff2d78">No se detectó MD_FILE.</p>`; return; }
+  const mdCache = {}; /* lang -> raw text, or null if unavailable */
 
-    const file = normalizePath(raw);
-    let mdText = "";
+  async function fetchMdText(path) {
+    const res = await fetch(path, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status} — ${path}`);
+    return res.text();
+  }
+
+  async function getMdTextForLang(enFile, lang) {
+    if (lang === "es") {
+      if (mdCache.es === undefined) {
+        try { mdCache.es = await fetchMdText(esVariantPath(enFile)); }
+        catch (e) { mdCache.es = null; }
+      }
+      if (mdCache.es !== null) return mdCache.es;
+    }
+    if (mdCache.en === undefined) mdCache.en = await fetchMdText(enFile);
+    return mdCache.en;
+  }
+
+  let currentEnFile = null;
+
+  async function renderMd(mc, lang) {
+    let mdText;
     try {
-      const res = await fetch(file, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status} — ${file}`);
-      mdText = await res.text();
-    } catch(e) {
-      mc.innerHTML = `<div style="border:2px solid #ff2d78;padding:20px;font-family:monospace;color:#ff2d78"><b>Error cargando Markdown</b><br>${escapeHtml(e.message)}<br><small>Archivo: <code>${escapeHtml(file)}</code></small></div>`;
+      mdText = await getMdTextForLang(currentEnFile, lang);
+    } catch (e) {
+      mc.innerHTML = `<div style="border:2px solid #ff2d78;padding:20px;font-family:monospace;color:#ff2d78"><b>Error cargando Markdown</b><br>${escapeHtml(e.message)}<br><small>Archivo: <code>${escapeHtml(currentEnFile)}</code></small></div>`;
       return;
     }
 
@@ -359,11 +380,28 @@
     mc.innerHTML = html;
     postProcess(mc);
     buildIndex(mc);
+  }
+
+  /* ── Init ── */
+  async function init() {
+    const mc = $("#markdown-container"); if (!mc) return;
+    setupMarked(); setupMermaid(); initProgress(); initBackToTop();
+
+    const raw = await waitForMdFile();
+    if (!raw) { mc.innerHTML = `<p style="color:#ff2d78">No se detectó MD_FILE.</p>`; return; }
+
+    currentEnFile = normalizePath(raw);
+    const lang = (window.bhsGetLang && window.bhsGetLang()) || "en";
+    await renderMd(mc, lang);
 
     if (location.hash) {
       const t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(() => t.scrollIntoView({ behavior:"smooth", block:"start" }), 300);
     }
+
+    document.addEventListener("bhs:langchange", async (ev) => {
+      await renderMd(mc, ev.detail.lang);
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);
