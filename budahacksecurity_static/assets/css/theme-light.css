@@ -139,12 +139,13 @@ html[data-theme="light"] .code-block-wrap { box-shadow: 0 12px 40px rgba(15,23,4
 html[data-theme="light"] {
   background-color: #f7f7f4;
   background-image:
-    radial-gradient(900px 520px at 8% -8%, rgba(255,230,0,.28), transparent 62%),
-    radial-gradient(820px 560px at 96% -4%, rgba(139,92,246,.16), transparent 60%),
-    radial-gradient(900px 600px at 85% 115%, rgba(34,211,238,.12), transparent 60%),
+    radial-gradient(900px 560px at 6% -10%, rgba(255,222,0,.42), transparent 62%),
+    radial-gradient(860px 600px at 98% -6%, rgba(139,92,246,.26), transparent 60%),
+    radial-gradient(900px 640px at 88% 112%, rgba(34,211,238,.22), transparent 60%),
+    radial-gradient(700px 520px at -4% 104%, rgba(236,72,153,.12), transparent 60%),
     radial-gradient(ellipse 130% 100% at 50% 0%, transparent 50%, rgba(247,247,244,.85) 92%),
     radial-gradient(rgba(15,23,42,.13) 1px, transparent 1.4px);
-  background-size: auto, auto, auto, auto, 22px 22px;
+  background-size: auto, auto, auto, auto, auto, 22px 22px;
   background-attachment: fixed;
 }
 html[data-theme="light"] body {
@@ -157,10 +158,60 @@ html[data-theme="light"] ::selection { background: rgba(255,230,0,.55); color: #
 html[data-theme="light"] ::-webkit-scrollbar-track { background: var(--lt-bg); }
 html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #c3c9d2; }
 
-/* Animated backgrounds are painted for black; hide them in light mode */
-html[data-theme="light"] #hero-matrix,
-html[data-theme="light"] #star-canvas,
-html[data-theme="light"] .hero-blob { display: none !important; }
+/* ── Animated backgrounds, re-used in light mode ──
+   The canvases paint neon on black. invert + hue-rotate(180deg) turns the black
+   into white and keeps each hue (darker); multiply then drops the white, leaving
+   coloured glyphs/particles on the paper background. */
+html[data-theme="light"] #hero-matrix {
+  filter: invert(1) hue-rotate(180deg) saturate(1.6);
+  mix-blend-mode: multiply;
+  opacity: .3 !important;
+}
+html[data-theme="light"] #star-canvas {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+  opacity: .35 !important;
+}
+html[data-theme="light"] .hero-blob { mix-blend-mode: multiply; filter: blur(70px); }
+html[data-theme="light"] .hero-blob-1 { background: rgba(255,214,0,.55) !important; }
+html[data-theme="light"] .hero-blob-2 { background: rgba(139,92,246,.35) !important; }
+
+/* ── Highlighted words: vivid gradient ink with a soft neon halo ── */
+html[data-theme="light"] :is(.hl-green, .hl-purple, .hl-purp, .hl-cyan, .hl-red, .brand-accent, .page-title .hl) {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+html[data-theme="light"] :is(.hl-green, .brand-accent, .page-title .hl) {
+  background-image: linear-gradient(95deg, #9a6700 0%, #c27c00 45%, #c2410c 100%);
+  filter: drop-shadow(0 4px 14px rgba(245,158,11,.35));
+}
+html[data-theme="light"] :is(.hl-purple, .hl-purp) {
+  background-image: linear-gradient(95deg, #6d28d9 0%, #9333ea 50%, #db2777 100%);
+  filter: drop-shadow(0 4px 14px rgba(147,51,234,.30));
+}
+html[data-theme="light"] .hl-cyan {
+  background-image: linear-gradient(95deg, #0e7490 0%, #0369a1 55%, #4f46e5 100%);
+  filter: drop-shadow(0 4px 14px rgba(14,116,144,.30));
+}
+html[data-theme="light"] .hl-red {
+  background-image: linear-gradient(95deg, #b91c1c 0%, #db2777 100%);
+  filter: drop-shadow(0 4px 14px rgba(219,39,119,.28));
+}
+
+/* ── Neon-on-paper accents ── */
+html[data-theme="light"] :is(.btn-primary-custom, .btn-sub, .bhs-newsletter__submit, .transmit-btn) {
+  box-shadow: 0 8px 22px -6px rgba(245,180,0,.65), inset 0 -2px 0 rgba(0,0,0,.08);
+}
+html[data-theme="light"] :is(.btn-primary-custom, .btn-sub, .bhs-newsletter__submit, .transmit-btn):hover {
+  box-shadow: 0 12px 30px -6px rgba(245,180,0,.8), inset 0 -2px 0 rgba(0,0,0,.08);
+}
+html[data-theme="light"] :is(.hero-eyebrow, .page-eyebrow) {
+  background: linear-gradient(90deg, rgba(255,230,0,.35), rgba(255,255,255,.7)) !important;
+  box-shadow: 0 4px 16px -4px rgba(245,180,0,.45);
+}
+html[data-theme="light"] #scroll-bar { box-shadow: 0 0 10px rgba(245,158,11,.6); }
 
 /* Text glows look muddy on white */
 html[data-theme="light"] * { text-shadow: none !important; }
@@ -227,5 +278,6 @@ html[data-theme="light"] :is(.module-card, .neon-card, .bhs-entry__card, .bhs-ne
   box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -6px rgba(15,23,42,.08);
 }
 html[data-theme="light"] :is(.module-card, .neon-card, .lab-card, .doc-card, .proj-card, .card):hover {
-  box-shadow: 0 2px 4px rgba(15,23,42,.05), 0 18px 40px -10px rgba(15,23,42,.16);
+  border-color: rgba(245,180,0,.55) !important;
+  box-shadow: 0 0 0 1px rgba(245,180,0,.25), 0 18px 40px -10px rgba(245,158,11,.35), 0 10px 24px -12px rgba(139,92,246,.25);
 }
