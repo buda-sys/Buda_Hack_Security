@@ -11,6 +11,7 @@
   <link rel="icon" href="assets/img/favicon_ico/favicon.ico">
   <link rel="stylesheet" href="assets/css/updates.css">
   <script src="assets/js/updates.js" defer></script>
+  <link rel="alternate" type="application/rss+xml" title="Buda Hack Security — Updates" href="/rss.xml">
 <style>
 :root{
   --bg-base:#01040a;--bg-surface:#030812;--bg-raised:#050d1c;
@@ -63,6 +64,9 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .btn-sub{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#000;background:var(--green);padding:10px 20px;border-radius:var(--r-sm);text-decoration:none;transition:opacity .2s,transform .2s;}
 .btn-sub:hover{opacity:.9;transform:translateY(-1px);color:#000;}
 .btn-sub:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+.btn-rss{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--text-body);border:1px solid var(--border-hi);padding:10px 20px;border-radius:var(--r-sm);text-decoration:none;transition:color .2s,border-color .2s;}
+.btn-rss:hover{color:var(--text-hi);border-color:rgba(255,255,255,.3);}
+.btn-rss:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
 .section-eyebrow{display:block;font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:24px;}
 
 /* FOOTER */
@@ -115,6 +119,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
         <p class="page-sub" data-i18n="page.sub">New labs, write-ups, Red Team docs and site changes, newest first.</p>
         <div class="page-actions">
           <a href="#subscribe" class="btn-sub"><i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="page.subscribe">Get updates by email</span></a>
+          <a href="rss.xml" class="btn-rss"><i class="bi bi-rss" aria-hidden="true"></i> <span data-i18n="page.rss">RSS feed</span></a>
         </div>
       </div>
     </header>
@@ -130,6 +135,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
           <span class="bhs-newsletter__eyebrow"><i class="bi bi-envelope-paper" aria-hidden="true"></i> <span data-i18n="nl.eyebrow">Newsletter</span></span>
           <h2 id="bhs-nl-title" class="bhs-newsletter__title" data-i18n="nl.title">Stay up to date</h2>
           <p class="bhs-newsletter__text" data-i18n="nl.text">New labs, write-ups and Red Team docs, straight to your inbox.</p>
+          <p class="bhs-newsletter__alt"><i class="bi bi-rss" aria-hidden="true"></i> <span data-i18n="nl.rssPrefix">Prefer RSS?</span> <a href="rss.xml" data-i18n="nl.rssLink">Subscribe to the feed</a></p>
         </div>
         <form class="bhs-newsletter__form" data-bhs-newsletter action="/api/subscribe" method="post" novalidate>
           <div class="bhs-field">
@@ -184,6 +190,7 @@ window.I18N_ES = {
   "page.sub": "Nuevos labs, write-ups, documentos Red Team y cambios del sitio, de lo más reciente a lo más antiguo.",
   "page.listHeading": "Todas las novedades",
   "page.subscribe": "Recibir novedades por email",
+  "page.rss": "Feed RSS",
   "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
   "footer.contact": "Contacto",
   "footer.disclaimer": "Aviso Legal",

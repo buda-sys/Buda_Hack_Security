@@ -239,6 +239,7 @@
   color: var(--bhs-text);
 }
 .bhs-newsletter__alt {
+  margin: 0;
   display: inline-flex;
   align-items: center;
   gap: 6px;

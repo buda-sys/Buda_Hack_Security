@@ -5,3 +5,6 @@
 
 # Vercel CLI
 .vercel/
+
+# Generated at build time (scripts/build-rss.mjs)
+budahacksecurity_static/rss.xml
