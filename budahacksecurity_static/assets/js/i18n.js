@@ -30,6 +30,8 @@
   /* Strings shared by every page (nav, newsletter). Page dictionaries win on conflict. */
   var SHARED_ES = {
     'nav.updates': 'Novedades',
+    'nav.soon': 'Pronto',
+    'nav.soonTitle': 'Sección en construcción',
     'nl.eyebrow': 'Newsletter',
     'nl.title': 'Mantente al día',
     'nl.text': 'Nuevos labs, write-ups y documentos Red Team, directo a tu correo.',

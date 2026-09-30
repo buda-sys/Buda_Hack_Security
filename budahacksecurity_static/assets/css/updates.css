@@ -328,3 +328,24 @@
 @media (prefers-reduced-motion: reduce) {
   .bhs-newsletter__submit { transition: none; }
 }
+
+/* "View Projects" is under construction: shown but not clickable */
+.nav-cta.is-soon {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: not-allowed;
+  opacity: .6;
+  user-select: none;
+}
+.nav-cta.is-soon:hover { opacity: .6; transform: none !important; }
+.nav-soon {
+  font-family: var(--bhs-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 100px;
+  border: 1px solid rgba(0,0,0,.45);
+}
