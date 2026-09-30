@@ -269,6 +269,47 @@
     margin-bottom: 36px; line-height: 1.7;
   }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ════════════════════════════════════════
+     HERO BADGE — decorative "ACCESS GRANTED" (not interactive)
+  ════════════════════════════════════════ */
+  @property --hb-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  .hero-badge {
+    position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 22px;
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--text-hi);
+    border: 1.5px solid transparent; border-radius: var(--r-sm);
+    background:
+      linear-gradient(#050d1c, #050d1c) padding-box,
+      conic-gradient(from var(--hb-angle), #ffe600, #a855f7, #22d3ee, #ffe600) border-box;
+    box-shadow: 0 0 22px rgba(168,85,247,.28), 0 0 40px rgba(255,230,0,.14);
+    animation: hb-spin 4s linear infinite;
+    cursor: default; user-select: none;
+  }
+  .hero-badge::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.16) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: hb-shine 3.4s ease-in-out infinite;
+  }
+  .hb-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    background: #4ade80;
+    animation: hb-pulse 1.6s ease-out infinite;
+  }
+  .hb-label { color: var(--green); }
+  .hb-cursor { color: var(--green); animation: hb-blink 1s step-end infinite; }
+  @keyframes hb-spin  { to { --hb-angle: 360deg; } }
+  @keyframes hb-shine { 0%, 45% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+  @keyframes hb-pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
+  @keyframes hb-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-badge, .hero-badge::after, .hb-dot, .hb-cursor { animation: none; }
+  }
+  @media (max-width: 480px) { .hero-badge { justify-content: center; } }
   .btn-primary-custom {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--sans); font-size: 14px; font-weight: 600;
@@ -939,10 +980,11 @@
               Built for learning, shared with the community.
             </p>
             <div class="hero-actions">
-              <a href="writeups.html" class="btn-primary-custom">
-                <i class="bi bi-arrow-right-circle-fill"></i>
-                <span data-i18n="nav.viewProjects">View Projects</span>
-              </a>
+              <div class="hero-badge" aria-hidden="true">
+                <span class="hb-dot"></span>
+                <span class="hb-label" data-i18n="hero.badge">Access Granted</span>
+                <span class="hb-cursor">_</span>
+              </div>
               <a href="about.html" class="btn-ghost">
                 <i class="bi bi-person"></i>
                 <span data-i18n="hero.aboutMe">About Me</span>
@@ -1223,6 +1265,7 @@ window.I18N_ES = {
   "hero.welcome": "Bienvenido a",
   "hero.sub": "Exploraciones de pentesting, laboratorios de seguridad ofensiva y write-ups de CTF. Creado para aprender, compartido con la comunidad.",
   "hero.aboutMe": "Sobre Mí",
+  "hero.badge": "Acceso Concedido",
   "hero.accessLevel": "Nivel de Acceso",
   "hero.score": "Puntaje",
   "hero.activeModules": "Módulos Activos",
