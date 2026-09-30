@@ -27,7 +27,12 @@
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
   }
 
-  function dict() { return window.I18N_ES || {}; }
+  /* Strings shared by every page (nav, newsletter). Page dictionaries win on conflict. */
+  var SHARED_ES = {
+    'nav.updates': 'Novedades'
+  };
+
+  function dict() { return Object.assign({}, SHARED_ES, window.I18N_ES || {}); }
 
   function applyLang(lang) {
     var isEs = lang === 'es';

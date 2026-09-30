@@ -16,8 +16,10 @@
   var DISMISS_KEY = 'bhs-banner-dismissed';
 
   var UI = {
-    en: { tag: 'New', close: 'Dismiss announcement', region: 'Announcement' },
-    es: { tag: 'Nuevo', close: 'Cerrar anuncio', region: 'Anuncio' }
+    en: { tag: 'New', close: 'Dismiss announcement', region: 'Announcement',
+          more: 'Read more', empty: 'No updates yet.', error: 'Could not load updates.' },
+    es: { tag: 'Nuevo', close: 'Cerrar anuncio', region: 'Anuncio',
+          more: 'Ver más', empty: 'Todavía no hay novedades.', error: 'No se pudieron cargar las novedades.' }
   };
 
   var dataPromise = null;
@@ -108,11 +110,76 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
+  /* ── Changelog list (only on pages with #bhs-updates-list) ── */
+  function formatDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return String(iso || '');
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return new Intl.DateTimeFormat(lang() === 'es' ? 'es-ES' : 'en-GB',
+      { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d);
+  }
+
+  function renderList(list, entries) {
+    var t = UI[lang()];
+    list.textContent = '';
+    list.removeAttribute('aria-busy');
+
+    var items = (Array.isArray(entries) ? entries : [])
+      .filter(function (e) { return e && e.title && e.date; })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+
+    if (!items.length) {
+      list.appendChild(el('li', 'bhs-updates__empty', t.empty));
+      return;
+    }
+
+    items.forEach(function (entry) {
+      var item = el('li', 'bhs-entry');
+      if (entry.id) item.id = String(entry.id);
+
+      var time = el('time', 'bhs-entry__date', formatDate(entry.date));
+      time.dateTime = String(entry.date);
+      item.appendChild(time);
+
+      var card = el('article', 'bhs-entry__card');
+      card.appendChild(el('h2', 'bhs-entry__title', pick(entry, 'title')));
+      var desc = pick(entry, 'description');
+      if (desc) card.appendChild(el('p', 'bhs-entry__desc', desc));
+
+      var href = safeHref(entry.link);
+      if (href) {
+        var a = el('a', 'bhs-entry__link', t.more + ' ');
+        a.href = href;
+        if (new URL(href).origin !== location.origin) a.rel = 'noopener noreferrer';
+        var icon = el('i', 'bi bi-arrow-right');
+        icon.setAttribute('aria-hidden', 'true');
+        a.appendChild(icon);
+        card.appendChild(a);
+      }
+      item.appendChild(card);
+      list.appendChild(item);
+    });
+
+    /* Deep link (updates.html#entry-id) once the list exists, first render only */
+    if (!list.dataset.rendered && location.hash) {
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView();
+    }
+    list.dataset.rendered = '1';
+  }
+
   function render() {
+    var list = document.getElementById('bhs-updates-list');
     loadUpdates().then(function (data) {
       renderBanner(data && data.banner);
+      if (list) renderList(list, data && data.entries);
     }).catch(function (err) {
       console.error('[updates] ' + err.message);
+      if (list) {
+        list.textContent = '';
+        list.removeAttribute('aria-busy');
+        list.appendChild(el('li', 'bhs-updates__empty', UI[lang()].error));
+      }
     });
   }
 
