@@ -1,0 +1,49 @@
+{
+  "banner": {
+    "id": "2026-09-30-updates-launch",
+    "enabled": true,
+    "text": "New: follow site updates by RSS or subscribe to the newsletter.",
+    "text_es": "Nuevo: sigue las novedades del sitio por RSS o suscríbete al newsletter.",
+    "link": "updates.html",
+    "link_label": "See updates",
+    "link_label_es": "Ver novedades"
+  },
+  "entries": [
+    {
+      "id": "2026-09-30-updates-launch",
+      "date": "2026-09-30",
+      "title": "Updates page, RSS feed and newsletter",
+      "title_es": "Página de novedades, feed RSS y newsletter",
+      "description": "You can now follow every new lab, write-up and doc from this page, via RSS or by email.",
+      "description_es": "Ahora puedes seguir cada nuevo lab, write-up y documento desde esta página, por RSS o por email.",
+      "link": "updates.html"
+    },
+    {
+      "id": "2026-09-11-ssrf",
+      "date": "2026-09-11",
+      "title": "Red Team doc: SSRF exploitation",
+      "title_es": "Documento Red Team: explotación de SSRF",
+      "description": "Protocol scheme abuse, internal port enumeration, gopher payloads and chaining SSRF into LFI.",
+      "description_es": "Abuso de esquemas de protocolo, enumeración de puertos internos, payloads gopher y encadenamiento de SSRF hacia LFI.",
+      "link": "redteam.html"
+    },
+    {
+      "id": "2026-08-24-google-dorks",
+      "date": "2026-08-24",
+      "title": "Red Team doc: Google Dorks for pentesting",
+      "title_es": "Documento Red Team: Google Dorks para pentesting",
+      "description": "Search operators and dork recipes for OSINT and attack-surface discovery.",
+      "description_es": "Operadores de búsqueda y recetas de dorks para OSINT y descubrimiento de superficie de ataque.",
+      "link": "redteam.html"
+    },
+    {
+      "id": "2026-06-03-misguided-ghosts",
+      "date": "2026-06-03",
+      "title": "Write-up: TryHackMe Misguided Ghosts",
+      "title_es": "Write-up: TryHackMe Misguided Ghosts",
+      "description": "Step-by-step walkthrough of the Misguided Ghosts machine.",
+      "description_es": "Resolución paso a paso de la máquina Misguided Ghosts.",
+      "link": "ver.html?doc=misguided_ghosts"
+    }
+  ]
+}
