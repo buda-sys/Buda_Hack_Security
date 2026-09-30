@@ -18,7 +18,7 @@
   /* Newsletter. The Turnstile SITE key is public by design (the secret one
      lives only in Vercel env vars). Leave empty to disable the widget. */
   var SUBSCRIBE_URL = '/api/subscribe';
-  var TURNSTILE_SITE_KEY = '';
+  var TURNSTILE_SITE_KEY = '0x4AAAAAAFJ0MoXuPX8wYcT_';
 
   var UI = {
     en: { tag: 'New', close: 'Dismiss announcement', region: 'Announcement',
