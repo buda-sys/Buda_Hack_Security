@@ -141,6 +141,21 @@ Síntoma: algo no carga y en la consola (F12) aparece *"Refused to load … Cont
 
 ---
 
+## 5b. Modo claro / oscuro
+
+- El botón ☀️/🌙 del menú lo añade `assets/js/theme.js` y recuerda la elección de cada visitante
+  (por defecto: oscuro).
+- El CSS del modo claro de cada página **se genera solo** al desplegar (`scripts/build-light-theme.mjs`
+  → `assets/css/light/*.css`, no se sube a git). Si cambias colores en el `<style>` de una página, no
+  tienes que hacer nada: el próximo `npx vercel --prod` lo regenera.
+- Para verlo en local antes de desplegar: `node budahacksecurity_static/scripts/build-light-theme.mjs`.
+- Ajustes finos del modo claro (a mano): `assets/css/theme-light.css`. Ese archivo gana sobre el generado.
+- Las terminales, los bloques de código, la pantalla de carga y las imágenes de las tarjetas se quedan
+  oscuros a propósito. Si creas un componente nuevo que deba quedarse oscuro, añade su clase a la lista
+  `KEEP_DARK` en los tres sitios: `build-light-theme.mjs`, `theme-light.css` y `theme.js`.
+
+---
+
 ## 6. Problemas conocidos
 
 | Problema | Solución |

@@ -8,3 +8,6 @@
 
 # Generated at build time (scripts/build-rss.mjs)
 budahacksecurity_static/rss.xml
+
+# Generated at build time (scripts/build-light-theme.mjs)
+budahacksecurity_static/assets/css/light/
