@@ -1,6 +1,7 @@
 
+### **Enumeracion**
 
-#### Escaneo de Puertos 
+##### Escaneo de Puertos 
 
 Usando **scapot**, se realizó un escaneo de puertos para identificar servicios expuestos y posibles vectores de ataque.
 
@@ -48,7 +49,7 @@ Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 ```
 
-#### Enumeración FTP
+##### Enumeración FTP
 
 Encontramos archivos relevantes en el FTP del servidor que descargamos a la máquina de ataque
 para su análisis
@@ -201,7 +202,7 @@ Lo agregamos a `/etc/hosts`
 echo "10.67.180.119 misguided_ghosts.thm" | sudo tee -a /etc/hosts
 ```
 
-#### Enumeración HTTPS
+##### Enumeración HTTPS
 
 Al acceder al servicio web en `https://misguided_ghosts.thm:8080` mediante el navegador, se reveló una página web simple titulada **"Misguided Ghosts"**, que muestra la imagen de una cantante como contenido principal. El diseño de la página presenta un banner rosa en el encabezado, consistente con la identidad visual de la banda **Paramore**, lo que sugiere una fuerte conexión temática con el nombre de usuario `Paramore` identificado previamente. El contenido mínimo de la página indica que podría servir como señuelo o página de aterrizaje, con la funcionalidad real potencialmente oculta en subdirectorios descubiertos mediante fuzzing.
 
@@ -259,7 +260,7 @@ Al identificar los campos de envío de publicaciones como posibles vectores de i
 
 
 
-#### BYPASS DEL WAF
+##### BYPASS DEL WAF
 
 Este script fue creado mientras resolvíamos el CTF **Misguided Ghosts** en TryHackMe. El objetivo es automatizar el proceso de fuzzing contra un WAF (Web Application Firewall) que protege un endpoint vulnerable a XSS.
 
@@ -364,9 +365,9 @@ if __name__ == "__main__":
 **Resultados:** Tras ejecutar el script y analizar la salida, observamos que el WAF **solo bloquea los símbolos `<` y `>`**, mientras que todos los demás símbolos y palabras clave XSS pasaron sin ser bloqueados. Esto nos indica que el filtro es muy básico y solo apunta a esos dos caracteres, dejando la puerta abierta para un bypass usando codificaciones alternativas.
 
 
-# **Explotación**
+### **Explotación**
 
-#### **Explotación de XSS**
+##### **Explotación de XSS**
 
 Logramos evadir el WAF exitosamente. Ahora el objetivo es robar la cookie de sesión del administrador aprovechando la vulnerabilidad XSS.
 
@@ -409,7 +410,7 @@ ffuf -ic -c -w /opt/SecLists/Discovery/Web-Content/DirBuster-2007_directory-list
 Tras ejecutar el escaneo descubrimos un nuevo directorio llamado `/photos`, que resultó ser la clave para la siguiente etapa de la explotación.
 
 
-#### **LFI y RCE**
+##### **LFI y RCE**
 
 Al probar el parámetro `image` en el endpoint `/photos`, descubrimos que era vulnerable a Local File Inclusion (LFI). Manipulando el parámetro pudimos leer archivos sensibles del servidor. Pruebas adicionales revelaron que el parámetro también permitía la inyección de comandos usando `;` como separador, escalando la vulnerabilidad a Ejecución Remota de Código (RCE). Ejecutar `whoami` confirmó que teníamos acceso como **root** en el sistema.
 
@@ -531,7 +532,10 @@ VhBUH4wvFSmt0puRjBgE6Y5smOxoId18IFKZL1mko1Y68nLNMJsj
 ```
 
 Tras intentar descifrar la clave privada sin éxito, cambiamos el enfoque y buscamos formas alternativas de escapar del contenedor Docker.
-#### Escape del Contenedor Docker
+
+### **Escalada de Privilegios**
+
+##### Escape del Contenedor Docker
 
 Al obtener una shell dentro de la aplicación web, se confirmó que el entorno se ejecutaba dentro de un **contenedor Docker** (Alpine Linux). La presencia del árbol de procesos mínimo fue un indicador claro.
 

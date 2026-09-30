@@ -1,6 +1,7 @@
 
+### **Enumeration**
 
-#### Port Scan 
+##### Port Scan 
 
 Using **scapot**, a port scan was conducted to identify exposed services and potential attack vectors.
 
@@ -48,7 +49,7 @@ Service Info: OSs: Unix, Linux; CPE: cpe:/o:linux:linux_kernel
 
 ```
 
-#### FTP Enumeration
+##### FTP Enumeration
 
 We found relevant files in the server ftp sow of the downloads in the  machine attack 
 fot the analysis
@@ -58,7 +59,7 @@ fot the analysis
 
 Anonymous FTP access was confirmed by successfully authenticating to the server at `10.67.172.221` running `vsFTPd 3.0.3`. Upon browsing the directory structure, the `/pub` directory was found to contain three files of interest: `info.txt` (103 bytes), `jokes.txt` (248 bytes), and `trace.pcapng` (737,512 bytes). All files were downloaded to the local machine using the `mget` command for further analysis.
 
-#### Files Analysis
+##### Files Analysis
 
 **info.txt**
 
@@ -201,7 +202,7 @@ We add it to `/etc/hosts`
 echo "10.67.180.119 misguided_ghosts.thm" | sudo tee -a /etc/hosts
 ```
 
-#### HTTPS Enumeration
+##### HTTPS Enumeration
 
 Accessing the web service at `https://misguided_ghosts.thm:8080` via browser revealed a simple webpage titled **"Misguided Ghosts"**, displaying an image of a singer as its main content. The page design features a pink header banner consistent with the branding of the **Paramore** band, suggesting a strong thematic connection to the previously identified username `Paramore`. The minimal content of the page indicates it may serve as a decoy or landing page, with actual functionality potentially hidden in subdirectories discovered through fuzzing.
 
@@ -259,7 +260,7 @@ Upon identifying the post submission fields as potential injection vectors, mult
 
 
 
-#### BYPASS WAF
+##### BYPASS WAF
 
 This script was created while solving the **Misguided Ghosts** CTF on TryHackMe. The goal is to automate the fuzzing process against a WAF (Web Application Firewall) protecting an XSS-vulnerable endpoint.
 
@@ -364,9 +365,9 @@ if __name__ == "__main__":
 **Results:** After executing the script and analyzing the output, we observed that the WAF **only blocks the `<` and `>` symbols**, while every other symbol and XSS keyword passed through without being blocked. This tells us the filter is very basic and only targets those two characters, leaving the door open for a bypass using alternative encodings.
 
 
-# **Exploitation**
+### **Exploitation**
 
-#### **XSS Exploitation**
+##### **XSS Exploitation**
 
 We successfully bypassed the WAF. Now the goal is to steal the admin's session cookie using the XSS vulnerability.
 
@@ -409,7 +410,7 @@ ffuf -ic -c -w /opt/SecLists/Discovery/Web-Content/DirBuster-2007_directory-list
 After running the scan we discovered a new directory called `/photos`, which turned out to be the key to the next stage of the exploitation.
 
 
-#### **LFI & RCE**
+##### **LFI & RCE**
 
 After testing the `image` parameter on the `/photos` endpoint, we discovered that it was vulnerable to Local File Inclusion (LFI). By manipulating the parameter we were able to read sensitive files from the server. Further testing revealed that the parameter also allowed command injection using `;` as a separator, escalating the vulnerability to Remote Code Execution (RCE). Executing `whoami` confirmed we had **root** access on the system.
 
@@ -531,7 +532,10 @@ VhBUH4wvFSmt0puRjBgE6Y5smOxoId18IFKZL1mko1Y68nLNMJsj
 ```
 
 After attempting to decrypt the private key without success, we shifted focus and looked for alternative ways to escape the Docker container.
-#### Docker Container Escape
+
+### **Privilege Escalation**
+
+##### Docker Container Escape
 
 Upon obtaining a shell inside the web application, it was confirmed that the environment was running inside a **Docker container** (Alpine Linux). The presence of  the minimal process tree were clear indicators.
 
