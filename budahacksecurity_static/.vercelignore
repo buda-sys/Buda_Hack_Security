@@ -1,0 +1,3 @@
+# Never deploy local secret files (or their template) as static assets
+.env
+.env.*

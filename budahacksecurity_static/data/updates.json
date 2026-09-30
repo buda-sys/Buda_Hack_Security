@@ -16,7 +16,7 @@
       "title_es": "Página de novedades, feed RSS y newsletter",
       "description": "You can now follow every new lab, write-up and doc from this page, via RSS or by email.",
       "description_es": "Ahora puedes seguir cada nuevo lab, write-up y documento desde esta página, por RSS o por email.",
-      "link": "updates.html"
+      "link": "updates.html#subscribe"
     },
     {
       "id": "2026-09-11-ssrf",

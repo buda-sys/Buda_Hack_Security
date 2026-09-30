@@ -59,6 +59,10 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .page-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
 .page-body{padding-bottom:64px;}
 .page-body > section{max-width:820px;}
+.page-body > .bhs-newsletter{margin-top:64px;}
+.btn-sub{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#000;background:var(--green);padding:10px 20px;border-radius:var(--r-sm);text-decoration:none;transition:opacity .2s,transform .2s;}
+.btn-sub:hover{opacity:.9;transform:translateY(-1px);color:#000;}
+.btn-sub:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 .section-eyebrow{display:block;font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:24px;}
 
 /* FOOTER */
@@ -109,6 +113,9 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
         <span class="page-eyebrow"><i class="bi bi-broadcast" aria-hidden="true"></i> <span data-i18n="page.eyebrow">Changelog</span></span>
         <h1 class="page-title"><span data-i18n="page.title1">Latest</span> <span class="hl" data-i18n="page.title2">updates</span></h1>
         <p class="page-sub" data-i18n="page.sub">New labs, write-ups, Red Team docs and site changes, newest first.</p>
+        <div class="page-actions">
+          <a href="#subscribe" class="btn-sub"><i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="page.subscribe">Get updates by email</span></a>
+        </div>
       </div>
     </header>
 
@@ -116,6 +123,32 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       <section aria-labelledby="changelog-heading">
         <h2 id="changelog-heading" class="section-eyebrow" data-i18n="page.listHeading">All updates</h2>
         <ol id="bhs-updates-list" class="bhs-updates" aria-busy="true"></ol>
+      </section>
+
+      <section id="subscribe" class="bhs-newsletter" aria-labelledby="bhs-nl-title">
+        <div class="bhs-newsletter__intro">
+          <span class="bhs-newsletter__eyebrow"><i class="bi bi-envelope-paper" aria-hidden="true"></i> <span data-i18n="nl.eyebrow">Newsletter</span></span>
+          <h2 id="bhs-nl-title" class="bhs-newsletter__title" data-i18n="nl.title">Stay up to date</h2>
+          <p class="bhs-newsletter__text" data-i18n="nl.text">New labs, write-ups and Red Team docs, straight to your inbox.</p>
+        </div>
+        <form class="bhs-newsletter__form" data-bhs-newsletter action="/api/subscribe" method="post" novalidate>
+          <div class="bhs-field">
+            <label for="bhs-nl-email"><span data-i18n="nl.emailLabel">Email</span> <span aria-hidden="true">*</span></label>
+            <input id="bhs-nl-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" aria-describedby="bhs-nl-consent">
+          </div>
+          <div class="bhs-field">
+            <label for="bhs-nl-name"><span data-i18n="nl.nameLabel">Name</span> <span class="bhs-optional" data-i18n="nl.optional">(optional)</span></label>
+            <input id="bhs-nl-name" name="name" type="text" maxlength="60" autocomplete="given-name">
+          </div>
+          <div class="bhs-hp" aria-hidden="true">
+            <label for="bhs-nl-website">Website</label>
+            <input id="bhs-nl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="bhs-turnstile" data-bhs-turnstile></div>
+          <button type="submit" class="bhs-newsletter__submit"><i class="bi bi-send" aria-hidden="true"></i> <span data-i18n="nl.submit">Subscribe</span></button>
+          <p id="bhs-nl-consent" class="bhs-newsletter__consent" data-i18n="nl.consent">You'll receive occasional updates. You can unsubscribe at any time.</p>
+          <p class="bhs-newsletter__status" data-bhs-status role="status" aria-live="polite"></p>
+        </form>
       </section>
     </div>
   </main>
@@ -150,6 +183,7 @@ window.I18N_ES = {
   "page.title2": "novedades",
   "page.sub": "Nuevos labs, write-ups, documentos Red Team y cambios del sitio, de lo más reciente a lo más antiguo.",
   "page.listHeading": "Todas las novedades",
+  "page.subscribe": "Recibir novedades por email",
   "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
   "footer.contact": "Contacto",
   "footer.disclaimer": "Aviso Legal",

@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════
-   BUDA HACK SECURITY — Updates (banner)
+   BUDA HACK SECURITY — Updates (banner, changelog, newsletter)
    Own tokens so it looks the same on every page,
    regardless of each page's local variable names.
 ════════════════════════════════════════ */
@@ -197,4 +197,133 @@
   }
   .navbar-nav-wrap::-webkit-scrollbar { display: none; }
   .navbar-nav-wrap > * { flex-shrink: 0; }
+}
+
+/* ── Newsletter ("Stay up to date") ── */
+.bhs-newsletter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 32px;
+  align-items: start;
+  padding: 32px;
+  background:
+    radial-gradient(ellipse at top left, rgba(255,230,0,.07), transparent 60%),
+    var(--bhs-bg);
+  border: 1px solid var(--bhs-border);
+  border-radius: 16px;
+  scroll-margin-top: 80px;
+}
+.bhs-newsletter__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--bhs-mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--bhs-accent);
+  margin-bottom: 10px;
+}
+.bhs-newsletter__title {
+  margin: 0 0 10px;
+  font-family: var(--bhs-grotesk);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--bhs-text-hi);
+}
+.bhs-newsletter__text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--bhs-text);
+}
+.bhs-newsletter__alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--bhs-mono);
+  font-size: 11px;
+  color: var(--bhs-text-muted);
+}
+.bhs-newsletter__alt a { color: var(--bhs-accent); }
+.bhs-newsletter__form { display: grid; gap: 14px; margin: 0; }
+.bhs-field { display: grid; gap: 6px; }
+.bhs-field label {
+  font-family: var(--bhs-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bhs-text);
+}
+.bhs-field .bhs-optional { text-transform: none; letter-spacing: 0; color: var(--bhs-text-muted); }
+.bhs-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: var(--bhs-sans);
+  font-size: 15px;
+  color: var(--bhs-text-hi);
+  background: var(--bhs-bg-raised);
+  border: 1px solid var(--bhs-border-hi);
+  border-radius: var(--bhs-radius);
+  transition: border-color .2s, box-shadow .2s;
+}
+.bhs-field input::placeholder { color: var(--bhs-text-muted); opacity: 1; }
+.bhs-field input:hover { border-color: rgba(255,255,255,.28); }
+.bhs-field input:focus-visible {
+  outline: none;
+  border-color: var(--bhs-accent);
+  box-shadow: 0 0 0 3px rgba(255,230,0,.25);
+}
+.bhs-field input[aria-invalid="true"] { border-color: var(--bhs-err); }
+.bhs-field input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px rgba(255,107,107,.25); }
+/* Honeypot: off-screen for humans (not display:none, some bots skip hidden fields) */
+.bhs-hp {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+.bhs-turnstile:empty { display: none; }
+.bhs-newsletter__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  font-family: var(--bhs-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  background: var(--bhs-accent);
+  border: none;
+  border-radius: var(--bhs-radius);
+  cursor: pointer;
+  transition: opacity .2s, transform .2s, box-shadow .2s;
+}
+.bhs-newsletter__submit:hover { opacity: .9; transform: translateY(-1px); box-shadow: 0 0 24px rgba(255,230,0,.25); }
+.bhs-newsletter__submit:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.bhs-newsletter__submit:disabled { opacity: .6; cursor: progress; transform: none; box-shadow: none; }
+.bhs-newsletter__consent {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--bhs-text-muted);
+}
+.bhs-newsletter__status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bhs-text);
+}
+.bhs-newsletter__status:empty { display: none; }
+.bhs-newsletter__status.is-success { color: var(--bhs-ok); }
+.bhs-newsletter__status.is-error { color: var(--bhs-err); }
+@media (max-width: 767.98px) {
+  .bhs-newsletter { grid-template-columns: 1fr; gap: 20px; padding: 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhs-newsletter__submit { transition: none; }
 }

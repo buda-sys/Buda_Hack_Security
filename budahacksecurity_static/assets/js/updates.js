@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════
-   BUDA HACK SECURITY — Updates (banner)
+   BUDA HACK SECURITY — Updates (banner, changelog, newsletter)
 
    Single source of truth: data/updates.json
      banner  → top announcement bar (shown on every page)
@@ -15,11 +15,38 @@
   var DATA_URL = 'data/updates.json';
   var DISMISS_KEY = 'bhs-banner-dismissed';
 
+  /* Newsletter. The Turnstile SITE key is public by design (the secret one
+     lives only in Vercel env vars). Leave empty to disable the widget. */
+  var SUBSCRIBE_URL = '/api/subscribe';
+  var TURNSTILE_SITE_KEY = '';
+
   var UI = {
     en: { tag: 'New', close: 'Dismiss announcement', region: 'Announcement',
-          more: 'Read more', empty: 'No updates yet.', error: 'Could not load updates.' },
+          more: 'Read more', empty: 'No updates yet.', error: 'Could not load updates.',
+          nl: {
+            sending: 'Sending…',
+            success: 'Almost done! Check your inbox and click the confirmation link.',
+            confirmed: 'Subscription confirmed. Thanks for following along!',
+            emailMissing: 'Please enter your email address.',
+            emailInvalid: 'That email address doesn’t look valid.',
+            nameInvalid: 'Please use only your name (no links or symbols).',
+            captcha: 'Please complete the verification and try again.',
+            unavailable: 'The newsletter is not available right now. Please try again later.',
+            generic: 'Something went wrong. Please try again in a moment.'
+          } },
     es: { tag: 'Nuevo', close: 'Cerrar anuncio', region: 'Anuncio',
-          more: 'Ver más', empty: 'Todavía no hay novedades.', error: 'No se pudieron cargar las novedades.' }
+          more: 'Ver más', empty: 'Todavía no hay novedades.', error: 'No se pudieron cargar las novedades.',
+          nl: {
+            sending: 'Enviando…',
+            success: '¡Casi listo! Revisa tu correo y haz clic en el enlace de confirmación.',
+            confirmed: 'Suscripción confirmada. ¡Gracias por seguir el proyecto!',
+            emailMissing: 'Escribe tu dirección de email.',
+            emailInvalid: 'Esa dirección de email no parece válida.',
+            nameInvalid: 'Usa solo tu nombre (sin enlaces ni símbolos).',
+            captcha: 'Completa la verificación e inténtalo de nuevo.',
+            unavailable: 'El newsletter no está disponible ahora mismo. Inténtalo más tarde.',
+            generic: 'Algo salió mal. Inténtalo de nuevo en un momento.'
+          } }
   };
 
   var dataPromise = null;
@@ -163,7 +190,7 @@
     /* Deep link (updates.html#entry-id) once the list exists, first render only */
     if (!list.dataset.rendered && location.hash) {
       var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) target.scrollIntoView();
+      if (target) requestAnimationFrame(function () { target.scrollIntoView({ behavior: 'instant', block: 'start' }); });
     }
     list.dataset.rendered = '1';
   }
@@ -183,9 +210,170 @@
     });
   }
 
+  /* ── Newsletter form (forms marked with data-bhs-newsletter) ── */
+  var EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+  var NAME_FORBIDDEN_RE = /[<>{}[\]\\]|https?:|:\/\/|www\./i;
+  var ERROR_KEYS = {
+    invalid_email: 'emailInvalid',
+    invalid_name: 'nameInvalid',
+    captcha_failed: 'captcha',
+    unavailable: 'unavailable'
+  };
+  var turnstilePromise = null;
+
+  function setStatus(form, key, kind) {
+    var status = form.querySelector('[data-bhs-status]');
+    if (!status) return;
+    status.dataset.msg = key || '';
+    status.className = 'bhs-newsletter__status' + (kind ? ' is-' + kind : '');
+    status.textContent = key ? UI[lang()].nl[key] : '';
+  }
+
+  function refreshStatuses() {
+    var nodes = document.querySelectorAll('[data-bhs-status]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].dataset.msg;
+      if (key) nodes[i].textContent = UI[lang()].nl[key];
+    }
+  }
+
+  function markInvalid(input, invalid) {
+    if (invalid) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  function loadTurnstile() {
+    if (!turnstilePromise) {
+      turnstilePromise = new Promise(function (resolve, reject) {
+        window.bhsTurnstileReady = function () { resolve(window.turnstile); };
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bhsTurnstileReady';
+        s.async = true;
+        s.onerror = function () { reject(new Error('Turnstile failed to load')); };
+        document.head.appendChild(s);
+      });
+    }
+    return turnstilePromise;
+  }
+
+  function setupTurnstile(form) {
+    var box = form.querySelector('[data-bhs-turnstile]');
+    if (!box || !TURNSTILE_SITE_KEY) return;
+    loadTurnstile().then(function (ts) {
+      form._bhsWidget = ts.render(box, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'subscribe',
+        theme: 'dark',
+        size: 'flexible'
+      });
+    }).catch(function (err) {
+      console.error('[newsletter] ' + err.message);
+    });
+  }
+
+  function turnstileToken(form) {
+    if (!TURNSTILE_SITE_KEY) return '';
+    if (!window.turnstile || form._bhsWidget == null) return null;
+    return window.turnstile.getResponse(form._bhsWidget) || null;
+  }
+
+  function resetTurnstile(form) {
+    if (window.turnstile && form._bhsWidget != null) window.turnstile.reset(form._bhsWidget);
+  }
+
+  function onSubmit(event) {
+    var form = event.currentTarget;
+    event.preventDefault();
+    if (form.dataset.busy === '1') return;
+
+    var emailInput = form.elements.email;
+    var nameInput = form.elements.name;
+    var email = emailInput.value.trim();
+    var name = nameInput ? nameInput.value.trim() : '';
+
+    markInvalid(emailInput, false);
+    if (nameInput) markInvalid(nameInput, false);
+
+    if (!email) {
+      markInvalid(emailInput, true);
+      emailInput.focus();
+      return setStatus(form, 'emailMissing', 'error');
+    }
+    if (email.length > 254 || !EMAIL_RE.test(email)) {
+      markInvalid(emailInput, true);
+      emailInput.focus();
+      return setStatus(form, 'emailInvalid', 'error');
+    }
+    if (name && (name.length > 60 || NAME_FORBIDDEN_RE.test(name))) {
+      markInvalid(nameInput, true);
+      nameInput.focus();
+      return setStatus(form, 'nameInvalid', 'error');
+    }
+
+    /* Honeypot filled → silently "succeed" without calling the API */
+    if (form.elements.website && form.elements.website.value) {
+      form.reset();
+      return setStatus(form, 'success', 'success');
+    }
+
+    var token = turnstileToken(form);
+    if (token === null) return setStatus(form, 'captcha', 'error');
+
+    var button = form.querySelector('[type="submit"]');
+    form.dataset.busy = '1';
+    form.setAttribute('aria-busy', 'true');
+    if (button) button.disabled = true;
+    setStatus(form, 'sending', '');
+
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 15000);
+
+    fetch(SUBSCRIBE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ email: email, name: name, website: '', token: token }),
+      signal: controller.signal
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.ok && data.ok) {
+          form.reset();
+          setStatus(form, 'success', 'success');
+          return;
+        }
+        var key = ERROR_KEYS[data.error] || 'generic';
+        if (key === 'emailInvalid') { markInvalid(emailInput, true); emailInput.focus(); }
+        if (key === 'nameInvalid' && nameInput) { markInvalid(nameInput, true); nameInput.focus(); }
+        setStatus(form, key, 'error');
+      });
+    }).catch(function () {
+      setStatus(form, 'generic', 'error');
+    }).then(function () {
+      clearTimeout(timer);
+      delete form.dataset.busy;
+      form.removeAttribute('aria-busy');
+      if (button) button.disabled = false;
+      resetTurnstile(form); /* tokens are single-use */
+    });
+  }
+
+  function initNewsletter() {
+    var forms = document.querySelectorAll('form[data-bhs-newsletter]');
+    var confirmed = /(?:^|[?&])subscribed=1(?:&|$)/.test(location.search.slice(1));
+    for (var i = 0; i < forms.length; i++) {
+      forms[i].addEventListener('submit', onSubmit);
+      setupTurnstile(forms[i]);
+      if (confirmed) setStatus(forms[i], 'confirmed', 'success');
+    }
+  }
+
   function init() {
     render();
-    document.addEventListener('bhs:langchange', render);
+    initNewsletter();
+    document.addEventListener('bhs:langchange', function () {
+      render();
+      refreshStatuses();
+    });
   }
 
   if (document.readyState === 'loading') {

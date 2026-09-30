@@ -29,7 +29,17 @@
 
   /* Strings shared by every page (nav, newsletter). Page dictionaries win on conflict. */
   var SHARED_ES = {
-    'nav.updates': 'Novedades'
+    'nav.updates': 'Novedades',
+    'nl.eyebrow': 'Newsletter',
+    'nl.title': 'Mantente al día',
+    'nl.text': 'Nuevos labs, write-ups y documentos Red Team, directo a tu correo.',
+    'nl.emailLabel': 'Email',
+    'nl.nameLabel': 'Nombre',
+    'nl.optional': '(opcional)',
+    'nl.submit': 'Suscribirme',
+    'nl.consent': 'Recibirás novedades ocasionales. Puedes darte de baja cuando quieras.',
+    'nl.rssPrefix': '¿Prefieres RSS?',
+    'nl.rssLink': 'Suscríbete al feed'
   };
 
   function dict() { return Object.assign({}, SHARED_ES, window.I18N_ES || {}); }

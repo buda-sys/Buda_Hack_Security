@@ -1158,6 +1158,35 @@
     </div>
   </section>
 
+  <!-- ═══ NEWSLETTER ═══ -->
+  <div class="container my-5">
+    <section id="subscribe" class="bhs-newsletter" aria-labelledby="bhs-nl-title">
+      <div class="bhs-newsletter__intro">
+        <span class="bhs-newsletter__eyebrow"><i class="bi bi-envelope-paper" aria-hidden="true"></i> <span data-i18n="nl.eyebrow">Newsletter</span></span>
+        <h2 id="bhs-nl-title" class="bhs-newsletter__title" data-i18n="nl.title">Stay up to date</h2>
+        <p class="bhs-newsletter__text" data-i18n="nl.text">New labs, write-ups and Red Team docs, straight to your inbox.</p>
+      </div>
+      <form class="bhs-newsletter__form" data-bhs-newsletter action="/api/subscribe" method="post" novalidate>
+        <div class="bhs-field">
+          <label for="bhs-nl-email"><span data-i18n="nl.emailLabel">Email</span> <span aria-hidden="true">*</span></label>
+          <input id="bhs-nl-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" aria-describedby="bhs-nl-consent">
+        </div>
+        <div class="bhs-field">
+          <label for="bhs-nl-name"><span data-i18n="nl.nameLabel">Name</span> <span class="bhs-optional" data-i18n="nl.optional">(optional)</span></label>
+          <input id="bhs-nl-name" name="name" type="text" maxlength="60" autocomplete="given-name">
+        </div>
+        <div class="bhs-hp" aria-hidden="true">
+          <label for="bhs-nl-website">Website</label>
+          <input id="bhs-nl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="bhs-turnstile" data-bhs-turnstile></div>
+        <button type="submit" class="bhs-newsletter__submit"><i class="bi bi-send" aria-hidden="true"></i> <span data-i18n="nl.submit">Subscribe</span></button>
+        <p id="bhs-nl-consent" class="bhs-newsletter__consent" data-i18n="nl.consent">You'll receive occasional updates. You can unsubscribe at any time.</p>
+        <p class="bhs-newsletter__status" data-bhs-status role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
   <!-- ═══ FOOTER ═══ -->
   <footer class="footer text-center">
     <div class="container">
