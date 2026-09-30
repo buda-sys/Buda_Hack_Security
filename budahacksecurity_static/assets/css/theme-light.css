@@ -33,7 +33,7 @@
 
 /* ── Design tokens (every name used across the pages) ── */
 html[data-theme="light"] {
-  --lt-bg:        #f5f6f8;
+  --lt-bg:        #f7f7f4;
   --lt-surface:   #ffffff;
   --lt-raised:    #f0f2f5;
   --lt-overlay:   #e7ebf0;
@@ -135,11 +135,24 @@ html[data-theme="light"] .hero-terminal,
 html[data-theme="light"] .terminal-box,
 html[data-theme="light"] .code-block-wrap { box-shadow: 0 12px 40px rgba(15,23,42,.18); }
 
-/* ── Base ── */
+/* ── Base: soft paper + blueprint dot grid + brand auras (fixed to the viewport) ── */
+html[data-theme="light"] {
+  background-color: #f7f7f4;
+  background-image:
+    radial-gradient(900px 520px at 8% -8%, rgba(255,230,0,.28), transparent 62%),
+    radial-gradient(820px 560px at 96% -4%, rgba(139,92,246,.16), transparent 60%),
+    radial-gradient(900px 600px at 85% 115%, rgba(34,211,238,.12), transparent 60%),
+    radial-gradient(ellipse 130% 100% at 50% 0%, transparent 50%, rgba(247,247,244,.85) 92%),
+    radial-gradient(rgba(15,23,42,.13) 1px, transparent 1.4px);
+  background-size: auto, auto, auto, auto, 22px 22px;
+  background-attachment: fixed;
+}
 html[data-theme="light"] body {
-  background: var(--lt-bg) !important;
+  background: transparent !important;
   color: var(--lt-body);
 }
+/* full-width sections that repaint the page colour would hide the backdrop */
+html[data-theme="light"] :is(.hero, .page-head) { background: transparent !important; }
 html[data-theme="light"] ::selection { background: rgba(255,230,0,.55); color: #000; }
 html[data-theme="light"] ::-webkit-scrollbar-track { background: var(--lt-bg); }
 html[data-theme="light"] ::-webkit-scrollbar-thumb { background: #c3c9d2; }
@@ -163,7 +176,8 @@ html[data-theme="light"] .bhs-theme-toggle:focus-visible { outline-color: var(--
 
 /* ── Navbar ── */
 html[data-theme="light"] .navbar {
-  background: rgba(255,255,255,.88) !important;
+  background: rgba(255,255,255,.72) !important;
+  backdrop-filter: blur(16px) saturate(1.6);
   border-bottom-color: var(--lt-line) !important;
 }
 html[data-theme="light"] .navbar-toggler-icon { filter: invert(1) brightness(.2); }
@@ -199,7 +213,19 @@ html[data-theme="light"] .bhs-newsletter__submit:focus-visible { outline-color: 
 
 /* ── Footer ── */
 html[data-theme="light"] .footer {
-  background: #fff !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.92)) !important;
   border-top-color: var(--lt-line) !important;
+  backdrop-filter: blur(6px);
 }
-html[data-theme="light"] .social-link { background: var(--lt-bg); }
+html[data-theme="light"] .social-link { background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+
+/* ── Cards: white, soft layered shadows, gentle lift ── */
+html[data-theme="light"] :is(.module-card, .neon-card, .bhs-entry__card, .bhs-newsletter, .notice-bar,
+  .skills-card, .skills-panel, .card, .lab-card, .doc-card, .proj-card, .panel, .contact-card, .side-card) {
+  background-color: #fff;
+  border-color: rgba(15,23,42,.08) !important;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -6px rgba(15,23,42,.08);
+}
+html[data-theme="light"] :is(.module-card, .neon-card, .lab-card, .doc-card, .proj-card, .card):hover {
+  box-shadow: 0 2px 4px rgba(15,23,42,.05), 0 18px 40px -10px rgba(15,23,42,.16);
+}
