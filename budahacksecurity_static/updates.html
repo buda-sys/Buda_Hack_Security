@@ -66,7 +66,13 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .btn-sub:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 .btn-rss{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--text-body);border:1px solid var(--border-hi);padding:10px 20px;border-radius:var(--r-sm);text-decoration:none;transition:color .2s,border-color .2s;}
 .btn-rss:hover{color:var(--text-hi);border-color:rgba(255,255,255,.3);}
+.btn-rss{background:transparent;cursor:pointer;font-family:var(--sans);}
 .btn-rss:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
+.btn-rss.is-copied{color:#4ade80;border-color:rgba(74,222,128,.5);}
+.page-hint{scroll-margin-top:90px;margin-top:12px;font-size:12px;color:var(--text-muted);max-width:600px;}
+.page-hint a{color:var(--text-body);text-decoration:underline;text-underline-offset:3px;}
+.page-hint a:hover{color:var(--green);}
+.page-hint a:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
 .section-eyebrow{display:block;font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:24px;}
 
 /* FOOTER */
@@ -119,8 +125,9 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
         <p class="page-sub" data-i18n="page.sub">New labs, write-ups, Red Team docs and site changes, newest first.</p>
         <div class="page-actions">
           <a href="#subscribe" class="btn-sub"><i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="page.subscribe">Get updates by email</span></a>
-          <a href="rss.xml" class="btn-rss"><i class="bi bi-rss" aria-hidden="true"></i> <span data-i18n="page.rss">RSS feed</span></a>
+          <button type="button" class="btn-rss" data-bhs-copy="rss.xml" aria-describedby="rss-hint"><i class="bi bi-rss" aria-hidden="true"></i> <span data-bhs-copy-label aria-live="polite" data-i18n="page.rssCopy">Copy RSS link</span></button>
         </div>
+        <p id="rss-hint" class="page-hint"><span data-i18n="page.rssHint">Paste it into your RSS reader (Feedly, Inoreader, NetNewsWire…) to get every update automatically.</span> <a href="rss.xml" data-i18n="page.rssView">View raw feed</a></p>
       </div>
     </header>
 
@@ -135,7 +142,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
           <span class="bhs-newsletter__eyebrow"><i class="bi bi-envelope-paper" aria-hidden="true"></i> <span data-i18n="nl.eyebrow">Newsletter</span></span>
           <h2 id="bhs-nl-title" class="bhs-newsletter__title" data-i18n="nl.title">Stay up to date</h2>
           <p class="bhs-newsletter__text" data-i18n="nl.text">New labs, write-ups and Red Team docs, straight to your inbox.</p>
-          <p class="bhs-newsletter__alt"><i class="bi bi-rss" aria-hidden="true"></i> <span data-i18n="nl.rssPrefix">Prefer RSS?</span> <a href="rss.xml" data-i18n="nl.rssLink">Subscribe to the feed</a></p>
+          <p class="bhs-newsletter__alt"><i class="bi bi-rss" aria-hidden="true"></i> <span data-i18n="nl.rssPrefix">Prefer RSS?</span> <a href="updates.html#rss-hint" data-i18n="nl.rssLink">Subscribe to the feed</a></p>
         </div>
         <form class="bhs-newsletter__form" data-bhs-newsletter action="/api/subscribe" method="post" novalidate>
           <div class="bhs-field">
@@ -190,7 +197,9 @@ window.I18N_ES = {
   "page.sub": "Nuevos labs, write-ups, documentos Red Team y cambios del sitio, de lo más reciente a lo más antiguo.",
   "page.listHeading": "Todas las novedades",
   "page.subscribe": "Recibir novedades por email",
-  "page.rss": "Feed RSS",
+  "page.rssCopy": "Copiar enlace RSS",
+  "page.rssHint": "Pégalo en tu lector de RSS (Feedly, Inoreader, NetNewsWire…) para recibir cada novedad automáticamente.",
+  "page.rssView": "Ver el feed en bruto",
   "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
   "footer.contact": "Contacto",
   "footer.disclaimer": "Aviso Legal",

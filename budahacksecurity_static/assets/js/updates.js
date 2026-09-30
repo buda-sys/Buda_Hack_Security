@@ -367,9 +367,56 @@
     }
   }
 
+  /* ── "Copy RSS link" buttons (data-bhs-copy="rss.xml") ── */
+  var COPY_UI = {
+    en: { done: 'Copied!', fail: 'Copy failed — use “View raw feed”' },
+    es: { done: '¡Copiado!', fail: 'No se pudo copiar — usa “Ver el feed en bruto”' }
+  };
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+
+  function initCopyButtons() {
+    var buttons = document.querySelectorAll('[data-bhs-copy]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function (event) {
+        var btn = event.currentTarget;
+        var label = btn.querySelector('[data-bhs-copy-label]') || btn;
+        var url = new URL(btn.getAttribute('data-bhs-copy'), location.href).href;
+        var original = label.textContent;
+        var t = COPY_UI[lang()];
+        copyText(url).then(function () {
+          label.textContent = t.done;
+          btn.classList.add('is-copied');
+        }).catch(function () {
+          label.textContent = t.fail;
+        }).then(function () {
+          setTimeout(function () {
+            label.textContent = original;
+            btn.classList.remove('is-copied');
+          }, 2200);
+        });
+      });
+    }
+  }
+
   function init() {
     render();
     initNewsletter();
+    initCopyButtons();
     document.addEventListener('bhs:langchange', function () {
       render();
       refreshStatuses();
