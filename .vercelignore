@@ -1,0 +1,3 @@
+# Never upload local secrets/tokens when deploying with the Vercel CLI
+**/.env
+**/.env.*
