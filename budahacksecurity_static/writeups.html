@@ -178,41 +178,6 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 /* GRID */
 #cardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
 #cardsGrid.list-view{grid-template-columns:1fr;}
-#wuList{display:none;}
-body.plat-view #wuList{display:block;}
-body.plat-view #platformHub{display:none;}
-
-/* Platform hub — same module cards as the home page */
-.module-card{background:rgba(15,15,15,.7);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:all .3s ease;height:100%;display:flex;flex-direction:column;text-decoration:none;}
-.module-card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--green);box-shadow:0 0 25px rgba(255,230,0,.25),0 0 60px rgba(255,230,0,.1);}
-.module-card:hover .card-arcade-img{transform:scale(1.04);filter:brightness(1.05);}
-.module-card-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg-raised);}
-.mch-left{display:flex;align-items:center;gap:10px;}
-.mch-icon{width:30px;height:30px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:14px;}
-.mch-name{font-family:var(--grotesk);font-size:13px;font-weight:600;color:var(--text-hi);}
-.mch-tag{font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:1px;background:var(--bg-overlay);padding:3px 8px;border-radius:100px;border:1px solid var(--border);text-transform:uppercase;}
-.card-arcade-img-wrap{overflow:hidden;height:190px;flex-shrink:0;}
-.card-arcade-img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .4s ease,filter .4s ease;filter:brightness(.85) saturate(.8);}
-.module-card-body{padding:20px;display:flex;flex-direction:column;gap:16px;flex:1;}
-.module-card-progress{display:flex;flex-direction:column;gap:6px;}
-.progress-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:1px;}
-.progress-track{height:3px;background:var(--bg-overlay);border-radius:100px;overflow:hidden;}
-.progress-fill{height:100%;border-radius:100px;transition:width .9s ease;}
-.module-card-text{font-size:13.5px;color:var(--text-body);line-height:1.65;flex:1;}
-.module-card:hover .module-card-text{color:var(--text-hi);transition:color .2s;}
-.btn-card{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;font-family:var(--sans);text-decoration:none;padding:9px 18px;border-radius:var(--r-sm);transition:all .2s;letter-spacing:.3px;align-self:flex-start;}
-.btn-card-green{color:var(--green);background:var(--green-dim);border:1px solid var(--border-green);}
-.btn-card-purple{color:var(--purple);background:var(--purple-dim);border:1px solid var(--border-purp);}
-.btn-card-cyan{color:var(--cyan);background:var(--cyan-dim);border:1px solid var(--border-cyan);}
-.module-card:hover .btn-card{transform:translateY(-1px);}
-.module-card:hover .btn-card-green{box-shadow:var(--shadow-green);}
-.module-card:hover .btn-card-purple{box-shadow:0 0 28px rgba(168,85,247,.3);}
-.module-card:hover .btn-card-cyan{box-shadow:var(--shadow-cyan);}
-
-/* Back link in a platform view */
-.back-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;border:1px solid var(--border);padding:6px 12px;border-radius:100px;transition:all .2s;white-space:nowrap;}
-.back-link:hover{color:var(--cyan);border-color:var(--border-cyan);background:var(--cyan-dim);}
-@media(max-width:600px){#wuList .section-header{flex-wrap:wrap;}}
 .wu-item{animation:card-in .4s ease both;}
 .wu-item.hide{display:none!important;}
 
@@ -331,7 +296,7 @@ body.plat-view #platformHub{display:none;}
             <h1 class="hero-title"><span data-i18n="hero.ctf">CTF</span> <span class="hl-cyan" data-i18n="hero.writeups">Write-ups</span><br><span data-i18n="hero.and">&amp;</span> <span class="hl-green">Solutions</span></h1>
             <p class="hero-sub" data-i18n="hero.sub">Machine walkthroughs from TryHackMe, Hack The Box and DockerLabs — with step-by-step solutions.</p>
             <div class="hero-stats-bar" style="margin-top:28px">
-              <div class="hstat-cell" style="color:var(--cyan)" data-filter-plat="">
+              <div class="hstat-cell" style="color:var(--cyan)" data-filter-plat="all">
                 <span class="hstat-val" id="stat-total" style="color:var(--cyan)">—</span>
                 <span class="hstat-label" data-i18n="hero.total">Total</span>
               </div>
@@ -375,90 +340,11 @@ body.plat-view #platformHub{display:none;}
     </div>
   </section>
 
-  <!-- PLATFORM HUB -->
-  <div class="container my-5" id="platformHub">
+  <!-- CARDS SECTION -->
+  <div class="container my-5">
+
     <div class="section-header reveal">
-      <span class="section-eyebrow" data-i18n="hub.eyebrow">Choose a Platform</span>
-      <div class="section-line"></div>
-    </div>
-    <div class="row g-4 mt-1">
-      <div class="col-md-4 reveal reveal-d1">
-        <a href="writeups.html?plat=tryhackme" class="module-card">
-          <div class="module-card-header">
-            <div class="mch-left">
-              <div class="mch-icon" style="background:rgba(168,85,247,.12);color:var(--purple)"><i class="bi bi-shield-fill"></i></div>
-              <span class="mch-name">TryHackMe</span>
-            </div>
-            <span class="mch-tag"><span id="hub-cnt-tryhackme">0</span> write-ups</span>
-          </div>
-          <div class="card-arcade-img-wrap">
-            <img src="assets/img/autothumbs/tryhackme.png" class="card-arcade-img" alt="TryHackMe">
-          </div>
-          <div class="module-card-body">
-            <div class="module-card-progress">
-              <div class="progress-label"><span data-i18n="hub.share">Share of write-ups</span><span id="hub-pct-tryhackme">0%</span></div>
-              <div class="progress-track"><div class="progress-fill" id="hub-bar-tryhackme" style="width:0%;background:linear-gradient(90deg,var(--purple),#a78bfa)"></div></div>
-            </div>
-            <p class="module-card-text" data-i18n="hub.thm.text">TryHackMe rooms and machines — from enumeration to root, explained step by step.</p>
-            <span class="btn-card btn-card-purple"><i class="bi bi-arrow-right"></i> <span data-i18n="hub.enter">View Write-ups</span></span>
-          </div>
-        </a>
-      </div>
-
-      <div class="col-md-4 reveal reveal-d2">
-        <a href="writeups.html?plat=hackthebox" class="module-card">
-          <div class="module-card-header">
-            <div class="mch-left">
-              <div class="mch-icon" style="background:rgba(255,230,0,.1);color:var(--green)"><i class="bi bi-box"></i></div>
-              <span class="mch-name">Hack The Box</span>
-            </div>
-            <span class="mch-tag"><span id="hub-cnt-hackthebox">0</span> write-ups</span>
-          </div>
-          <div class="card-arcade-img-wrap">
-            <img src="assets/img/autothumbs/htb.png" class="card-arcade-img" alt="Hack The Box">
-          </div>
-          <div class="module-card-body">
-            <div class="module-card-progress">
-              <div class="progress-label"><span data-i18n="hub.share">Share of write-ups</span><span id="hub-pct-hackthebox">0%</span></div>
-              <div class="progress-track"><div class="progress-fill" id="hub-bar-hackthebox" style="width:0%;background:linear-gradient(90deg,var(--green),#00cc6a)"></div></div>
-            </div>
-            <p class="module-card-text" data-i18n="hub.htb.text">Hack The Box machines — Active Directory, web exploitation and privilege escalation.</p>
-            <span class="btn-card btn-card-green"><i class="bi bi-arrow-right"></i> <span data-i18n="hub.enter">View Write-ups</span></span>
-          </div>
-        </a>
-      </div>
-
-      <div class="col-md-4 reveal reveal-d3">
-        <a href="writeups.html?plat=dockerlabs" class="module-card">
-          <div class="module-card-header">
-            <div class="mch-left">
-              <div class="mch-icon" style="background:rgba(0,234,255,.1);color:var(--cyan)"><i class="bi bi-diagram-3"></i></div>
-              <span class="mch-name">DockerLabs</span>
-            </div>
-            <span class="mch-tag"><span id="hub-cnt-dockerlabs">0</span> write-ups</span>
-          </div>
-          <div class="card-arcade-img-wrap">
-            <img src="assets/img/autothumbs/dockerlabs.png" class="card-arcade-img" alt="DockerLabs">
-          </div>
-          <div class="module-card-body">
-            <div class="module-card-progress">
-              <div class="progress-label"><span data-i18n="hub.share">Share of write-ups</span><span id="hub-pct-dockerlabs">0%</span></div>
-              <div class="progress-track"><div class="progress-fill" id="hub-bar-dockerlabs" style="width:0%;background:linear-gradient(90deg,var(--cyan),#67e8f9)"></div></div>
-            </div>
-            <p class="module-card-text" data-i18n="hub.docker.text">DockerLabs vulnerable containers — quick local labs solved step by step.</p>
-            <span class="btn-card btn-card-cyan"><i class="bi bi-arrow-right"></i> <span data-i18n="hub.enter">View Write-ups</span></span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- PLATFORM WRITE-UPS (writeups.html?plat=...) -->
-  <div class="container my-5" id="wuList">
-
-    <div class="section-header">
-      <a href="writeups.html" class="back-link"><i class="bi bi-arrow-left"></i> <span data-i18n="list.back">All platforms</span></a>
-      <span class="section-eyebrow" id="list-title">Write-ups</span>
+      <span class="section-eyebrow" data-i18n="section.available">Available Write-ups</span>
       <div class="section-line"></div>
       <div class="view-toggle ms-auto">
         <button class="view-btn active" id="btn-grid" title="Grid" data-i18n-title="view.grid"><i class="bi bi-grid-3x3-gap-fill"></i></button>
@@ -467,9 +353,16 @@ body.plat-view #platformHub{display:none;}
     </div>
 
     <!-- Controls -->
-    <div class="controls-wrap">
+    <div class="controls-wrap reveal reveal-d1">
       <div class="controls-header">
-        <div class="filter-group-label"><i class="bi bi-bar-chart"></i> <span data-i18n="filter.difficulty">Difficulty</span></div>
+        <div class="filter-group-label"><i class="bi bi-hdd-network"></i> <span data-i18n="filter.platform">Platform</span></div>
+        <div class="filters" id="platformFilters">
+          <button class="pill active" data-platform="all"><span data-i18n="filter.all">All</span> <span class="pill-count" id="cnt-all">0</span></button>
+          <button class="pill" data-platform="tryhackme"><i class="bi bi-shield-fill"></i> TryHackMe <span class="pill-count" id="cnt-thm">0</span></button>
+          <button class="pill" data-platform="hackthebox"><i class="bi bi-box"></i> HackTheBox <span class="pill-count" id="cnt-htb">0</span></button>
+          <button class="pill" data-platform="dockerlabs"><i class="bi bi-diagram-3"></i> DockerLabs <span class="pill-count" id="cnt-docker">0</span></button>
+        </div>
+        <div class="filter-group-label" style="margin-top:10px"><i class="bi bi-bar-chart"></i> <span data-i18n="filter.difficulty">Difficulty</span></div>
         <div class="filters" id="diffFilters">
           <button class="pill active" data-diff="all"><span data-i18n="filter.all">All</span></button>
           <button class="pill diff-easy" data-diff="easy"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block"></span> <span data-i18n="diff.easy">Easy</span></button>
@@ -532,13 +425,6 @@ window.I18N_ES = {
   "term.mode": "Modo:",
   "term.eduOnly": "Solo educativo",
   "section.available": "Write-ups Disponibles",
-  "hub.eyebrow": "Elige una Plataforma",
-  "hub.share": "Porcentaje de write-ups",
-  "hub.enter": "Ver Write-ups",
-  "hub.thm.text": "Rooms y máquinas de TryHackMe — de la enumeración a root, explicado paso a paso.",
-  "hub.htb.text": "Máquinas de Hack The Box — Active Directory, explotación web y escalada de privilegios.",
-  "hub.docker.text": "Contenedores vulnerables de DockerLabs — labs locales rápidos resueltos paso a paso.",
-  "list.back": "Todas las plataformas",
   "view.grid": "Cuadrícula",
   "view.list": "Lista",
   "filter.platform": "Plataforma",
@@ -611,55 +497,43 @@ document.addEventListener('DOMContentLoaded',async function(){
 
   function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-  /* Only these three platforms are shown on this page */
-  var PLATS={tryhackme:'TryHackMe',hackthebox:'Hack The Box',dockerlabs:'DockerLabs'};
   function platSlug(c){var s=(c||'').toLowerCase().trim();if(s.includes('try'))return'tryhackme';if(s.includes('hack'))return'hackthebox';if(s.includes('docker'))return'dockerlabs';return s||'other';}
   function diffSlug(d){var m={easy:'easy',medium:'medium',hard:'hard',insane:'crazy',crazy:'crazy','fácil':'easy',facil:'easy',medio:'medium','difícil':'hard',dificil:'hard',loco:'crazy'};return m[(d||'').toLowerCase().trim()]||'';}
   function platCls(p){var m={tryhackme:'plat-thm',hackthebox:'plat-htb',dockerlabs:'plat-docker'};return m[p]||'plat-other';}
+  function platLabel(p){var m={tryhackme:'TryHackMe',hackthebox:'HackTheBox',dockerlabs:'DockerLabs'};return m[p]||'Write-up';}
   function diffLabel(ds,raw,lang){var m={easy:{en:'Easy',es:'Fácil'},medium:{en:'Medium',es:'Media'},hard:{en:'Hard',es:'Difícil'},crazy:{en:'Insane',es:'Extrema'}};if(m[ds])return lang==='es'?m[ds].es:m[ds].en;return raw||ds;}
-
-  /* ?plat=tryhackme → that platform's write-ups; no param → platform hub */
-  var plat=(new URLSearchParams(location.search).get('plat')||'').toLowerCase();
-  if(!PLATS.hasOwnProperty(plat))plat='';
-  if(plat){
-    document.body.classList.add('plat-view');
-    document.getElementById('list-title').textContent=PLATS[plat]+' Write-ups';
-    document.title=PLATS[plat]+' Write-ups · Buda Hack Security';
-  }
-
-  /* Hero stat cells jump to a platform */
-  document.querySelectorAll('.hstat-cell[data-filter-plat]').forEach(function(cell){
-    cell.style.cursor='pointer';
-    cell.addEventListener('click',function(){
-      var p=cell.dataset.filterPlat;
-      location.href='writeups.html'+(p?'?plat='+p:'');
-    });
-  });
 
   var data=[];
   try{var res=await fetch('data/writeups.json',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);data=await res.json();}
-  catch(e){console.error(e);if(plat)emptyMsg.style.display='block';return;}
+  catch(e){console.error(e);emptyMsg.style.display='block';return;}
   if(!Array.isArray(data))data=[];
-  data=data.filter(function(d){return PLATS.hasOwnProperty(platSlug(d.category||''));});
+  /* picoCTF write-ups are not listed on this page */
+  data=data.filter(function(d){var p=platSlug(d.category||'');return p==='tryhackme'||p==='hackthebox'||p==='dockerlabs';});
+  if(data.length===0){emptyMsg.style.display='block';return;}
 
   /* Counts */
   var counts={total:data.length,tryhackme:0,hackthebox:0,dockerlabs:0};
-  data.forEach(function(d){counts[platSlug(d.category||'')]++;});
+  data.forEach(function(d){var p=platSlug(d.category||'');if(counts[p]!==undefined)counts[p]++;});
 
   function animCount(el,target){if(!el)return;var start=null;(function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.floor(p*target);if(p<1)requestAnimationFrame(step);else el.textContent=target;})(performance.now());}
   var statsObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;animCount(document.getElementById('stat-total'),counts.total);animCount(document.getElementById('stat-thm'),counts.tryhackme);animCount(document.getElementById('stat-htb'),counts.hackthebox);animCount(document.getElementById('stat-docker'),counts.dockerlabs);statsObs.disconnect();});},{threshold:.3});
   statsObs.observe(document.querySelector('.hero-stats-bar'));
+
+  /* Pill counts */
+  function setPillCount(id,n){var el=document.getElementById(id);if(el)el.textContent=n;}
+  setPillCount('cnt-all',counts.total);setPillCount('cnt-thm',counts.tryhackme);setPillCount('cnt-htb',counts.hackthebox);setPillCount('cnt-docker',counts.dockerlabs);
   if(termCount)termCount.textContent=counts.total;
 
-  /* Hub cards: count + share of all write-ups */
-  Object.keys(PLATS).forEach(function(p){
-    var pct=counts.total?Math.round(counts[p]/counts.total*100):0;
-    var c=document.getElementById('hub-cnt-'+p),pc=document.getElementById('hub-pct-'+p),bar=document.getElementById('hub-bar-'+p);
-    if(c)c.textContent=counts[p];if(pc)pc.textContent=pct+'%';if(bar)bar.style.width=pct+'%';
+  /* Click-to-filter stat cells */
+  document.querySelectorAll('.hstat-cell[data-filter-plat]').forEach(function(cell){
+    cell.style.cursor='pointer';
+    cell.addEventListener('click',function(){
+      var plat=cell.dataset.filterPlat;
+      document.querySelectorAll('#platformFilters .pill').forEach(function(b){b.classList.remove('active');});
+      var target=document.querySelector('#platformFilters .pill[data-platform="'+plat+'"]');
+      if(target){target.classList.add('active');activePlat=plat;applyFilters();}
+    });
   });
-  if(!plat)return;
-
-  var docs=data.filter(function(d){return platSlug(d.category||'')===plat;});
 
   /* Render cards */
   var cardTextWu={
@@ -672,19 +546,19 @@ document.addEventListener('DOMContentLoaded',async function(){
     var ct=cardTextWu[lang]||cardTextWu.en;
     grid.innerHTML='';
     var frag=document.createDocumentFragment();
-    docs.forEach(function(doc,idx){
-      var ds=diffSlug(doc.difficulty||'');
+    data.forEach(function(doc,idx){
+      var plat=platSlug(doc.category||''),ds=diffSlug(doc.difficulty||'');
       var thumb=esc(doc.thumb||'assets/img/autothumbs/default.png'),title=esc(doc.title||'Untitled');
       var descSrc=(lang==='es'&&doc.description_es)?doc.description_es:(doc.description||'');
       var desc=esc(descSrc.slice(0,155)),dateTxt=esc(doc.date||'');
       var link=esc('ver.html?doc='+encodeURIComponent(doc.slug||''));
       var item=document.createElement('div');
       item.className='wu-item';item.style.animationDelay=(idx*0.04)+'s';
-      item.dataset.diff=ds;
+      item.dataset.platform=plat;item.dataset.diff=ds;
       item.dataset.search=(title+' '+(doc.description||'')+' '+(doc.tags||'')).toLowerCase();
       item.innerHTML='<div class="neon-card">'
         +'<div class="wu-thumb"><img src="'+thumb+'" alt="'+title+'" loading="lazy"><div class="wu-thumb-overlay"></div>'
-        +'<div class="thumb-badges"><span class="plat-badge '+platCls(plat)+'">'+PLATS[plat]+'</span></div>'
+        +'<div class="thumb-badges"><span class="plat-badge '+platCls(plat)+'">'+platLabel(plat)+'</span></div>'
         +(ds?'<span class="diff-badge '+ds+' diff-pos">'+esc(diffLabel(ds,doc.difficulty,lang))+'</span>':'')
         +'</div>'
         +'<div class="card-body-inner">'
@@ -702,18 +576,24 @@ document.addEventListener('DOMContentLoaded',async function(){
     items=Array.from(grid.querySelectorAll('.wu-item'));
     applyFilters();
   }
-  var activeDiff='all';
+  var activePlat='all',activeDiff='all';
 
   function applyFilters(){
     var q=(searchInput.value||'').trim().toLowerCase(),visible=0,lang=(window.bhsGetLang&&window.bhsGetLang())||'en';
     items.forEach(function(item){
-      var show=(activeDiff==='all'||item.dataset.diff===activeDiff)&&(!q||(item.dataset.search||'').includes(q));
+      var show=(activePlat==='all'||item.dataset.platform===activePlat)&&(activeDiff==='all'||item.dataset.diff===activeDiff)&&(!q||(item.dataset.search||'').includes(q));
       item.classList.toggle('hide',!show);if(show)visible++;
     });
     emptyMsg.style.display=visible===0?'block':'none';
     searchCount.textContent=q?visible+(lang==='es'?' resultados':' results'):'';
   }
 
+  document.querySelectorAll('#platformFilters .pill[data-platform]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('#platformFilters .pill').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');activePlat=(btn.dataset.platform||'all').toLowerCase();applyFilters();
+    });
+  });
   document.querySelectorAll('#diffFilters .pill[data-diff]').forEach(function(btn){
     btn.addEventListener('click',function(){
       document.querySelectorAll('#diffFilters .pill').forEach(function(b){b.classList.remove('active');});
