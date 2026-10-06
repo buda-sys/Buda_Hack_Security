@@ -149,11 +149,9 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .pill[data-platform="tryhackme"] i{color:var(--purple);}
 .pill[data-platform="hackthebox"] i{color:var(--green);}
 .pill[data-platform="dockerlabs"] i{color:var(--cyan);}
-.pill[data-platform="picoctf"] i{color:var(--yellow);}
 .pill.active[data-platform="tryhackme"]{color:var(--purple);border-color:var(--border-purp);background:var(--purple-dim);}
 .pill.active[data-platform="hackthebox"]{color:var(--green);border-color:var(--border-green);background:var(--green-dim);}
 .pill.active[data-platform="dockerlabs"]{color:var(--cyan);border-color:var(--border-cyan);background:var(--cyan-dim);}
-.pill.active[data-platform="picoctf"]{color:var(--yellow);border-color:var(--border-yellow);background:var(--yellow-dim);}
 .pill-count{font-family:var(--mono);font-size:8px;background:var(--bg-overlay);color:var(--text-muted);padding:1px 6px;border-radius:100px;border:1px solid var(--border);}
 .search-row{display:flex;align-items:center;gap:10px;padding:10px 20px;transition:border-color .2s;border-top:1px solid var(--border);}
 .search-row:focus-within{border-top-color:var(--border-cyan);}
@@ -167,7 +165,6 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .plat-thm      {color:var(--green);  background:var(--green-dim); border:1px solid var(--border-green);}
 .plat-htb      {color:var(--green);  background:var(--green-dim); border:1px solid var(--border-green);}
 .plat-docker   {color:var(--cyan);   background:var(--cyan-dim);  border:1px solid var(--border-cyan);}
-.plat-picoctf  {color:var(--yellow); background:var(--yellow-dim);border:1px solid var(--border-yellow);}
 .plat-other    {color:var(--purple);  background:var(--purple-dim);border:1px solid var(--border-purp);}
 
 /* Difficulty badge */
@@ -179,8 +176,17 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .diff-badge.crazy {color:var(--purple);background:var(--purple-dim);border:1px solid var(--border-purp);}
 
 /* GRID */
-#cardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
-#cardsGrid.list-view{grid-template-columns:1fr;}
+#cardsGrid{display:flex;flex-direction:column;gap:48px;}
+.plat-section.hide{display:none;}
+.plat-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+.plat-head i{font-size:16px;}
+.plat-head-count{font-size:9px;color:var(--text-muted);background:var(--bg-overlay);border:1px solid var(--border);padding:2px 8px;border-radius:100px;letter-spacing:1px;}
+.plat-head-line{flex:1;height:1px;background:var(--border);}
+.plat-section[data-platform="tryhackme"] .plat-head{color:var(--purple);}
+.plat-section[data-platform="hackthebox"] .plat-head{color:var(--green);}
+.plat-section[data-platform="dockerlabs"] .plat-head{color:var(--cyan);}
+.wu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+#cardsGrid.list-view .wu-grid{grid-template-columns:1fr;}
 .wu-item{animation:card-in .4s ease both;}
 .wu-item.hide{display:none!important;}
 
@@ -297,7 +303,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
           <div class="hero-content">
             <div class="hero-eyebrow" data-i18n="hero.eyebrow">Technical Reports &amp; Walkthroughs</div>
             <h1 class="hero-title"><span data-i18n="hero.ctf">CTF</span> <span class="hl-cyan" data-i18n="hero.writeups">Write-ups</span><br><span data-i18n="hero.and">&amp;</span> <span class="hl-green">Solutions</span></h1>
-            <p class="hero-sub" data-i18n="hero.sub">Machine walkthroughs from TryHackMe, Hack The Box, DockerLabs and more — with step-by-step solutions.</p>
+            <p class="hero-sub" data-i18n="hero.sub">Machine walkthroughs from TryHackMe, Hack The Box and DockerLabs — with step-by-step solutions.</p>
             <div class="hero-stats-bar" style="margin-top:28px">
               <div class="hstat-cell" style="color:var(--cyan)" data-filter-plat="all">
                 <span class="hstat-val" id="stat-total" style="color:var(--cyan)">—</span>
@@ -314,10 +320,6 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
               <div class="hstat-cell" style="color:var(--cyan)" data-filter-plat="dockerlabs">
                 <span class="hstat-val" style="color:var(--cyan)" id="stat-docker">—</span>
                 <span class="hstat-label">DockerLabs</span>
-              </div>
-              <div class="hstat-cell" style="color:var(--yellow)" data-filter-plat="picoctf">
-                <span class="hstat-val" style="color:var(--yellow)" id="stat-ctf">—</span>
-                <span class="hstat-label">CTF</span>
               </div>
             </div>
           </div>
@@ -368,7 +370,6 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
           <button class="pill" data-platform="tryhackme"><i class="bi bi-shield-fill"></i> TryHackMe <span class="pill-count" id="cnt-thm">0</span></button>
           <button class="pill" data-platform="hackthebox"><i class="bi bi-box"></i> HackTheBox <span class="pill-count" id="cnt-htb">0</span></button>
           <button class="pill" data-platform="dockerlabs"><i class="bi bi-diagram-3"></i> DockerLabs <span class="pill-count" id="cnt-docker">0</span></button>
-          <button class="pill" data-platform="picoctf"><i class="bi bi-flag"></i> CTF <span class="pill-count" id="cnt-ctf">0</span></button>
         </div>
         <div class="filter-group-label" style="margin-top:10px"><i class="bi bi-bar-chart"></i> <span data-i18n="filter.difficulty">Difficulty</span></div>
         <div class="filters" id="diffFilters">
@@ -424,7 +425,7 @@ window.I18N_ES = {
   "hero.ctf": "CTF",
   "hero.writeups": "Write-ups",
   "hero.and": "y",
-  "hero.sub": "Walkthroughs de máquinas de TryHackMe, Hack The Box, DockerLabs y más — con soluciones paso a paso.",
+  "hero.sub": "Walkthroughs de máquinas de TryHackMe, Hack The Box y DockerLabs — con soluciones paso a paso.",
   "hero.total": "Total",
   "term.loaded": "Cargados:",
   "term.writeupsWord": "write-ups",
@@ -505,28 +506,36 @@ document.addEventListener('DOMContentLoaded',async function(){
 
   function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-  function platSlug(c){var s=(c||'').toLowerCase().trim();if(s.includes('try'))return'tryhackme';if(s.includes('hack'))return'hackthebox';if(s.includes('docker'))return'dockerlabs';if(s.includes('pico')||s.includes('ctf'))return'picoctf';return s||'other';}
+  function platSlug(c){var s=(c||'').toLowerCase().trim();if(s.includes('try'))return'tryhackme';if(s.includes('hack'))return'hackthebox';if(s.includes('docker'))return'dockerlabs';return s||'other';}
   function diffSlug(d){var m={easy:'easy',medium:'medium',hard:'hard',insane:'crazy',crazy:'crazy','fácil':'easy',facil:'easy',medio:'medium','difícil':'hard',dificil:'hard',loco:'crazy'};return m[(d||'').toLowerCase().trim()]||'';}
-  function platCls(p){var m={tryhackme:'plat-thm',hackthebox:'plat-htb',dockerlabs:'plat-docker',picoctf:'plat-picoctf'};return m[p]||'plat-other';}
-  function platLabel(p){var m={tryhackme:'TryHackMe',hackthebox:'HackTheBox',dockerlabs:'DockerLabs',picoctf:'CTF'};return m[p]||'Write-up';}
+  function platCls(p){var m={tryhackme:'plat-thm',hackthebox:'plat-htb',dockerlabs:'plat-docker'};return m[p]||'plat-other';}
+  function platLabel(p){var m={tryhackme:'TryHackMe',hackthebox:'HackTheBox',dockerlabs:'DockerLabs'};return m[p]||'Write-up';}
   function diffLabel(ds,raw,lang){var m={easy:{en:'Easy',es:'Fácil'},medium:{en:'Medium',es:'Media'},hard:{en:'Hard',es:'Difícil'},crazy:{en:'Insane',es:'Extrema'}};if(m[ds])return lang==='es'?m[ds].es:m[ds].en;return raw||ds;}
 
   var data=[];
   try{var res=await fetch('data/writeups.json',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);data=await res.json();}
   catch(e){console.error(e);emptyMsg.style.display='block';return;}
-  if(!Array.isArray(data)||data.length===0){emptyMsg.style.display='block';return;}
+  if(!Array.isArray(data))data=[];
+  /* Only the three platforms get a section on this page */
+  var PLATS=[
+    {id:'tryhackme',label:'TryHackMe',icon:'bi-shield-fill'},
+    {id:'hackthebox',label:'Hack The Box',icon:'bi-box'},
+    {id:'dockerlabs',label:'DockerLabs',icon:'bi-diagram-3'}
+  ];
+  data=data.filter(function(d){var p=platSlug(d.category||'');return PLATS.some(function(x){return x.id===p;});});
+  if(data.length===0){emptyMsg.style.display='block';return;}
 
   /* Counts */
-  var counts={total:data.length,tryhackme:0,hackthebox:0,dockerlabs:0,picoctf:0};
+  var counts={total:data.length,tryhackme:0,hackthebox:0,dockerlabs:0};
   data.forEach(function(d){var p=platSlug(d.category||'');if(counts[p]!==undefined)counts[p]++;});
 
   function animCount(el,target){if(!el)return;var start=null;(function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.floor(p*target);if(p<1)requestAnimationFrame(step);else el.textContent=target;})(performance.now());}
-  var statsObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;animCount(document.getElementById('stat-total'),counts.total);animCount(document.getElementById('stat-thm'),counts.tryhackme);animCount(document.getElementById('stat-htb'),counts.hackthebox);animCount(document.getElementById('stat-docker'),counts.dockerlabs);animCount(document.getElementById('stat-ctf'),counts.picoctf);statsObs.disconnect();});},{threshold:.3});
+  var statsObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;animCount(document.getElementById('stat-total'),counts.total);animCount(document.getElementById('stat-thm'),counts.tryhackme);animCount(document.getElementById('stat-htb'),counts.hackthebox);animCount(document.getElementById('stat-docker'),counts.dockerlabs);statsObs.disconnect();});},{threshold:.3});
   statsObs.observe(document.querySelector('.hero-stats-bar'));
 
   /* Pill counts */
   function setPillCount(id,n){var el=document.getElementById(id);if(el)el.textContent=n;}
-  setPillCount('cnt-all',counts.total);setPillCount('cnt-thm',counts.tryhackme);setPillCount('cnt-htb',counts.hackthebox);setPillCount('cnt-docker',counts.dockerlabs);setPillCount('cnt-ctf',counts.picoctf);
+  setPillCount('cnt-all',counts.total);setPillCount('cnt-thm',counts.tryhackme);setPillCount('cnt-htb',counts.hackthebox);setPillCount('cnt-docker',counts.dockerlabs);
   if(termCount)termCount.textContent=counts.total;
 
   /* Click-to-filter stat cells */
@@ -550,7 +559,16 @@ document.addEventListener('DOMContentLoaded',async function(){
     var lang=(window.bhsGetLang&&window.bhsGetLang())||'en';
     var ct=cardTextWu[lang]||cardTextWu.en;
     grid.innerHTML='';
-    var frag=document.createDocumentFragment();
+    var frag=document.createDocumentFragment(),sectionGrids={};
+    PLATS.forEach(function(p){
+      var sec=document.createElement('section');
+      sec.className='plat-section';sec.dataset.platform=p.id;
+      sec.innerHTML='<div class="plat-head"><i class="bi '+p.icon+'"></i><span>'+p.label+'</span>'
+        +'<span class="plat-head-count">'+counts[p.id]+'</span><span class="plat-head-line"></span></div>'
+        +'<div class="wu-grid"></div>';
+      sectionGrids[p.id]=sec.querySelector('.wu-grid');
+      frag.appendChild(sec);
+    });
     data.forEach(function(doc,idx){
       var plat=platSlug(doc.category||''),ds=diffSlug(doc.difficulty||'');
       var thumb=esc(doc.thumb||'assets/img/autothumbs/default.png'),title=esc(doc.title||'Untitled');
@@ -575,7 +593,7 @@ document.addEventListener('DOMContentLoaded',async function(){
         +'<div class="card-actions"><a href="'+link+'" class="open-btn"><i class="bi bi-arrow-right-circle"></i> '+ct.view+'</a>'
         +'<span class="card-slug">#'+(esc(doc.slug||String(idx+1).padStart(3,'0')))+'</span></div>'
       +'</div>';
-      frag.appendChild(item);
+      sectionGrids[plat].appendChild(item);
     });
     grid.appendChild(frag);
     items=Array.from(grid.querySelectorAll('.wu-item'));
@@ -588,6 +606,9 @@ document.addEventListener('DOMContentLoaded',async function(){
     items.forEach(function(item){
       var show=(activePlat==='all'||item.dataset.platform===activePlat)&&(activeDiff==='all'||item.dataset.diff===activeDiff)&&(!q||(item.dataset.search||'').includes(q));
       item.classList.toggle('hide',!show);if(show)visible++;
+    });
+    grid.querySelectorAll('.plat-section').forEach(function(sec){
+      sec.classList.toggle('hide',!sec.querySelector('.wu-item:not(.hide)'));
     });
     emptyMsg.style.display=visible===0?'block':'none';
     searchCount.textContent=q?visible+(lang==='es'?' resultados':' results'):'';
