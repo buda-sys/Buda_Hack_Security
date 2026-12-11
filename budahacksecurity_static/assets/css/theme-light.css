@@ -293,20 +293,28 @@ html[data-theme="light"] .hero-badge::after {
 }
 html[data-theme="light"] .hb-dot { background: #16a34a; }
 
-/* ── Home hero character-select avatar ── */
+/* ── Home hero character-select + challenge ── */
 html[data-theme="light"] .char-frame {
   background: radial-gradient(130% 120% at 50% -10%, rgba(139,92,246,.10), transparent 55%), #fff;
   border-color: rgba(15,23,42,.08);
   box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 18px 44px -14px rgba(15,23,42,.18);
 }
-html[data-theme="light"] .char-frame .cb { border-color: #d49a00; opacity: .8; }
-html[data-theme="light"] .hero-avatar-head { color: #b07d00; }
 html[data-theme="light"] .char-name { color: #0f172a; }
-html[data-theme="light"] .cs-key { color: #64748b; }
-html[data-theme="light"] .cs-val { color: #0f172a; }
-html[data-theme="light"] .cs-track { background: rgba(15,23,42,.14); }
-html[data-theme="light"] .cs-row:nth-child(1) .cs-fill { background: linear-gradient(90deg, #e09400, #d97706) !important; }
-html[data-theme="light"] .cs-row:nth-child(2) .cs-fill { background: linear-gradient(90deg, #6d28d9, #9333ea) !important; }
-html[data-theme="light"] .cs-row:nth-child(3) .cs-fill { background: linear-gradient(90deg, #0e7490, #0891b2) !important; }
-html[data-theme="light"] .char-select-btn { background: #f5b400; color: #000; }
-html[data-theme="light"] .char-frame.selected .char-select-btn { background: transparent; color: #b07d00; border-color: #d49a00; }
+html[data-theme="light"] .class-btn { background: #f3f4f8; border-color: rgba(15,23,42,.10); color: #64748b; }
+html[data-theme="light"] .class-btn:hover { color: #0f172a; border-color: rgba(15,23,42,.22); }
+html[data-theme="light"] .cstat-key { color: #64748b; }
+html[data-theme="light"] .cstat-val { color: #0f172a; }
+html[data-theme="light"] .cstat-track { background: rgba(15,23,42,.14); }
+html[data-theme="light"] .cstat-row:nth-child(1) .cstat-fill { background: linear-gradient(90deg, #e09400, #d97706) !important; }
+html[data-theme="light"] .cstat-row:nth-child(2) .cstat-fill { background: linear-gradient(90deg, #6d28d9, #9333ea) !important; }
+html[data-theme="light"] .cstat-row:nth-child(3) .cstat-fill { background: linear-gradient(90deg, #0e7490, #0891b2) !important; }
+html[data-theme="light"] .char-portrait .pimg { background: #0b1220; }
+/* challenge modal stays dark (terminal) in light mode too */
+html[data-theme="light"] .chal-win { background: #05080f; }
+html[data-theme="light"] .chal-head { background: #0b1220; }
+html[data-theme="light"] .chal-brief { color: #cbd5e1; }
+html[data-theme="light"] .chal-term { color: #cbd5e1; }
+html[data-theme="light"] .chal-inputline input { color: #f0f0f0; }
+
+html[data-theme="light"] .chal-term .muted { color: #8b97a7; }
+html[data-theme="light"] .chal-term .cmd { color: #ffffff; }

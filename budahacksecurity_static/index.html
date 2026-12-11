@@ -368,65 +368,116 @@
   }
 
   /* ════════════════════════════════════════
-     HERO AVATAR — character select
+     HERO — CHARACTER SELECT + CHALLENGE
   ════════════════════════════════════════ */
   .char-frame {
+    --accent: var(--green);
     position: relative; z-index: 2; overflow: hidden;
     border: 1px solid var(--border-hi); border-radius: var(--r-md);
     background: radial-gradient(130% 120% at 50% -10%, rgba(139,92,246,.12), transparent 55%), var(--bg-surface);
-    box-shadow: var(--shadow-card); padding: 26px 24px 22px;
+    box-shadow: var(--shadow-card); padding: 24px 22px 22px;
     animation: fade-up .8s .2s ease both;
     transition: border-color .3s, box-shadow .3s;
   }
-  .char-frame .cb { position: absolute; width: 18px; height: 18px; border: 2px solid var(--green); opacity: .65; }
+  .char-frame .cb { position: absolute; width: 18px; height: 18px; border: 2px solid var(--accent); opacity: .65; transition: border-color .3s; }
   .char-frame .cb.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
   .char-frame .cb.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
   .char-frame .cb.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
   .char-frame .cb.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
 
   .hero-avatar-head {
-    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
     font-family: var(--mono); font-size: 10px; letter-spacing: 2.5px;
-    text-transform: uppercase; color: var(--green);
+    text-transform: uppercase; color: var(--accent);
   }
-  .hero-avatar-head .p1 { background: var(--green); color: #000; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 1px; }
+  .hero-avatar-head .p1 { background: var(--accent); color: #000; font-weight: 700; padding: 2px 7px; border-radius: 4px; letter-spacing: 1px; }
   .hero-avatar-head .ln { flex: 1; height: 1px; background: var(--border); }
   .hero-avatar-head .blink { animation: blink-cursor 1s step-end infinite; }
 
-  .char-portrait { position: relative; width: 240px; max-width: 74%; margin: 0 auto; aspect-ratio: 1; }
+  /* class picker */
+  .class-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 7px; margin-bottom: 18px; }
+  .class-btn {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 10px 4px; background: var(--bg-raised); border: 1px solid var(--border);
+    border-radius: var(--r-sm); cursor: pointer; color: var(--text-muted);
+    font-family: var(--mono); font-size: 8px; letter-spacing: .5px; text-transform: uppercase;
+    transition: border-color .2s, color .2s, transform .15s, background .2s;
+  }
+  .class-btn i { font-size: 17px; line-height: 1; }
+  .class-btn span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .class-btn:hover { transform: translateY(-2px); color: var(--text-hi); border-color: var(--border-hi); }
+  .class-btn.active { color: #000; background: var(--caccent, var(--green)); border-color: var(--caccent, var(--green)); }
+  .class-btn .lock { position: absolute; top: 4px; right: 5px; font-size: 8px; opacity: .6; }
+  .class-btn.active .lock { color: #000; }
+
+  .char-portrait { position: relative; width: 190px; max-width: 60%; margin: 0 auto; aspect-ratio: 1; }
   .char-portrait::after {
     content: ''; position: absolute; inset: -10%; border-radius: 50%; z-index: 0;
-    background: conic-gradient(from 0deg, var(--green), var(--purple), var(--cyan), var(--green));
-    filter: blur(24px); opacity: .45; animation: spin-slow 9s linear infinite;
+    background: conic-gradient(from 0deg, var(--accent), var(--purple), var(--cyan), var(--accent));
+    filter: blur(22px); opacity: .42; animation: spin-slow 9s linear infinite;
   }
-  .char-portrait img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 20px rgba(139,92,246,.35)); transition: filter .3s; }
+  .char-portrait .pimg { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #05080f; filter: drop-shadow(0 0 20px rgba(139,92,246,.35)); transition: filter .3s; }
+  .char-portrait .pimg img { width: 100%; height: 100%; object-fit: cover; }
+  .char-portrait .pimg .ph { font-size: 70px; color: var(--accent); opacity: .9; }
   .char-portrait .scan { position: absolute; inset: 0; z-index: 2; border-radius: 50%; overflow: hidden; pointer-events: none; }
   .char-portrait .scan::before { content: ''; position: absolute; left: 0; right: 0; height: 32%; background: linear-gradient(180deg, transparent, rgba(255,230,0,.14), transparent); animation: char-scan 3.4s ease-in-out infinite; }
 
-  .char-name { text-align: center; font-family: var(--grotesk); font-size: 26px; font-weight: 700; color: var(--text-hi); letter-spacing: 1px; margin-top: 12px; }
-  .char-name .y { color: var(--green); }
-  .char-class { text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--purple); text-transform: uppercase; margin-top: 3px; }
+  .char-name { text-align: center; font-family: var(--grotesk); font-size: 24px; font-weight: 700; color: var(--text-hi); letter-spacing: 1px; margin-top: 12px; }
+  .char-name .y { color: var(--accent); }
+  .char-class { text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-top: 3px; min-height: 15px; }
 
-  .char-stats { display: flex; flex-direction: column; gap: 9px; margin: 18px 4px 4px; }
-  .cs-row { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10px; }
-  .cs-key { color: var(--text-muted); min-width: 66px; letter-spacing: 1px; }
-  .cs-track { flex: 1; height: 6px; background: var(--bg-raised); border-radius: 3px; overflow: hidden; }
-  .cs-fill { height: 100%; width: 0; border-radius: 3px; transition: width 1.2s ease; }
-  .cs-val { color: var(--text-hi); min-width: 26px; text-align: right; }
+  .cstat-list { display: flex; flex-direction: column; gap: 9px; margin: 16px 4px 4px; }
+  .cstat-row { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10px; }
+  .cstat-key { color: var(--text-muted); min-width: 66px; letter-spacing: 1px; }
+  .cstat-track { flex: 1; height: 6px; background: var(--bg-raised); border-radius: 3px; overflow: hidden; }
+  .cstat-fill { height: 100%; width: 0; border-radius: 3px; transition: width 1s ease; }
+  .cstat-val { color: var(--text-hi); min-width: 26px; text-align: right; }
 
-  .char-select-btn {
+  .char-start {
     display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 18px;
-    font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
-    color: #000; background: var(--green); border: 0; border-radius: var(--r-sm); padding: 13px; cursor: pointer;
-    transition: transform .15s, box-shadow .25s, background .25s, color .25s;
+    font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: #000; background: var(--accent); border: 0; border-radius: var(--r-sm); padding: 13px; cursor: pointer;
+    transition: transform .15s, box-shadow .25s, background .25s, color .25s, opacity .25s;
   }
-  .char-select-btn:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(255,230,0,.45); }
-  .char-frame.selected { border-color: var(--border-green); box-shadow: 0 0 0 1px var(--border-green), 0 0 46px rgba(255,230,0,.16); }
-  .char-frame.selected .char-select-btn { background: transparent; color: var(--green); border: 1px solid var(--green); cursor: default; transform: none; box-shadow: none; }
-  .char-frame.selected .char-portrait img { filter: drop-shadow(0 0 28px rgba(255,230,0,.5)); }
+  .char-start:hover { transform: translateY(-2px); box-shadow: 0 0 24px var(--accent-glow, rgba(255,230,0,.45)); }
+  .char-start.soon { background: transparent; color: var(--text-muted); border: 1px solid var(--border-hi); cursor: not-allowed; }
+  .char-start.soon:hover { transform: none; box-shadow: none; }
+  .char-start.done { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 
   @keyframes char-scan { 0%, 100% { top: -32%; } 50% { top: 100%; } }
   @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  /* ── challenge modal (simulated terminal) ── */
+  .chal-overlay {
+    position: fixed; inset: 0; z-index: 2000; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(1,4,10,.82); backdrop-filter: blur(6px);
+  }
+  .chal-overlay.open { display: flex; animation: chal-fade .25s ease; }
+  @keyframes chal-fade { from { opacity: 0; } to { opacity: 1; } }
+  .chal-win {
+    --accent: var(--green);
+    width: 100%; max-width: 680px; max-height: 88vh; display: flex; flex-direction: column;
+    background: var(--bg-surface); border: 1px solid var(--accent);
+    border-radius: var(--r-md); overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 24px 70px rgba(0,0,0,.6);
+  }
+  .chal-head { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--bg-raised); border-bottom: 1px solid var(--border); }
+  .chal-head .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .chal-head .dot.r { background: #ff5f57; } .chal-head .dot.y { background: #febc2e; } .chal-head .dot.g { background: #28c840; }
+  .chal-head .ttl { font-family: var(--mono); font-size: 11px; color: var(--text-muted); letter-spacing: 1px; margin-left: 6px; }
+  .chal-head .x { margin-left: auto; background: none; border: 0; color: var(--text-muted); font-size: 18px; cursor: pointer; line-height: 1; padding: 0 4px; transition: color .2s; }
+  .chal-head .x:hover { color: var(--text-hi); }
+  .chal-brief { padding: 14px 16px; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: var(--text-body); border-bottom: 1px solid var(--border); background: rgba(139,92,246,.04); }
+  .chal-brief b { color: var(--accent); }
+  .chal-term { flex: 1; overflow-y: auto; padding: 14px 16px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--text-body); min-height: 180px; }
+  .chal-term .l { white-space: pre-wrap; word-break: break-word; }
+  .chal-term .pr { color: var(--accent); } .chal-term .cmd { color: var(--text-hi); }
+  .chal-term .ok { color: var(--green); } .chal-term .err { color: #ff6b6b; } .chal-term .muted { color: var(--text-muted); } .chal-term .cy { color: var(--cyan); }
+  .chal-flag { margin-top: 10px; padding: 12px 14px; border: 1px dashed var(--green); border-radius: var(--r-sm); background: rgba(255,230,0,.06); color: var(--green); font-family: var(--mono); font-size: 13px; letter-spacing: 1px; }
+  .chal-inputline { display: flex; align-items: center; gap: 8px; padding: 10px 16px 14px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 13px; }
+  .chal-inputline .ps { color: var(--accent); white-space: nowrap; }
+  .chal-inputline input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--text-hi); font-family: var(--mono); font-size: 13px; caret-color: var(--accent); }
 
   /* ════════════════════════════════════════
      SECTION HEADER
@@ -1069,30 +1120,27 @@
           </div>
         </div>
 
-        <!-- RIGHT: Character Select Avatar -->
+        <!-- RIGHT: Character Select + Challenge -->
         <div class="col-lg-6">
           <div class="char-frame" id="char-frame">
             <span class="cb tl"></span><span class="cb tr"></span>
             <span class="cb bl"></span><span class="cb br"></span>
             <div class="hero-avatar-head">
               <span class="p1">P1</span>
-              <span data-i18n="hero.selectChar">Select Character</span>
+              <span data-i18n="hero.selectClass">Select Your Class</span>
               <span class="ln"></span>
               <span class="blink">_</span>
             </div>
+            <div class="class-grid" id="class-grid" role="tablist"></div>
             <div class="char-portrait">
               <span class="scan"></span>
-              <img src="assets/img/avatar.png" alt="Buda-sys" loading="lazy">
+              <span class="pimg" id="char-pimg"><i class="bi bi-person-fill ph"></i></span>
             </div>
-            <div class="char-name">BUDA-<span class="y">SYS</span></div>
-            <div class="char-class" data-i18n="hero.charClass">Pentester · Red Team</div>
-            <div class="char-stats">
-              <div class="cs-row"><span class="cs-key" data-i18n="hero.statOffense">OFFENSE</span><span class="cs-track"><span class="cs-fill" data-w="78" style="background:linear-gradient(90deg,var(--green),#ffee33)"></span></span><span class="cs-val">78</span></div>
-              <div class="cs-row"><span class="cs-key" data-i18n="hero.statStealth">STEALTH</span><span class="cs-track"><span class="cs-fill" data-w="66" style="background:linear-gradient(90deg,#6d28d9,var(--purple))"></span></span><span class="cs-val">66</span></div>
-              <div class="cs-row"><span class="cs-key" data-i18n="hero.statRecon">RECON</span><span class="cs-track"><span class="cs-fill" data-w="72" style="background:linear-gradient(90deg,#0e7490,var(--cyan))"></span></span><span class="cs-val">72</span></div>
-            </div>
-            <button type="button" class="char-select-btn" id="char-select-btn">
-              <i class="bi bi-controller"></i> <span data-i18n="hero.selectBtn">Select</span>
+            <div class="char-name" id="char-name">—</div>
+            <div class="char-class" id="char-class"></div>
+            <div class="cstat-list" id="char-stats"></div>
+            <button type="button" class="char-start" id="char-start">
+              <i class="bi bi-controller"></i> <span>Select a class</span>
             </button>
           </div>
         </div>
@@ -1310,6 +1358,23 @@
     </section>
   </div>
 
+  <!-- ═══ CHALLENGE MODAL (simulated terminal) ═══ -->
+  <div class="chal-overlay" id="chal-overlay" aria-hidden="true">
+    <div class="chal-win" id="chal-win" role="dialog" aria-modal="true" aria-label="Challenge terminal">
+      <div class="chal-head">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="ttl" id="chal-title">terminal</span>
+        <button type="button" class="x" id="chal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="chal-brief" id="chal-brief"></div>
+      <div class="chal-term" id="chal-term"></div>
+      <div class="chal-inputline">
+        <span class="ps" id="chal-ps">$</span>
+        <input type="text" id="chal-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="command input">
+      </div>
+    </div>
+  </div>
+
   <!-- ═══ FOOTER ═══ -->
   <footer class="footer text-center">
     <div class="container">
@@ -1345,13 +1410,7 @@ window.I18N_ES = {
   "hero.accessLevel": "Nivel de Acceso",
   "hero.score": "Puntaje",
   "hero.activeModules": "Módulos Activos",
-  "hero.selectChar": "Elige Personaje",
-  "hero.charClass": "Pentester · Red Team",
-  "hero.statOffense": "OFENSIVA",
-  "hero.statStealth": "SIGILO",
-  "hero.statRecon": "RECON",
-  "hero.selectBtn": "Seleccionar",
-  "hero.selectedBtn": "Seleccionado",
+  "hero.selectClass": "Elige tu Clase",
   "modules.eyebrow": "Módulos Autorizados",
   "modules.completion": "Progreso",
   "modules.enter": "Entrar al Módulo",
@@ -1831,22 +1890,219 @@ window.I18N_ES = {
   els.forEach(function(el){io.observe(el);});
 })();
 
-/* ── CHARACTER SELECT avatar ── */
+/* ── CHARACTER SELECT + CHALLENGE ENGINE ── */
 (function(){
-  var frame=document.getElementById('char-frame'); if(!frame) return;
-  // fill stat bars
-  setTimeout(function(){
-    frame.querySelectorAll('.cs-fill').forEach(function(el){ el.style.width=(el.dataset.w||0)+'%'; });
-  }, 500);
-  var btn=document.getElementById('char-select-btn'); if(!btn) return;
-  var lbl=btn.querySelector('[data-i18n]'), ico=btn.querySelector('i');
-  btn.addEventListener('click', function(){
-    if(frame.classList.contains('selected')) return;
-    frame.classList.add('selected');
-    var es=(window.bhsGetLang && window.bhsGetLang()==='es');
-    if(ico) ico.className='bi bi-check-lg';
-    if(lbl){ lbl.setAttribute('data-i18n','hero.selectedBtn'); lbl.dataset.i18nOrig='Selected'; lbl.textContent=es?'Seleccionado':'Selected'; }
+  var frame=document.getElementById('char-frame');
+  var grid=document.getElementById('class-grid');
+  if(!frame||!grid) return;
+
+  function es(){ return (window.bhsGetLang && window.bhsGetLang()==='es'); }
+  function t(o){ return (o && typeof o==='object') ? (es()?o.es:o.en) : o; }
+  function solved(){ try { return JSON.parse(localStorage.getItem('bhs-solved')||'[]'); } catch(e){ return []; } }
+  function markSolved(id){ try { var s=solved(); if(s.indexOf(id)<0){ s.push(id); localStorage.setItem('bhs-solved', JSON.stringify(s)); } } catch(e){} }
+
+  /* ---- Character roster (demo: pentester playable) ---- */
+  var CHARS=[
+    { id:'pentester', icon:'bi-ethernet', accent:'#ffe600', glow:'rgba(255,230,0,.45)', playable:true,
+      name:{en:'PENTESTER', es:'PENTESTER'},
+      role:{en:'Recon & Exploitation', es:'Reconocimiento y Explotación'},
+      stats:[['OFFENSE',72,'#ffe600,#ffee33'],['STEALTH',55,'#6d28d9,#a855f7'],['RECON',90,'#0e7490,#22d3ee']] },
+    { id:'redteam', icon:'bi-incognito', accent:'#a855f7', glow:'rgba(168,85,247,.45)', playable:false,
+      name:{en:'RED TEAM', es:'RED TEAM'},
+      role:{en:'Evasion & C2', es:'Evasión y C2'},
+      stats:[['OFFENSE',85,'#ffe600,#ffee33'],['STEALTH',92,'#6d28d9,#a855f7'],['RECON',60,'#0e7490,#22d3ee']] },
+    { id:'cracker', icon:'bi-key-fill', accent:'#22d3ee', glow:'rgba(34,211,238,.45)', playable:false,
+      name:{en:'CRACKER', es:'CRACKER'},
+      role:{en:'Passwords & Hashes', es:'Contraseñas y Hashes'},
+      stats:[['OFFENSE',80,'#ffe600,#ffee33'],['STEALTH',48,'#6d28d9,#a855f7'],['RECON',70,'#0e7490,#22d3ee']] },
+    { id:'analyst', icon:'bi-graph-up-arrow', accent:'#38bdf8', glow:'rgba(56,189,248,.45)', playable:false,
+      name:{en:'ANALYST', es:'ANALISTA'},
+      role:{en:'Blue Team & SOC', es:'Blue Team y SOC'},
+      stats:[['OFFENSE',40,'#ffe600,#ffee33'],['STEALTH',65,'#6d28d9,#a855f7'],['RECON',88,'#0e7490,#22d3ee']] },
+    { id:'forensics', icon:'bi-fingerprint', accent:'#f472b6', glow:'rgba(244,114,182,.45)', playable:false,
+      name:{en:'FORENSICS', es:'FORENSE'},
+      role:{en:'DFIR & Evidence', es:'DFIR y Evidencia'},
+      stats:[['OFFENSE',35,'#ffe600,#ffee33'],['STEALTH',58,'#6d28d9,#a855f7'],['RECON',82,'#0e7490,#22d3ee']] }
+  ];
+
+  var current=CHARS[0];
+
+  /* ---- build class picker ---- */
+  CHARS.forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button'; b.className='class-btn'; b.dataset.id=c.id;
+    b.style.setProperty('--caccent', c.accent);
+    b.innerHTML='<i class="bi '+c.icon+'"></i><span>'+t(c.name)+'</span>'+
+      (c.playable?'':'<i class="bi bi-lock-fill lock"></i>');
+    b.addEventListener('click', function(){ select(c.id); });
+    grid.appendChild(b);
   });
+
+  var pimg=document.getElementById('char-pimg');
+  var nameEl=document.getElementById('char-name');
+  var classEl=document.getElementById('char-class');
+  var statsEl=document.getElementById('char-stats');
+  var startBtn=document.getElementById('char-start');
+
+  function select(id){
+    var c=CHARS.filter(function(x){return x.id===id;})[0]; if(!c) return;
+    current=c;
+    frame.style.setProperty('--accent', c.accent);
+    frame.style.setProperty('--accent-glow', c.glow);
+    // active chip
+    grid.querySelectorAll('.class-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.id===id); });
+    // portrait: try image, fall back to icon
+    var done=solved().indexOf(id)>-1;
+    pimg.innerHTML='<i class="bi '+c.icon+' ph"></i>';
+    var img=new Image();
+    img.onload=function(){ pimg.innerHTML=''; pimg.appendChild(img); };
+    img.alt=t(c.name); img.src='assets/img/chars/'+id+'.png';
+    // name / role
+    nameEl.innerHTML='BUDA-<span class="y">'+t(c.name)+'</span>';
+    classEl.textContent=t(c.role);
+    // stats
+    statsEl.innerHTML='';
+    c.stats.forEach(function(s){
+      var row=document.createElement('div'); row.className='cstat-row';
+      row.innerHTML='<span class="cstat-key">'+s[0]+'</span><span class="cstat-track"><span class="cstat-fill" style="background:linear-gradient(90deg,'+s[2]+')"></span></span><span class="cstat-val">'+s[1]+'</span>';
+      statsEl.appendChild(row);
+      var fill=row.querySelector('.cstat-fill');
+      requestAnimationFrame(function(){ setTimeout(function(){ fill.style.width=s[1]+'%'; }, 60); });
+    });
+    // start button
+    startBtn.className='char-start'+(c.playable?(done?' done':''):' soon');
+    var ic=startBtn.querySelector('i'), sp=startBtn.querySelector('span');
+    if(!c.playable){ ic.className='bi bi-lock-fill'; sp.textContent=es()?'Próximamente':'Soon'; }
+    else if(done){ ic.className='bi bi-check-lg'; sp.textContent=es()?'Completado — reintentar':'Completed — replay'; }
+    else { ic.className='bi bi-play-fill'; sp.textContent=es()?'Iniciar desafío':'Start challenge'; }
+  }
+
+  startBtn.addEventListener('click', function(){
+    if(current && current.playable && CHAL[current.id]) openChallenge(current);
+  });
+
+  document.addEventListener('bhs:langchange', function(){
+    // re-render labels on language switch
+    grid.innerHTML='';
+    CHARS.forEach(function(c){
+      var b=document.createElement('button');
+      b.type='button'; b.className='class-btn'+(c.id===current.id?' active':''); b.dataset.id=c.id;
+      b.style.setProperty('--caccent', c.accent);
+      b.innerHTML='<i class="bi '+c.icon+'"></i><span>'+t(c.name)+'</span>'+(c.playable?'':'<i class="bi bi-lock-fill lock"></i>');
+      b.addEventListener('click', function(){ select(c.id); });
+      grid.appendChild(b);
+    });
+    select(current.id);
+  });
+
+  select('pentester');
+
+  /* ================= CHALLENGES ================= */
+  var CHAL={
+    pentester:{
+      title:'pentester@bhs-lab:~',
+      flag:'BHS{p0rt_sc4n_r3c0n}',
+      brief:{
+        en:'<b>TARGET 10.10.14.7</b> is online. Exactly one TCP port is open. Scan the host, find the port and submit it. Type <b>help</b> if you get stuck.',
+        es:'<b>OBJETIVO 10.10.14.7</b> está en línea. Exactamente un puerto TCP está abierto. Escanea el host, encuentra el puerto y envíalo. Escribe <b>help</b> si te atascas.'
+      },
+      ps:'pentester@bhs-lab:~$',
+      boot:{
+        en:['Mission: identify the open service on 10.10.14.7','Hint: a port scanner is your friend.'],
+        es:['Misión: identifica el servicio abierto en 10.10.14.7','Pista: un escáner de puertos es tu amigo.']
+      },
+      run:function(raw, io){
+        var c=raw.trim().toLowerCase();
+        if(!c) return;
+        if(c==='help'){ io.print(es()?'Comandos: nmap <ip>, submit <puerto>, clear':'Commands: nmap <ip>, submit <port>, clear','muted'); return; }
+        if(c==='clear'){ io.clear(); return; }
+        if(c.indexOf('nmap')===0){
+          if(c.indexOf('10.10.14.7')<0){ io.print(es()?'Uso: nmap 10.10.14.7':'Usage: nmap 10.10.14.7','err'); return; }
+          io.print('Starting Nmap scan against 10.10.14.7 ...','muted');
+          io.delay([
+            ['Nmap scan report for 10.10.14.7','cy'],
+            ['Host is up (0.012s latency).','muted'],
+            ['PORT     STATE    SERVICE','muted'],
+            ['22/tcp   filtered ssh','muted'],
+            ['80/tcp   closed   http','muted'],
+            ['8080/tcp open     http-proxy','ok'],
+            ['443/tcp  closed   https','muted'],
+            [(es()?'Escaneo completo. ¿Qué puerto está abierto? → submit <puerto>':'Scan complete. Which port is open? → submit <port>'),'muted']
+          ]); return;
+        }
+        var m=c.match(/^(?:submit\s+)?(\d{1,5})$/);
+        if(m){
+          if(m[1]==='8080'){ io.win(); }
+          else { io.print((es()?'Puerto incorrecto: ':'Wrong port: ')+m[1]+(es()?'. Vuelve a escanear.':'. Scan again.'),'err'); }
+          return;
+        }
+        io.print('command not found: '+raw.split(' ')[0].slice(0,24),'err');
+      }
+    }
+  };
+
+  /* ---- terminal modal ---- */
+  var overlay=document.getElementById('chal-overlay');
+  var termEl, inputEl, briefEl, titleEl, winBox, active;
+
+  function openChallenge(c){
+    active=CHAL[c.id];
+    winBox.style.setProperty('--accent', c.accent);
+    titleEl.textContent=active.title;
+    var psEl=document.getElementById('chal-ps'); if(psEl) psEl.textContent=active.ps;
+    briefEl.innerHTML=t(active.brief);
+    termEl.innerHTML='';
+    var io=makeIO(c);
+    (t(active.boot)||[]).forEach(function(l){ io.print(l,'muted'); });
+    io.print('');
+    overlay.classList.add('open');
+    document.body.style.overflow='hidden';
+    setTimeout(function(){ inputEl.value=''; inputEl.focus(); }, 50);
+    inputEl.onkeydown=function(e){
+      if(e.key==='Enter'){
+        var v=inputEl.value;
+        io.echo(v);
+        inputEl.value='';
+        active.run(v, io);
+      }
+    };
+  }
+  function closeChallenge(){ overlay.classList.remove('open'); document.body.style.overflow=''; active=null; }
+
+  function makeIO(c){
+    return {
+      print:function(txt, cls){ var d=document.createElement('div'); d.className='l'+(cls?(' '+cls):''); d.textContent=txt; termEl.appendChild(d); scroll(); },
+      echo:function(v){ var d=document.createElement('div'); d.className='l'; d.innerHTML='<span class="pr">'+esc(active.ps)+'</span> <span class="cmd">'+esc(v)+'</span>'; termEl.appendChild(d); scroll(); },
+      clear:function(){ termEl.innerHTML=''; },
+      delay:function(rows){ var i=0; (function next(){ if(i>=rows.length) return; var r=rows[i++]; var d=document.createElement('div'); d.className='l '+(r[1]||''); d.textContent=r[0]; termEl.appendChild(d); scroll(); setTimeout(next, 180); })(); },
+      win:function(){
+        markSolved(c.id);
+        var ok=document.createElement('div'); ok.className='l ok';
+        ok.textContent=(es()?'✓ ¡Correcto! Puerto 8080 abierto. Desafío completado.':'✓ Correct! Port 8080 open. Challenge complete.');
+        termEl.appendChild(ok);
+        var f=document.createElement('div'); f.className='chal-flag';
+        f.textContent=(es()?'FLAG CAPTURADA: ':'FLAG CAPTURED: ')+active.flag;
+        termEl.appendChild(f); scroll();
+        // reflect on the card
+        startBtn.className='char-start done';
+        startBtn.querySelector('i').className='bi bi-check-lg';
+        startBtn.querySelector('span').textContent=es()?'Completado — reintentar':'Completed — replay';
+      }
+    };
+  }
+  function scroll(){ termEl.scrollTop=termEl.scrollHeight; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // wire modal elements after DOM present
+  overlay=document.getElementById('chal-overlay');
+  termEl=document.getElementById('chal-term');
+  inputEl=document.getElementById('chal-input');
+  briefEl=document.getElementById('chal-brief');
+  titleEl=document.getElementById('chal-title');
+  winBox=document.getElementById('chal-win');
+  document.getElementById('chal-close').addEventListener('click', closeChallenge);
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) closeChallenge(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && overlay.classList.contains('open')) closeChallenge(); });
 })();
 </script>
 
