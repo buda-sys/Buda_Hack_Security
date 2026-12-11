@@ -2070,6 +2070,15 @@ window.I18N_ES = {
   function diffLabel(d){ return es()? ({intro:'intro',easy:'facil',medium:'media',hard:'dificil',expert:'experto'})[d] : d; }
   function pad(s,n){ s=String(s); while(s.length<n) s+=' '; return s; }
 
+  /* Canonical answers (for the "ver solucion" command) */
+  var SOL={
+    'pt-headers':'apache','pt-recon':'8080','pt-robots':'/secret-admin','pt-dir':'/admin',"pt-sqli":"' OR '1'='1",
+    'rt-mem':'in-memory','rt-dns':'dns','rt-amsi':'amsi','rt-run':'run','rt-lsass':'lsass',
+    'cr-id':'md5','cr-id256':'sha-256','cr-crack':'password','cr-shadow':'sha-512','cr-pth':'pass-the-hash',
+    'an-ip':'192.168.1.50','an-attack':'brute force','an-vt':'virustotal','an-beacon':'beacon','an-sched':'scheduled task',
+    'fo-b64':'BUDA-sys','fo-strings':'BHS{str1ngs_rev34l}','fo-hex':'png','fo-exif':'BHS{3x1f_m3t4}','fo-steg':'steganography'
+  };
+
   var state='role', curRole=null, curChal=null, hintIdx=0;
 
   function roleMenu(){
@@ -2108,7 +2117,18 @@ window.I18N_ES = {
     print(t(c.brief),'cy');
     if(c.start){ print(''); c.start(); }
     print('');
-    print(es()?"Comandos:  hint  -  submit <respuesta>  -  help  -  back":"Commands:  hint  -  submit <answer>  -  help  -  back",'muted');
+    print(es()?"Comandos:  hint  -  ver solucion  -  submit <respuesta>  -  help  -  back":"Commands:  hint  -  solution  -  submit <answer>  -  help  -  back",'muted');
+  }
+
+  function showSolution(){
+    var ans=SOL[curChal.id]||'';
+    var h=curChal.hints||[];
+    print(es()?'Solucion:':'Solution:','pu');
+    if(h.length) print('  '+t(h[h.length-1]),'muted');
+    if(ans) print((es()?'  Respuesta: ':'  Answer: ')+ans,'cy');
+    var f=document.createElement('div'); f.className='term-flag';
+    f.textContent=(es()?'Flag: ':'Flag: ')+curChal.flag; body.appendChild(f); scrollB();
+    if(ans) print((es()?"  Escribe:  submit "+ans+"  para completarlo.":"  Type:  submit "+ans+"  to complete it."),'muted');
   }
 
   function giveHint(){
@@ -2119,7 +2139,7 @@ window.I18N_ES = {
   function listHelp(){
     var k=Object.keys(curChal.cmds||{});
     print((es()?'Comandos del desafio: ':'Challenge commands: ')+(k.length?k.join(', '):'-'),'muted');
-    print(es()?'Siempre: hint - submit <respuesta> - back - roles - clear':'Always: hint - submit <answer> - back - roles - clear','muted');
+    print(es()?'Siempre: hint - ver solucion - submit <respuesta> - back - roles - clear':'Always: hint - solution - submit <answer> - back - roles - clear','muted');
   }
   function win(){
     markSolved(curChal.id);
@@ -2135,6 +2155,7 @@ window.I18N_ES = {
     if(!low) return;
     if(low==='help'){ listHelp(); return; }
     if(low==='hint'){ giveHint(); return; }
+    if(/^(ver\s+soluci[oó]n|soluci[oó]n|solution|reveal)$/i.test(low)){ showSolution(); return; }
     if(low==='clear'){ clearB(); return; }
     var sm=c.match(/^(?:submit|answer|flag)\s+(.+)$/i);
     if(sm){ if(curChal.check(sm[1].trim())) win(); else print(es()?'Incorrecto. Prueba otra vez (o pide una pista con hint).':'Incorrect. Try again (or ask for a hint).','err'); return; }
