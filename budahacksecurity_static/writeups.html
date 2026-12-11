@@ -244,6 +244,48 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 @media(max-width:991px){.hero-terminal{margin-top:32px;}}
 @media(max-width:768px){.navbar{top:0;padding:0 16px!important;}.hero{padding:48px 0;}.hero-stats-bar{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:480px){.hero-stats-bar{grid-template-columns:1fr 1fr;}}
+
+/* ACCORDION SECTIONS */
+#wuRoot{display:flex;flex-direction:column;gap:14px;}
+.acc-section{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:border-color .25s;}
+.acc-head{width:100%;display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--bg-raised);border:none;cursor:pointer;text-align:left;transition:background .2s;}
+.acc-head:hover{background:var(--bg-overlay);}
+.acc-ico{width:34px;height:34px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.acc-labels{display:flex;flex-direction:column;gap:2px;}
+.acc-name{font-family:var(--grotesk);font-size:15px;font-weight:700;color:var(--text-hi);letter-spacing:.3px;}
+.acc-sub{font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:1px;}
+.acc-meta{margin-left:auto;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.acc-count{font-family:var(--mono);font-size:10px;color:var(--text-muted);background:var(--bg-overlay);border:1px solid var(--border);border-radius:100px;padding:3px 10px;letter-spacing:1px;}
+.acc-chev{color:var(--text-muted);font-size:14px;transition:transform .3s;}
+.acc-section.open>.acc-head .acc-chev{transform:rotate(180deg);}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease;}
+.acc-section.open>.acc-body{grid-template-rows:1fr;}
+.acc-inner{overflow:hidden;min-height:0;}
+.acc-pad{padding:18px 20px 22px;}
+.acc-section[data-key="tryhackme"] .acc-ico{background:var(--purple-dim);color:var(--purple);}
+.acc-section[data-key="hackthebox"] .acc-ico{background:var(--green-dim);color:var(--green);}
+.acc-section[data-key="dockerlabs"] .acc-ico{background:var(--cyan-dim);color:var(--cyan);}
+.acc-section.open[data-key="tryhackme"]{border-color:var(--border-purp);}
+.acc-section.open[data-key="hackthebox"]{border-color:var(--border-green);}
+.acc-section.open[data-key="dockerlabs"]{border-color:var(--border-cyan);}
+.acc-section.sub{background:var(--bg-base);margin-bottom:12px;}
+.acc-section.sub:last-child{margin-bottom:0;}
+.acc-section.sub .acc-head{padding:12px 16px;background:var(--bg-surface);}
+.acc-section.sub .acc-ico{width:28px;height:28px;font-size:13px;}
+.acc-section.sub .acc-name{font-size:13px;}
+.acc-section[data-key="htb-academy"] .acc-ico{background:var(--yellow-dim);color:var(--yellow);}
+.acc-section[data-key="htb-labs"] .acc-ico{background:var(--green-dim);color:var(--green);}
+.acc-section.open.sub[data-key="htb-academy"]{border-color:var(--border-yellow);}
+.acc-section.open.sub[data-key="htb-labs"]{border-color:var(--border-green);}
+.wu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;}
+.acc-empty{display:none;text-align:center;padding:26px;font-family:var(--mono);font-size:11px;color:var(--text-muted);letter-spacing:1px;}
+.acc-empty.show{display:block;}
+#wuRoot.list-view .wu-grid{grid-template-columns:1fr;}
+#wuRoot.list-view .neon-card{flex-direction:row;}
+#wuRoot.list-view .neon-card::before{display:none;}
+#wuRoot.list-view .wu-thumb{width:200px;height:auto;min-height:130px;flex-shrink:0;}
+#wuRoot.list-view .card-divider{display:none;}
+@media(max-width:600px){#wuRoot.list-view .neon-card{flex-direction:column;}#wuRoot.list-view .wu-thumb{width:100%;height:160px;}}
 </style>
   <link rel="stylesheet" href="assets/css/light/main.css">
   <link rel="stylesheet" href="assets/css/light/writeups.css">
@@ -324,7 +366,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
             <div class="terminal-body">
               <div><span class="t-prompt">hacker@budahack:~# </span><span class="t-cmd">ls -la writeups/</span></div>
               <div class="t-out">drwxr-xr-x &nbsp;tryhackme/</div>
-              <div class="t-out">drwxr-xr-x &nbsp;hackthebox/</div>
+              <div class="t-out">drwxr-xr-x &nbsp;hackthebox/ &nbsp;<span class="t-cyan">(academy, labs)</span></div>
               <div class="t-out">drwxr-xr-x &nbsp;dockerlabs/</div>
               <div>&nbsp;</div>
               <div><span class="t-prompt">hacker@budahack:~# </span><span class="t-cmd">cat summary.txt</span></div>
@@ -352,17 +394,10 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       </div>
     </div>
 
-    <!-- Controls -->
+    <!-- Controls: difficulty + search -->
     <div class="controls-wrap reveal reveal-d1">
       <div class="controls-header">
-        <div class="filter-group-label"><i class="bi bi-hdd-network"></i> <span data-i18n="filter.platform">Platform</span></div>
-        <div class="filters" id="platformFilters">
-          <button class="pill active" data-platform="all"><span data-i18n="filter.all">All</span> <span class="pill-count" id="cnt-all">0</span></button>
-          <button class="pill" data-platform="tryhackme"><i class="bi bi-shield-fill"></i> TryHackMe <span class="pill-count" id="cnt-thm">0</span></button>
-          <button class="pill" data-platform="hackthebox"><i class="bi bi-box"></i> HackTheBox <span class="pill-count" id="cnt-htb">0</span></button>
-          <button class="pill" data-platform="dockerlabs"><i class="bi bi-diagram-3"></i> DockerLabs <span class="pill-count" id="cnt-docker">0</span></button>
-        </div>
-        <div class="filter-group-label" style="margin-top:10px"><i class="bi bi-bar-chart"></i> <span data-i18n="filter.difficulty">Difficulty</span></div>
+        <div class="filter-group-label"><i class="bi bi-bar-chart"></i> <span data-i18n="filter.difficulty">Difficulty</span></div>
         <div class="filters" id="diffFilters">
           <button class="pill active" data-diff="all"><span data-i18n="filter.all">All</span></button>
           <button class="pill diff-easy" data-diff="easy"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block"></span> <span data-i18n="diff.easy">Easy</span></button>
@@ -378,7 +413,69 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       </div>
     </div>
 
-    <div id="cardsGrid"></div>
+    <!-- ACCORDION -->
+    <div id="wuRoot" class="reveal reveal-d2">
+
+      <div class="acc-section" data-key="tryhackme">
+        <button class="acc-head" type="button">
+          <span class="acc-ico"><i class="bi bi-shield-fill"></i></span>
+          <span class="acc-labels"><span class="acc-name">TryHackMe</span><span class="acc-sub" data-i18n="acc.thmSub">Guided rooms &amp; machines</span></span>
+          <span class="acc-meta"><span class="acc-count" data-count="tryhackme">0</span><i class="bi bi-chevron-down acc-chev"></i></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner"><div class="acc-pad">
+          <div class="wu-grid" data-grid="tryhackme"></div>
+          <div class="acc-empty" data-empty="tryhackme" data-i18n="acc.none">No write-ups here yet.</div>
+        </div></div></div>
+      </div>
+
+      <div class="acc-section" data-key="hackthebox">
+        <button class="acc-head" type="button">
+          <span class="acc-ico"><i class="bi bi-box"></i></span>
+          <span class="acc-labels"><span class="acc-name">Hack The Box</span><span class="acc-sub" data-i18n="acc.htbSub">Academy modules &amp; Labs</span></span>
+          <span class="acc-meta"><span class="acc-count" data-count="hackthebox">0</span><i class="bi bi-chevron-down acc-chev"></i></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner"><div class="acc-pad">
+
+          <div class="acc-section sub" data-key="htb-academy">
+            <button class="acc-head" type="button">
+              <span class="acc-ico"><i class="bi bi-mortarboard-fill"></i></span>
+              <span class="acc-labels"><span class="acc-name">Academy</span></span>
+              <span class="acc-meta"><span class="acc-count" data-count="htb-academy">0</span><i class="bi bi-chevron-down acc-chev"></i></span>
+            </button>
+            <div class="acc-body"><div class="acc-inner"><div class="acc-pad">
+              <div class="wu-grid" data-grid="htb-academy"></div>
+              <div class="acc-empty" data-empty="htb-academy" data-i18n="acc.none">No write-ups here yet.</div>
+            </div></div></div>
+          </div>
+
+          <div class="acc-section sub" data-key="htb-labs">
+            <button class="acc-head" type="button">
+              <span class="acc-ico"><i class="bi bi-hdd-rack-fill"></i></span>
+              <span class="acc-labels"><span class="acc-name" data-i18n="acc.labs">Labs</span></span>
+              <span class="acc-meta"><span class="acc-count" data-count="htb-labs">0</span><i class="bi bi-chevron-down acc-chev"></i></span>
+            </button>
+            <div class="acc-body"><div class="acc-inner"><div class="acc-pad">
+              <div class="wu-grid" data-grid="htb-labs"></div>
+              <div class="acc-empty" data-empty="htb-labs" data-i18n="acc.none">No write-ups here yet.</div>
+            </div></div></div>
+          </div>
+
+        </div></div></div>
+      </div>
+
+      <div class="acc-section" data-key="dockerlabs">
+        <button class="acc-head" type="button">
+          <span class="acc-ico"><i class="bi bi-diagram-3"></i></span>
+          <span class="acc-labels"><span class="acc-name">DockerLabs</span><span class="acc-sub" data-i18n="acc.dockerSub">Self-hosted vulnerable machines</span></span>
+          <span class="acc-meta"><span class="acc-count" data-count="dockerlabs">0</span><i class="bi bi-chevron-down acc-chev"></i></span>
+        </button>
+        <div class="acc-body"><div class="acc-inner"><div class="acc-pad">
+          <div class="wu-grid" data-grid="dockerlabs"></div>
+          <div class="acc-empty" data-empty="dockerlabs" data-i18n="acc.none">No write-ups here yet.</div>
+        </div></div></div>
+      </div>
+
+    </div>
     <div id="emptyMsg">
       <i class="bi bi-exclamation-triangle"></i>
       <p data-i18n-html="empty.msg">No write-ups found<br><span style="font-size:10px;color:var(--text-faint)">Try a different filter or search term</span></p>
@@ -425,6 +522,11 @@ window.I18N_ES = {
   "term.mode": "Modo:",
   "term.eduOnly": "Solo educativo",
   "section.available": "Write-ups Disponibles",
+  "acc.thmSub": "Rooms y máquinas guiadas",
+  "acc.htbSub": "Módulos de Academy y Labs",
+  "acc.dockerSub": "Máquinas vulnerables autoalojadas",
+  "acc.labs": "Laboratorios",
+  "acc.none": "Aún no hay write-ups aquí.",
   "view.grid": "Cuadrícula",
   "view.list": "Lista",
   "filter.platform": "Plataforma",
@@ -490,9 +592,10 @@ window.addEventListener('scroll',function(){var t=document.documentElement.scrol
 (function(){var els=document.querySelectorAll('.reveal');var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});})();
 
 document.addEventListener('DOMContentLoaded',async function(){
-  var grid=document.getElementById('cardsGrid'),emptyMsg=document.getElementById('emptyMsg');
+  var emptyMsg=document.getElementById('emptyMsg');
   var searchInput=document.getElementById('searchInput'),searchCount=document.getElementById('search-count');
   var btnGrid=document.getElementById('btn-grid'),btnList=document.getElementById('btn-list');
+  var wuRoot=document.getElementById('wuRoot');
   var termCount=document.getElementById('term-count');
 
   function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -503,6 +606,15 @@ document.addEventListener('DOMContentLoaded',async function(){
   function platLabel(p){var m={tryhackme:'TryHackMe',hackthebox:'HackTheBox',dockerlabs:'DockerLabs'};return m[p]||'Write-up';}
   function diffLabel(ds,raw,lang){var m={easy:{en:'Easy',es:'Fácil'},medium:{en:'Medium',es:'Media'},hard:{en:'Hard',es:'Difícil'},crazy:{en:'Insane',es:'Extrema'}};if(m[ds])return lang==='es'?m[ds].es:m[ds].en;return raw||ds;}
 
+  /* Which accordion grid a doc belongs to */
+  function gridKey(doc){
+    var p=platSlug(doc.category||'');
+    if(p==='tryhackme')return'tryhackme';
+    if(p==='dockerlabs')return'dockerlabs';
+    if(p==='hackthebox')return((doc.subcategory||'').toLowerCase()==='academy')?'htb-academy':'htb-labs';
+    return null;
+  }
+
   var data=[];
   try{var res=await fetch('data/writeups.json',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);data=await res.json();}
   catch(e){console.error(e);emptyMsg.style.display='block';return;}
@@ -511,49 +623,56 @@ document.addEventListener('DOMContentLoaded',async function(){
   data=data.filter(function(d){var p=platSlug(d.category||'');return p==='tryhackme'||p==='hackthebox'||p==='dockerlabs';});
   if(data.length===0){emptyMsg.style.display='block';return;}
 
-  /* Counts */
-  var counts={total:data.length,tryhackme:0,hackthebox:0,dockerlabs:0};
-  data.forEach(function(d){var p=platSlug(d.category||'');if(counts[p]!==undefined)counts[p]++;});
+  /* Counts (per section + HTB sub-sections) */
+  var counts={total:data.length,tryhackme:0,hackthebox:0,dockerlabs:0,'htb-academy':0,'htb-labs':0};
+  data.forEach(function(d){
+    var k=gridKey(d);if(!k)return;
+    if(k==='tryhackme')counts.tryhackme++;
+    else if(k==='dockerlabs')counts.dockerlabs++;
+    else{counts[k]++;counts.hackthebox++;}
+  });
+  document.querySelectorAll('.acc-count[data-count]').forEach(function(el){el.textContent=counts[el.dataset.count]||0;});
+  if(termCount)termCount.textContent=counts.total;
 
   function animCount(el,target){if(!el)return;var start=null;(function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.floor(p*target);if(p<1)requestAnimationFrame(step);else el.textContent=target;})(performance.now());}
   var statsObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;animCount(document.getElementById('stat-total'),counts.total);animCount(document.getElementById('stat-thm'),counts.tryhackme);animCount(document.getElementById('stat-htb'),counts.hackthebox);animCount(document.getElementById('stat-docker'),counts.dockerlabs);statsObs.disconnect();});},{threshold:.3});
   statsObs.observe(document.querySelector('.hero-stats-bar'));
 
-  /* Pill counts */
-  function setPillCount(id,n){var el=document.getElementById(id);if(el)el.textContent=n;}
-  setPillCount('cnt-all',counts.total);setPillCount('cnt-thm',counts.tryhackme);setPillCount('cnt-htb',counts.hackthebox);setPillCount('cnt-docker',counts.dockerlabs);
-  if(termCount)termCount.textContent=counts.total;
+  /* Accordion open/close (handles nested) */
+  function openUp(sec){while(sec){sec.classList.add('open');sec=sec.parentElement?sec.parentElement.closest('.acc-section'):null;}}
+  wuRoot.addEventListener('click',function(e){
+    var head=e.target.closest('.acc-head');if(!head||!wuRoot.contains(head))return;
+    head.closest('.acc-section').classList.toggle('open');
+  });
 
-  /* Click-to-filter stat cells */
+  /* Stat cells → open & scroll to that section */
   document.querySelectorAll('.hstat-cell[data-filter-plat]').forEach(function(cell){
     cell.style.cursor='pointer';
     cell.addEventListener('click',function(){
       var plat=cell.dataset.filterPlat;
-      document.querySelectorAll('#platformFilters .pill').forEach(function(b){b.classList.remove('active');});
-      var target=document.querySelector('#platformFilters .pill[data-platform="'+plat+'"]');
-      if(target){target.classList.add('active');activePlat=plat;applyFilters();}
+      if(plat==='all'){wuRoot.querySelectorAll('.acc-section').forEach(function(s){s.classList.add('open');});wuRoot.scrollIntoView({behavior:'smooth',block:'start'});return;}
+      var sec=wuRoot.querySelector('.acc-section[data-key="'+plat+'"]');
+      if(sec){sec.classList.add('open');sec.scrollIntoView({behavior:'smooth',block:'start'});}
     });
   });
 
-  /* Render cards */
-  var cardTextWu={
-    en:{view:'View Write-up',noDesc:'No description.'},
-    es:{view:'Ver Write-up',noDesc:'Sin descripción.'}
-  };
+  /* Render cards into their grids */
+  var cardTextWu={en:{view:'View Write-up',noDesc:'No description.'},es:{view:'Ver Write-up',noDesc:'Sin descripción.'}};
+  var grids={};wuRoot.querySelectorAll('.wu-grid').forEach(function(g){grids[g.dataset.grid]=g;});
   var items=[];
   function renderCards(){
     var lang=(window.bhsGetLang&&window.bhsGetLang())||'en';
     var ct=cardTextWu[lang]||cardTextWu.en;
-    grid.innerHTML='';
-    var frag=document.createDocumentFragment();
+    Object.keys(grids).forEach(function(k){grids[k].innerHTML='';});
     data.forEach(function(doc,idx){
+      var k=gridKey(doc);if(!k||!grids[k])return;
       var plat=platSlug(doc.category||''),ds=diffSlug(doc.difficulty||'');
       var thumb=esc(doc.thumb||'assets/img/autothumbs/default.png'),title=esc(doc.title||'Untitled');
       var descSrc=(lang==='es'&&doc.description_es)?doc.description_es:(doc.description||'');
       var desc=esc(descSrc.slice(0,155)),dateTxt=esc(doc.date||'');
       var link=esc('ver.html?doc='+encodeURIComponent(doc.slug||''));
       var item=document.createElement('div');
-      item.className='wu-item';item.style.animationDelay=(idx*0.04)+'s';
+      item.className='wu-item';item.style.animationDelay=(idx*0.03)+'s';
       item.dataset.platform=plat;item.dataset.diff=ds;
       item.dataset.search=(title+' '+(doc.description||'')+' '+(doc.tags||'')).toLowerCase();
       item.innerHTML='<div class="neon-card">'
@@ -570,30 +689,30 @@ document.addEventListener('DOMContentLoaded',async function(){
         +'<div class="card-actions"><a href="'+link+'" class="open-btn"><i class="bi bi-arrow-right-circle"></i> '+ct.view+'</a>'
         +'<span class="card-slug">#'+(esc(doc.slug||String(idx+1).padStart(3,'0')))+'</span></div>'
       +'</div>';
-      frag.appendChild(item);
+      grids[k].appendChild(item);
     });
-    grid.appendChild(frag);
-    items=Array.from(grid.querySelectorAll('.wu-item'));
+    items=Array.from(wuRoot.querySelectorAll('.wu-item'));
     applyFilters();
   }
-  var activePlat='all',activeDiff='all';
+  var activeDiff='all';
 
   function applyFilters(){
     var q=(searchInput.value||'').trim().toLowerCase(),visible=0,lang=(window.bhsGetLang&&window.bhsGetLang())||'en';
+    var active=(activeDiff!=='all')||!!q;
     items.forEach(function(item){
-      var show=(activePlat==='all'||item.dataset.platform===activePlat)&&(activeDiff==='all'||item.dataset.diff===activeDiff)&&(!q||(item.dataset.search||'').includes(q));
+      var show=(activeDiff==='all'||item.dataset.diff===activeDiff)&&(!q||(item.dataset.search||'').includes(q));
       item.classList.toggle('hide',!show);if(show)visible++;
+    });
+    wuRoot.querySelectorAll('.wu-grid').forEach(function(g){
+      var vis=g.querySelectorAll('.wu-item:not(.hide)').length;
+      var emptyEl=wuRoot.querySelector('.acc-empty[data-empty="'+g.dataset.grid+'"]');
+      if(emptyEl)emptyEl.classList.toggle('show',vis===0);
+      if(active&&vis>0)openUp(g.closest('.acc-section'));
     });
     emptyMsg.style.display=visible===0?'block':'none';
     searchCount.textContent=q?visible+(lang==='es'?' resultados':' results'):'';
   }
 
-  document.querySelectorAll('#platformFilters .pill[data-platform]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      document.querySelectorAll('#platformFilters .pill').forEach(function(b){b.classList.remove('active');});
-      btn.classList.add('active');activePlat=(btn.dataset.platform||'all').toLowerCase();applyFilters();
-    });
-  });
   document.querySelectorAll('#diffFilters .pill[data-diff]').forEach(function(btn){
     btn.addEventListener('click',function(){
       document.querySelectorAll('#diffFilters .pill').forEach(function(b){b.classList.remove('active');});
@@ -601,10 +720,12 @@ document.addEventListener('DOMContentLoaded',async function(){
     });
   });
   searchInput.addEventListener('input',applyFilters);
-  btnGrid.addEventListener('click',function(){grid.classList.remove('list-view');btnGrid.classList.add('active');btnList.classList.remove('active');});
-  btnList.addEventListener('click',function(){grid.classList.add('list-view');btnList.classList.add('active');btnGrid.classList.remove('active');});
+  btnGrid.addEventListener('click',function(){wuRoot.classList.remove('list-view');btnGrid.classList.add('active');btnList.classList.remove('active');});
+  btnList.addEventListener('click',function(){wuRoot.classList.add('list-view');btnList.classList.add('active');btnGrid.classList.remove('active');});
 
   renderCards();
+  /* Open TryHackMe by default */
+  var firstSec=wuRoot.querySelector('.acc-section[data-key="tryhackme"]');if(firstSec)firstSec.classList.add('open');
   document.addEventListener('bhs:langchange', renderCards);
 });
 </script>

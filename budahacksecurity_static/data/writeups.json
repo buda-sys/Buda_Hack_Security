@@ -10,7 +10,6 @@
     "description": "Write-up the Advent Cyber 2025.",
     "description_es": "Write-up del Advent Cyber 2025."
   },
-
   {
     "slug": "Skill-Assessment",
     "file": "uploads/Skill-Assessment.md",
@@ -20,10 +19,10 @@
     "date": "2025-05-23",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up  Module Password Attacks",
-    "description_es": "Write-up del módulo Password Attacks"
+    "description_es": "Write-up del módulo Password Attacks",
+    "subcategory": "academy"
   },
-
-    {
+  {
     "slug": "Skill-Assessment-web-attack",
     "file": "uploads/Web-Attacks.md",
     "title": "Web Attack - Skill Assessments",
@@ -32,9 +31,10 @@
     "date": "2025-12-20",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up  Module Web Attack",
-    "description_es": "Write-up del módulo Web Attack"
+    "description_es": "Write-up del módulo Web Attack",
+    "subcategory": "academy"
   },
-    {
+  {
     "slug": "Spookifier",
     "file": "uploads/Spookifier.md",
     "title": "Spookifier",
@@ -43,9 +43,10 @@
     "date": "2026-01-12",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up challenge of Spookifier ",
-    "description_es": "Write-up del reto Spookifier"
+    "description_es": "Write-up del reto Spookifier",
+    "subcategory": "labs"
   },
-    {
+  {
     "slug": "Skill-Assessment-file-inclusion",
     "file": "uploads/file-inclusion.md",
     "title": "Skill Assessment - File Inclusion",
@@ -54,9 +55,10 @@
     "date": "2026-01-04",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up Module File Inclusion",
-    "description_es": "Write-up del módulo File Inclusion"
+    "description_es": "Write-up del módulo File Inclusion",
+    "subcategory": "academy"
   },
-    {
+  {
     "slug": "Skill-Assessment-brute-force",
     "file": "uploads/brute-force.md",
     "title": "Skill Assessment - Brute Force",
@@ -65,9 +67,10 @@
     "date": "2025-11-28",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up module Brute Force",
-    "description_es": "Write-up del módulo Brute Force"
+    "description_es": "Write-up del módulo Brute Force",
+    "subcategory": "academy"
   },
-    {
+  {
     "slug": "Skill-Assessment-footprinting",
     "file": "uploads/footprinting.md",
     "title": "Skill Assessment - Footprinting",
@@ -76,9 +79,10 @@
     "date": "2025-05-17",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up module Footprinting",
-    "description_es": "Write-up del módulo Footprinting"
+    "description_es": "Write-up del módulo Footprinting",
+    "subcategory": "academy"
   },
-    {
+  {
     "slug": "Skill-Assessment-mysql",
     "file": "uploads/mysql.md",
     "title": "Skill Assessment - MYSQL",
@@ -87,9 +91,10 @@
     "date": "2026-01-15",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up module databases",
-    "description_es": "Write-up del módulo de bases de datos"
+    "description_es": "Write-up del módulo de bases de datos",
+    "subcategory": "academy"
   },
-    {
+  {
     "slug": "Skill-Assessment-Payload",
     "file": "uploads/payload.md",
     "title": "Skill Assessment - Shell & Payloads",
@@ -98,9 +103,10 @@
     "date": "2025-06-10",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up module Shell & Payloads ",
-    "description_es": "Write-up del módulo Shell & Payloads"
+    "description_es": "Write-up del módulo Shell & Payloads",
+    "subcategory": "academy"
   },
-    {
+  {
     "slug": "Skill-Assessment-XSS",
     "file": "uploads/xss.md",
     "title": "Skill Assessment - XSS",
@@ -109,9 +115,10 @@
     "date": "2025-03-14",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up module Cross-Site Scripting",
-    "description_es": "Write-up del módulo Cross-Site Scripting"
+    "description_es": "Write-up del módulo Cross-Site Scripting",
+    "subcategory": "academy"
   },
-    {
+  {
     "slug": "Lofi",
     "file": "uploads/lo-Fi.md",
     "title": "Lo-Fi",
@@ -122,7 +129,7 @@
     "description": "Write-up  tryhackme machine",
     "description_es": "Write-up de la máquina de TryHackMe"
   },
-    {
+  {
     "slug": "All In One",
     "file": "uploads/All.md",
     "title": "All In One",
@@ -133,7 +140,7 @@
     "description": "Write-up tryhackme machine",
     "description_es": "Write-up de la máquina de TryHackMe"
   },
-    {
+  {
     "slug": "Sherlocks",
     "file": "uploads/Brutus.md",
     "title": "Brutus",
@@ -142,9 +149,10 @@
     "date": "2025-11-17",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up Sherlock",
-    "description_es": "Write-up del Sherlock"
+    "description_es": "Write-up del Sherlock",
+    "subcategory": "labs"
   },
-    {
+  {
     "slug": "Crocc Crew",
     "file": "uploads/Crocc.md",
     "title": "Crocc Crew",
@@ -155,7 +163,7 @@
     "description": "Write-up tryhackme machine",
     "description_es": "Write-up de la máquina de TryHackMe"
   },
-    {
+  {
     "slug": "Attacktive",
     "file": "uploads/attactive.md",
     "title": "Attacktive Directory",
@@ -166,7 +174,7 @@
     "description": "Write-up tryhackme machine",
     "description_es": "Write-up de la máquina de TryHackMe"
   },
-    {
+  {
     "slug": "Takedown",
     "file": "uploads/takedown.md",
     "title": "Takedown",
@@ -177,7 +185,7 @@
     "description": "Write-up tryhackme machine",
     "description_es": "Write-up de la máquina de TryHackMe"
   },
-    {
+  {
     "slug": "TwoMillon",
     "file": "uploads/TwoMillion.md",
     "title": "TwoMillion",
@@ -186,10 +194,10 @@
     "date": "2025-04-16",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up Hack The Box machine",
-    "description_es": "Write-up de la máquina de Hack The Box"
+    "description_es": "Write-up de la máquina de Hack The Box",
+    "subcategory": "labs"
   },
-
-   {
+  {
     "slug": "Internal",
     "file": "uploads/internal.md",
     "title": "Internal",
@@ -200,8 +208,7 @@
     "description": "Write-up the Dockerlabs Machine",
     "description_es": "Write-up de la máquina de DockerLabs"
   },
-
-   {
+  {
     "slug": "HackMedaddy",
     "file": "uploads/Hackmedaddy.md",
     "title": "HackMedaddy",
@@ -212,145 +219,138 @@
     "description": "Write-up the Dockerlabs Machine",
     "description_es": "Write-up de la máquina de DockerLabs"
   },
-
   {
-  "slug": "picoctf-steganography-steghide",
-  "file": "uploads/riddle.md",
-  "title": "picoCTF - Steganography with Steghide",
-  "category": "picoCTF",
-  "difficulty": "Easy",
-  "date": "2025-11-01",
-  "thumb": "assets/img/autothumbs/picoctf.png",
-  "description": "Write-up explaining how to extract a hidden flag from an image using ExifTool, Base64 decoding, and Steghide.",
-  "description_es": "Write-up que explica cómo extraer una flag oculta de una imagen usando ExifTool, decodificación Base64 y Steghide."
-},
-{
-  "slug": "picoctf-hidden-pdf-metadata",
-  "file": "uploads/hidden.md",
-  "title": "picoCTF - Hidden Metadata in PDF",
-  "category": "picoCTF",
-  "difficulty": "Easy",
-  "date": "2025-11-02",
-  "thumb": "assets/img/autothumbs/picoctf.png",
-  "description": "Analysis of a PDF file where the flag is hidden in metadata encoded in Base64.",
-  "description_es": "Análisis de un archivo PDF donde la flag está oculta en los metadatos codificados en Base64."
-},
-{
-  "slug": "tryhackme-boku-machine-writeup",
-  "file": "uploads/boku.md",
-  "title": "TryHackMe - Boku Machine Writeup",
-  "category": "TryHackMe",
-  "difficulty": "Easy",
-  "date": "2025-10-01",
-  "thumb": "assets/img/autothumbs/tryhackme.png",
-  "description": "Complete write-up of the Boku machine including enumeration, command injection exploitation, and privilege escalation.",
-  "description_es": "Write-up completo de la máquina Boku, incluyendo enumeración, explotación de inyección de comandos y escalada de privilegios."
-},
-{
-  "slug": "tryhackme-creative-studio-writeup",
-  "file": "uploads/Maquina-Creativo.md",
-  "title": "TryHackMe - Creative Studio Writeup",
-  "category": "TryHackMe",
-  "difficulty": "Easy",
-  "date": "2025-09-10",
-  "thumb": "assets/img/autothumbs/tryhackme.png",
-  "description": "Walkthrough of the Creative Studio machine exploiting SSRF, LFI, and privilege escalation using LD_PRELOAD.",
-  "description_es": "Walkthrough de la máquina Creative Studio explotando SSRF, LFI y escalada de privilegios usando LD_PRELOAD."
-},
-{
-  "slug": "tryhackme-white-rose-writeup",
-  "file": "uploads/Maquina-White-Rose.md",
-  "title": "TryHackMe - White Rose Writeup",
-  "category": "TryHackMe",
-  "difficulty": "Easy",
-  "date": "2025-08-20",
-  "thumb": "assets/img/autothumbs/tryhackme.png",
-  "description": "Step-by-step write-up of the White Rose machine exploiting IDOR, SSTI, and escalating privileges using sudoedit.",
-  "description_es": "Write-up paso a paso de la máquina White Rose explotando IDOR, SSTI y escalando privilegios usando sudoedit."
-},
-
-{
-  "slug": "tryhackme-mr-robot-writeup",
-  "file": "uploads/Maquina-Mr-Robot.md",
-  "title": "TryHackMe - Mr. Robot Writeup",
-  "category": "TryHackMe",
-  "difficulty": "Medium",
-  "date": "2025-07-15",
-  "thumb": "assets/img/autothumbs/tryhackme.png",
-  "description": "Detailed walkthrough of the Mr. Robot machine covering enumeration, WordPress exploitation, credential discovery, and privilege escalation.",
-  "description_es": "Walkthrough detallado de la máquina Mr. Robot que cubre enumeración, explotación de WordPress, descubrimiento de credenciales y escalada de privilegios."
-},
-
-{
-  "slug": "Retro",
-  "file": "uploads/retro.md",
-  "title": "TryHackMe - Retro Writeup",
-  "category": "TryHackMe",
-  "difficulty": "Hard",
-  "date": "2026-03-25",
-  "thumb": "assets/img/autothumbs/tryhackme.png",
-  "description": "Detailed walkthrough of the Retro Enumeration web and privilege escalation.",
-  "description_es": "Walkthrough detallado de Retro: enumeración web y escalada de privilegios."
-},
-
-{
-  "slug": "Nightblade",
-  "file": "uploads/nightblade.md",
-  "title": "Dockerlabs - Nightblade Writeup",
-  "category": "Dockerlabs",
-  "difficulty": "Medium",
-  "date": "2026-03-25",
-  "thumb": "assets/img/autothumbs/dockerlabs.png",
-  "description": "Detailed walkthrough of the Nightblade Enumeration WordPress, Brute Force, privilege escalation and pivoting.",
-  "description_es": "Walkthrough detallado de Nightblade: enumeración de WordPress, fuerza bruta, escalada de privilegios y pivoting."
-},
-
-{
-  "slug": "Skill_Assessment_Pivoting",
-  "file": "uploads/skill_pivoting.md",
-  "title": "HTB Academy - Skill Assessment Pivoting Writeup",
-  "category": "HackTheBox",
-  "difficulty": "Easy",
-  "date": "2026-03-25",
-  "thumb": "assets/img/autothumbs/htb.png",
-  "description": "Detailed walkthrough of the Skill Assessment Pivoting pivoting and double pivoting.",
-  "description_es": "Walkthrough detallado del Skill Assessment de Pivoting: pivoting y doble pivoting."
-},
-
-{
-  "slug": "support",
-  "file": "uploads/support.md",
-  "title": "HTB Labs - Support Writeup",
-  "category": "HackTheBox",
-  "difficulty": "Easy",
-  "date": "2026-03-25",
-  "thumb": "assets/img/autothumbs/htb.png",
-  "description": "Detailed walkthrough of the Support machine covering SMB enumeration, LDAP enumeration and credential extraction, Active Directory reconnaissance with BloodHound, Kerberoasting, WinRM access, and privilege escalation via Active Directory abuse.",
-  "description_es": "Walkthrough detallado de la máquina Support que cubre enumeración SMB, enumeración LDAP y extracción de credenciales, reconocimiento de Active Directory con BloodHound, Kerberoasting, acceso por WinRM y escalada de privilegios mediante abuso de Active Directory."
-},
-
-{
-  "slug": "crack_power",
-  "file": "uploads/CrackPower.md",
-  "title": "Crypto Labs - Crack The Power",
-  "category": "picoCTF",
-  "difficulty": "Medium",
-  "date": "2026-04-19",
-  "thumb": "assets/img/autothumbs/picoctf.png",
-  "description": "Exploiting an RSA encryption flaw where a low public exponent (e=20) allowed message recovery via direct 20th root calculation, bypassing the need for modulus factorization.",
-  "description_es": "Explotación de una falla de cifrado RSA donde un exponente público bajo (e=20) permitió recuperar el mensaje mediante el cálculo directo de la raíz 20, evitando la necesidad de factorizar el módulo."
-},
-
-{
-  "slug": "misguided_ghosts",
-  "file": "uploads/MisguidedGhosts.md",
-  "title": "TryHackMe - Misguided Ghosts",
-  "category": "TryHackMe",
-  "difficulty": "Hard",
-  "date": "2026-06-03",
-  "thumb": "assets/img/autothumbs/tryhackme.png",
-  "description": "Compromise of a Dockerized web application through Port Knocking discovery, FTP enumeration, Stored XSS exploitation, admin session hijacking, LFI-to-RCE escalation, and privileged Docker container escape to gain access to the host system.",
-  "description_es": "Compromiso de una aplicación web dockerizada mediante el descubrimiento de Port Knocking, enumeración FTP, explotación de XSS almacenado, secuestro de sesión de administrador, escalada de LFI a RCE, y escape de un contenedor Docker privilegiado para obtener acceso al sistema anfitrión."
-}
-
+    "slug": "picoctf-steganography-steghide",
+    "file": "uploads/riddle.md",
+    "title": "picoCTF - Steganography with Steghide",
+    "category": "picoCTF",
+    "difficulty": "Easy",
+    "date": "2025-11-01",
+    "thumb": "assets/img/autothumbs/picoctf.png",
+    "description": "Write-up explaining how to extract a hidden flag from an image using ExifTool, Base64 decoding, and Steghide.",
+    "description_es": "Write-up que explica cómo extraer una flag oculta de una imagen usando ExifTool, decodificación Base64 y Steghide."
+  },
+  {
+    "slug": "picoctf-hidden-pdf-metadata",
+    "file": "uploads/hidden.md",
+    "title": "picoCTF - Hidden Metadata in PDF",
+    "category": "picoCTF",
+    "difficulty": "Easy",
+    "date": "2025-11-02",
+    "thumb": "assets/img/autothumbs/picoctf.png",
+    "description": "Analysis of a PDF file where the flag is hidden in metadata encoded in Base64.",
+    "description_es": "Análisis de un archivo PDF donde la flag está oculta en los metadatos codificados en Base64."
+  },
+  {
+    "slug": "tryhackme-boku-machine-writeup",
+    "file": "uploads/boku.md",
+    "title": "TryHackMe - Boku Machine Writeup",
+    "category": "TryHackMe",
+    "difficulty": "Easy",
+    "date": "2025-10-01",
+    "thumb": "assets/img/autothumbs/tryhackme.png",
+    "description": "Complete write-up of the Boku machine including enumeration, command injection exploitation, and privilege escalation.",
+    "description_es": "Write-up completo de la máquina Boku, incluyendo enumeración, explotación de inyección de comandos y escalada de privilegios."
+  },
+  {
+    "slug": "tryhackme-creative-studio-writeup",
+    "file": "uploads/Maquina-Creativo.md",
+    "title": "TryHackMe - Creative Studio Writeup",
+    "category": "TryHackMe",
+    "difficulty": "Easy",
+    "date": "2025-09-10",
+    "thumb": "assets/img/autothumbs/tryhackme.png",
+    "description": "Walkthrough of the Creative Studio machine exploiting SSRF, LFI, and privilege escalation using LD_PRELOAD.",
+    "description_es": "Walkthrough de la máquina Creative Studio explotando SSRF, LFI y escalada de privilegios usando LD_PRELOAD."
+  },
+  {
+    "slug": "tryhackme-white-rose-writeup",
+    "file": "uploads/Maquina-White-Rose.md",
+    "title": "TryHackMe - White Rose Writeup",
+    "category": "TryHackMe",
+    "difficulty": "Easy",
+    "date": "2025-08-20",
+    "thumb": "assets/img/autothumbs/tryhackme.png",
+    "description": "Step-by-step write-up of the White Rose machine exploiting IDOR, SSTI, and escalating privileges using sudoedit.",
+    "description_es": "Write-up paso a paso de la máquina White Rose explotando IDOR, SSTI y escalando privilegios usando sudoedit."
+  },
+  {
+    "slug": "tryhackme-mr-robot-writeup",
+    "file": "uploads/Maquina-Mr-Robot.md",
+    "title": "TryHackMe - Mr. Robot Writeup",
+    "category": "TryHackMe",
+    "difficulty": "Medium",
+    "date": "2025-07-15",
+    "thumb": "assets/img/autothumbs/tryhackme.png",
+    "description": "Detailed walkthrough of the Mr. Robot machine covering enumeration, WordPress exploitation, credential discovery, and privilege escalation.",
+    "description_es": "Walkthrough detallado de la máquina Mr. Robot que cubre enumeración, explotación de WordPress, descubrimiento de credenciales y escalada de privilegios."
+  },
+  {
+    "slug": "Retro",
+    "file": "uploads/retro.md",
+    "title": "TryHackMe - Retro Writeup",
+    "category": "TryHackMe",
+    "difficulty": "Hard",
+    "date": "2026-03-25",
+    "thumb": "assets/img/autothumbs/tryhackme.png",
+    "description": "Detailed walkthrough of the Retro Enumeration web and privilege escalation.",
+    "description_es": "Walkthrough detallado de Retro: enumeración web y escalada de privilegios."
+  },
+  {
+    "slug": "Nightblade",
+    "file": "uploads/nightblade.md",
+    "title": "Dockerlabs - Nightblade Writeup",
+    "category": "Dockerlabs",
+    "difficulty": "Medium",
+    "date": "2026-03-25",
+    "thumb": "assets/img/autothumbs/dockerlabs.png",
+    "description": "Detailed walkthrough of the Nightblade Enumeration WordPress, Brute Force, privilege escalation and pivoting.",
+    "description_es": "Walkthrough detallado de Nightblade: enumeración de WordPress, fuerza bruta, escalada de privilegios y pivoting."
+  },
+  {
+    "slug": "Skill_Assessment_Pivoting",
+    "file": "uploads/skill_pivoting.md",
+    "title": "HTB Academy - Skill Assessment Pivoting Writeup",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-03-25",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Detailed walkthrough of the Skill Assessment Pivoting pivoting and double pivoting.",
+    "description_es": "Walkthrough detallado del Skill Assessment de Pivoting: pivoting y doble pivoting.",
+    "subcategory": "academy"
+  },
+  {
+    "slug": "support",
+    "file": "uploads/support.md",
+    "title": "HTB Labs - Support Writeup",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-03-25",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Detailed walkthrough of the Support machine covering SMB enumeration, LDAP enumeration and credential extraction, Active Directory reconnaissance with BloodHound, Kerberoasting, WinRM access, and privilege escalation via Active Directory abuse.",
+    "description_es": "Walkthrough detallado de la máquina Support que cubre enumeración SMB, enumeración LDAP y extracción de credenciales, reconocimiento de Active Directory con BloodHound, Kerberoasting, acceso por WinRM y escalada de privilegios mediante abuso de Active Directory.",
+    "subcategory": "labs"
+  },
+  {
+    "slug": "crack_power",
+    "file": "uploads/CrackPower.md",
+    "title": "Crypto Labs - Crack The Power",
+    "category": "picoCTF",
+    "difficulty": "Medium",
+    "date": "2026-04-19",
+    "thumb": "assets/img/autothumbs/picoctf.png",
+    "description": "Exploiting an RSA encryption flaw where a low public exponent (e=20) allowed message recovery via direct 20th root calculation, bypassing the need for modulus factorization.",
+    "description_es": "Explotación de una falla de cifrado RSA donde un exponente público bajo (e=20) permitió recuperar el mensaje mediante el cálculo directo de la raíz 20, evitando la necesidad de factorizar el módulo."
+  },
+  {
+    "slug": "misguided_ghosts",
+    "file": "uploads/MisguidedGhosts.md",
+    "title": "TryHackMe - Misguided Ghosts",
+    "category": "TryHackMe",
+    "difficulty": "Hard",
+    "date": "2026-06-03",
+    "thumb": "assets/img/autothumbs/tryhackme.png",
+    "description": "Compromise of a Dockerized web application through Port Knocking discovery, FTP enumeration, Stored XSS exploitation, admin session hijacking, LFI-to-RCE escalation, and privileged Docker container escape to gain access to the host system.",
+    "description_es": "Compromiso de una aplicación web dockerizada mediante el descubrimiento de Port Knocking, enumeración FTP, explotación de XSS almacenado, secuestro de sesión de administrador, escalada de LFI a RCE, y escape de un contenedor Docker privilegiado para obtener acceso al sistema anfitrión."
+  }
 ]
