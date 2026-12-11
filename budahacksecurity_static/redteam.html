@@ -193,9 +193,9 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .panel-label{font-family:var(--mono);font-size:8px;color:var(--text-muted);letter-spacing:1px;}
 .panel-val{font-family:var(--mono);font-size:9px;color:var(--cyan);}
 
-.card-thumb{position:relative;height:195px;overflow:hidden;background:var(--bg-base);flex-shrink:0;}
-.card-thumb img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.65);transition:transform .4s ease,filter .4s ease;}
-.card-thumb-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.8));pointer-events:none;}
+.card-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#05080f;flex-shrink:0;}
+.card-thumb img{width:100%;height:100%;object-fit:contain;filter:none;transition:transform .4s ease,filter .4s ease;}
+.card-thumb-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.45));pointer-events:none;}
 
 /* Type badges */
 .type-badge{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:8px;letter-spacing:1px;padding:3px 9px;border-radius:100px;display:flex;align-items:center;gap:5px;text-transform:uppercase;background:rgba(0,0,0,.65);border:1px solid var(--border-hi);color:var(--text-body);backdrop-filter:blur(4px);}
