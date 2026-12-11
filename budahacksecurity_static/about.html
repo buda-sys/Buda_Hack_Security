@@ -457,6 +457,42 @@ footer{
   .lang-switch-btn.active { color: #000; background: #ffe600; }
   @media (max-width: 991.98px) { .lang-switch { margin: 10px 0; } }
 
+/* ABOUT — INTERACTIVE TERMINAL */
+.about-term-wrap{position:relative;overflow:hidden;padding:46px 0 80px;min-height:72vh;border-bottom:1px solid var(--bd);}
+.about-term-wrap #hero-matrix{position:absolute;inset:0;width:100%;height:100%;opacity:.2;pointer-events:none;z-index:1;}
+.at-head{display:flex;align-items:center;gap:18px;margin-bottom:22px;position:relative;z-index:2;}
+.at-avatar{width:64px;height:64px;border-radius:12px;border:1px solid var(--yg);object-fit:cover;background:var(--bg2);}
+.at-handle{font-family:var(--grotesk);font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.5px;line-height:1;}
+.at-handle .y{color:var(--y);}
+.at-sub{font-family:var(--mono);font-size:10.5px;color:var(--c);letter-spacing:2px;margin-top:7px;}
+.ab-terminal{position:relative;z-index:2;background:var(--bg1);border:1px solid var(--bd2);border-radius:12px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.6);transition:border-color .3s,box-shadow .3s;}
+.ab-terminal.lit{border-color:var(--yg);box-shadow:0 0 30px rgba(255,230,0,.2);}
+.ab-bar{background:var(--bg2);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bd);}
+.ab-dot{width:10px;height:10px;border-radius:50%;}
+.ab-dot-r{background:#ff5f57;}.ab-dot-y{background:#febc2e;}.ab-dot-g{background:#28c840;}
+.ab-title{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:1px;margin:0 auto;}
+.ab-body{padding:18px 22px;font-family:var(--mono);font-size:12.5px;line-height:1.95;min-height:360px;max-height:64vh;overflow-y:auto;}
+.ab-body .l{white-space:pre-wrap;word-break:break-word;}
+.ab-body .pr{color:var(--c);}
+.ab-body .cmd{color:var(--ink);}
+.ab-body .ok{color:#22c55e;}
+.ab-body .err{color:#ef4444;}
+.ab-body .muted{color:var(--ink3);}
+.ab-body .cy{color:var(--c);}
+.ab-body .y{color:var(--y);}
+.ab-body .p{color:var(--p);}
+.ab-body .pk{color:#f472b6;}
+.ab-body .hd{color:var(--ink);font-weight:700;letter-spacing:.3px;}
+.ab-body .lnk{cursor:pointer;border-radius:4px;transition:background .15s,color .15s;color:var(--c);}
+.ab-body .lnk:hover{background:var(--bg3);color:var(--y);}
+.ab-body a{color:var(--c);text-decoration:none;border-bottom:1px dotted var(--bd2);}
+.ab-body a:hover{color:var(--y);}
+.ab-inputline{display:flex;align-items:center;gap:8px;padding:12px 22px;border-top:1px solid var(--bd);background:var(--bg2);}
+.ab-ps{font-family:var(--mono);font-size:12.5px;color:var(--y);white-space:nowrap;flex-shrink:0;}
+#ab-input{flex:1;background:transparent;border:none;outline:none;font-family:var(--mono);font-size:12.5px;color:var(--ink);caret-color:var(--y);letter-spacing:.3px;}
+#ab-input::placeholder{color:var(--ink3);}
+@media(max-width:600px){.ab-body{font-size:11.5px;padding:14px 16px;}.at-handle{font-size:22px;}.at-avatar{width:52px;height:52px;}}
+
 </style>
   <link rel="stylesheet" href="assets/css/light/about.css">
   <link rel="stylesheet" href="assets/css/theme-light.css">
@@ -492,377 +528,238 @@ footer{
   </nav>
 </div>
 
-<!-- ══ HERO ══ -->
-<section class="hero">
+<!-- ══ ABOUT TERMINAL ══ -->
+<section class="about-term-wrap">
   <canvas id="hero-matrix"></canvas>
-  <div class="hero-scan"></div>
   <div class="container">
-    <div class="hero-flex d-flex align-items-center gap-4">
-
-      <!-- avatar -->
-      <div class="avatar-frame rv">
-        <img src="assets/img/avatar.png" alt="Buda-sys" class="avatar-img" onerror="this.style.display='none'">
-        <div class="avatar-scan"></div>
-        <div class="avatar-id">ID: BUDA-SYS // OP-001</div>
-        <!-- corner TL -->
-        <div style="position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-top:2px solid var(--y);border-right:2px solid var(--y);"></div>
+    <div class="at-head">
+      <img src="assets/img/avatar.png" alt="Buda-sys" class="at-avatar" onerror="this.style.display='none'">
+      <div>
+        <div class="at-handle">BUDA<span class="y">-SYS</span></div>
+        <div class="at-sub" data-i18n="about.hero.sub">PENTESTER · RED TEAM · OFFENSIVE SECURITY · PANAMA</div>
       </div>
-
-      <!-- info -->
-      <div class="hero-content rv d1">
-        <div class="dossier-tag" data-i18n="about.hero.dossierTag">OPERATOR DOSSIER — STAGE 02 — CLASSIFIED</div>
-        <div class="hero-handle">BUDA<span class="y">-SYS</span></div>
-        <div class="hero-sub" data-i18n="about.hero.sub">PENTESTER · RED TEAM · OFFENSIVE SECURITY · PANAMA</div>
-        <div class="stat-row">
-          <div class="stat-pill y"><span class="sp-lbl" data-i18n="about.hero.stat.class">CLASS</span><span class="sp-val">Pentester</span></div>
-          <div class="stat-pill p"><span class="sp-lbl" data-i18n="about.hero.stat.rank">RANK</span><span class="sp-val">Hacker</span></div>
-          <div class="stat-pill c"><span class="sp-lbl">THM</span><span class="sp-val">TOP 2%</span></div>
-          <div class="stat-pill y"><span class="sp-lbl">HTB</span><span class="sp-val">#913</span></div>
-          <div class="stat-pill"><span class="sp-lbl">UTP</span><span class="sp-val" data-i18n="about.hero.stat.year">3rd Year</span></div>
-        </div>
+    </div>
+    <div class="ab-terminal" id="ab-term">
+      <div class="ab-bar">
+        <span class="ab-dot ab-dot-r"></span><span class="ab-dot ab-dot-y"></span><span class="ab-dot ab-dot-g"></span>
+        <span class="ab-title">buda-sys@about:~</span>
       </div>
-
+      <div class="ab-body" id="ab-body"></div>
+      <div class="ab-inputline">
+        <span class="ab-ps" id="ab-ps">buda-sys@about:~$</span>
+        <input id="ab-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="about terminal input" data-i18n-placeholder="about.term.ph" placeholder="type help…">
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ══ PAGE GRID ══ -->
-<div class="page-grid">
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var body=document.getElementById('ab-body'),input=document.getElementById('ab-input'),psEl=document.getElementById('ab-ps'),term=document.getElementById('ab-term');
+  if(!body||!input)return;
+  function es(){return(window.bhsGetLang&&window.bhsGetLang()==='es');}
+  function L(en,es_){return es()?es_:en;}
+  function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function scrollB(){body.scrollTop=body.scrollHeight;}
+  function print(t,c){var d=document.createElement('div');d.className='l'+(c?(' '+c):'');d.textContent=(t==null?'':t);body.appendChild(d);scrollB();return d;}
+  function pr(h,c){var d=document.createElement('div');d.className='l'+(c?(' '+c):'');d.innerHTML=h;body.appendChild(d);scrollB();return d;}
+  function echo(v){pr('<span class="pr">'+esc(psEl.textContent)+'</span> <span class="cmd">'+esc(v)+'</span>');}
+  function clearB(){body.innerHTML='';}
+  function pulse(){if(term){term.classList.add('lit');setTimeout(function(){term.classList.remove('lit');},600);}}
+  function delay(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function kv(k,sep,val,cls){return '  <span class="muted">'+esc(k)+'</span> <span class="muted">'+sep+'</span> <span class="'+(cls||'')+'">'+val+'</span>';}
+  function bar(pct,w,cls){w=w||18;var f=Math.round(pct/100*w);var s='';for(var i=0;i<w;i++)s+=(i<f?'█':'░');return '<span class="'+(cls||'y')+'">'+s.slice(0,f)+'</span><span class="muted">'+s.slice(f)+'</span>';}
+  function tags(arr,cls){return '  '+arr.map(function(t){return '<span class="'+(cls||'muted')+'">['+esc(t)+']</span>';}).join(' ');}
+  function cmd(name){return '<span class="lnk" data-cmd="'+name+'">'+name+'</span>';}
 
-  <!-- ════ SIDEBAR ════ -->
-  <aside class="sidebar">
+  /* ---------- commands ---------- */
+  function c_whoami(){
+    print('whoami','hd');
+    pr(kv(L('HANDLE','ALIAS'),'│','Buda-sys','y'));
+    pr(kv(L('ROLE','ROL'),'│','Pentester','p'));
+    pr(kv(L('STATUS','ESTADO'),'│',L('▶ ACTIVE','▶ ACTIVO'),'y'));
+    pr(kv('CLASS / RANK','│','Pentester · Hacker','cy'));
+    pr(kv('CONN','│','TOR // VPN','cy'));
+    pr(kv(L('LOC','UBICACIÓN'),'│',L('Panama City','Ciudad de Panamá'),'pk'));
+    pr(kv('EDU','│',L('UTP · 3rd Year','UTP · 3er Año'),'muted'));
+    pr(kv('THM / HTB','│','TOP 2% · #913','y'));
+  }
+  function c_dossier(){
+    print(L('OPERATOR DOSSIER','DOSIER DEL OPERADOR'),'hd');
+    pr(L('I am <span class="y">Buda-sys</span>, a pentester and cybersecurity undergraduate student at <span class="p">Universidad Tecnológica de Panamá</span>, focused on red team operations. Passionate about vulnerability research, offensive automation and building lab environments to develop and test security tools. <span class="y">Buda Hack Security</span> is my personal space to document explorations, write-ups and technical reflections on offensive security.','Soy <span class="y">Buda-sys</span>, un pentester y estudiante de ciberseguridad en la <span class="p">Universidad Tecnológica de Panamá</span>, enfocado en operaciones de red team. Apasionado por la investigación de vulnerabilidades, la automatización ofensiva y la creación de entornos de laboratorio para desarrollar y probar herramientas de seguridad. <span class="y">Buda Hack Security</span> es mi espacio personal para documentar exploraciones, write-ups y reflexiones técnicas sobre seguridad ofensiva.'),'cy');
+  }
+  function c_experience(){
+    print(L('EXPERIENCE — MY PATH  [2026]','EXPERIENCIA — MI CAMINO  [2026]'),'hd');
+    print(L('In 2026 I carried out penetration tests for real clients in three sectors:','En 2026 realicé pruebas de penetración para clientes reales de tres sectores:'),'muted');
+    pr(tags([L('Bank','Banco'),L('E-invoicing company','Empresa de facturación electrónica'),L('Cooperative','Cooperativa')],'y'));
+    print('');
+    pr('<span class="y">▸ '+L('Wireless network penetration testing','Pruebas de penetración en redes inalámbricas')+'</span>','hd');
+    print('  '+L('Assessing Wi-Fi networks: discovering access points and clients, reviewing the encryption in use and testing how strong the passwords are.','Evaluación de redes Wi-Fi: descubrimiento de puntos de acceso y clientes, revisión del cifrado en uso y pruebas de robustez de las contraseñas.'),'muted');
+    pr(tags(['Wi-Fi','WPA/WPA2','802.11'],'cy'));
+    print('');
+    pr('<span class="p">▸ '+L('Web penetration testing','Pruebas de penetración web')+'</span>','hd');
+    print('  '+L('Finding and exploiting vulnerabilities in web applications and WordPress sites: insecure APIs, file upload, LFI, XSS, CORS misconfigurations, command injection and SSRF.','Búsqueda y explotación de vulnerabilidades en aplicaciones web y sitios WordPress: APIs inseguras, carga de archivos, LFI, XSS, configuraciones incorrectas de CORS, inyección de comandos y SSRF.'),'muted');
+    pr(tags(['WordPress','API','File Upload','LFI','XSS','CORS','SSRF','Command Injection'],'p'));
+    print('');
+    pr('<span class="cy">▸ '+L('Linux server penetration testing','Pruebas de penetración en servidores Linux')+'</span>','hd');
+    print('  '+L('Enumerating exposed services, gaining initial access, escalating privileges to root and pivoting into internal networks.','Enumeración de servicios expuestos, acceso inicial, escalada de privilegios hasta root y pivoting hacia redes internas.'),'muted');
+    pr(tags(['Linux','SSH','PrivEsc','Pivoting'],'cy'));
+  }
+  function c_skills(){
+    print(L('SKILLS','HABILIDADES'),'hd');
+    var S=[['LINUX / BASH',55,'y'],['PYTHON',40,'p'],['PENTESTING',62,'y'],['NETWORKING',35,'cy'],['RED TEAM',20,'p']];
+    S.forEach(function(s){pr('  '+bar(s[1],18,s[2])+'  <span class="'+s[2]+'">'+s[1]+'%</span>  <span class="muted">'+esc(s[0])+'</span>');});
+  }
+  function c_tools(){
+    print('ARSENAL','hd');
+    pr('<span class="y">◈ '+L('RECON','RECONOCIMIENTO')+'</span>');
+    pr(tags(['Nmap','FFUF','Burp Suite','Subfinder','Katana','Amass','Httpx','Nuclei','Feroxbuster','Shodan','TheHarvester','Waybackurls'],'y'));
+    print('');
+    pr('<span class="pk">◈ '+L('EXPLOITATION','EXPLOTACIÓN')+'</span>');
+    pr(tags(['Metasploit','SQLMap','Hydra','NetExec','Mimikatz','Kerbrute','Rubeus'],'pk'));
+    print('');
+    pr('<span class="p">◈ '+L('POST-EXPLOIT','POST-EXPLOTACIÓN')+'</span>');
+    pr(tags(['John / Hashcat','LinPEAS','WinPEAS','BloodHound'],'p'));
+  }
+  function c_projects(){
+    print(L('CURRENT PROJECTS','PROYECTOS ACTUALES')+'  <span class="ok">● '+L('ACTIVE','ACTIVA')+'</span>','hd');
+    pr('<span class="y">[P-01] BUDA HACK SECURITY BLOG</span>  '+bar(70,10,'y')+' 70%');
+    print('  '+L('Personal blog documenting write-ups, vulnerabilities and ethical hacking practices with a terminal-inspired design.','Blog personal que documenta write-ups, vulnerabilidades y prácticas de hacking ético con un diseño inspirado en terminal.'),'muted');
+    print('');
+    pr('<span class="p">[P-02] KAYRAT</span>  '+bar(45,10,'p')+' 45%');
+    print('  '+L('Educational RAT for Windows, designed for controlled lab environments to study persistence techniques.','RAT educativo para Windows, diseñado para entornos de laboratorio controlados con el fin de estudiar técnicas de persistencia.'),'muted');
+    print('');
+    pr('<span class="cy">[P-03] FORCEWEB</span>  '+bar(90,10,'cy')+' 90%');
+    print('  '+L('Advanced web login brute forcer designed to test authentication systems using customizable POST requests and intelligent failure detection.','Fuerza bruta avanzado de inicio de sesión web diseñado para probar sistemas de autenticación mediante solicitudes POST personalizables y detección inteligente de fallos.'),'muted');
+    pr('  <a href="https://github.com/buda-sys/forceweb" target="_blank" rel="noopener"><i class="bi bi-github"></i> '+L('VIEW REPOSITORY','VER REPOSITORIO')+'</a>');
+  }
+  function c_htb(){
+    print('HACK THE BOX','hd');
+    pr(kv(L('RANK','RANGO'),'│','Hacker','y'));
+    pr(kv('GLOBAL','│','#913','p'));
+    pr(kv(L('SEASON','TEMPORADA'),'│','#6631','cy'));
+    pr(kv(L('FLAGS','BANDERAS'),'│','32','y'));
+    pr(kv(L('POINTS','PUNTOS'),'│','19 pts','pk'));
+    pr(kv(L('S10 FLAGS','BANDERAS S10'),'│','2 / 26','muted'));
+    pr('  '+bar(8,18,'y')+'  <span class="muted">S10</span>');
+  }
+  function c_thm(){
+    print('TRYHACKME  <span class="p">● TOP 2%</span>','hd');
+    pr(kv(L('TITLE','TÍTULO'),'│','[0xD][LEGEND]','p'));
+    pr(kv(L('RANK','RANGO'),'│','#27395','cy'));
+    pr(kv(L('BADGES','INSIGNIAS'),'│','24','p'));
+    pr(kv(L('ROOMS','SALAS'),'│','186','y'));
+    pr(kv('TOP','│','2%','pk'));
+    pr('  '+bar(74,18,'p')+'  <span class="muted">'+L('ROOMS DONE','SALAS COMPLETADAS')+' 74%</span>');
+  }
+  function c_labs(){
+    print(L('TRAINING GROUNDS','CAMPO DE ENTRENAMIENTO'),'hd');
+    pr('  <a href="https://tryhackme.com/p/budasys" target="_blank" rel="noopener">TryHackMe</a> <span class="muted">· buda-sys</span>');
+    pr('  <a href="https://app.hackthebox.com/profile/budasys" target="_blank" rel="noopener">Hack The Box</a> <span class="muted">· buda-sys</span>');
+    pr('  <a href="https://bugcrowd.com/h/buda-sys" target="_blank" rel="noopener">Bugcrowd</a> <span class="muted">· buda-sys</span>');
+  }
+  function c_certs(){
+    print(L('CERTIFICATIONS','CERTIFICACIONES')+'  <span class="muted">● '+L('LOCKED','BLOQUEADO')+'</span>','hd');
+    print(L('COMING SOON...  // ACCESS LOCKED','PRÓXIMAMENTE...  // ACCESO BLOQUEADO'),'muted');
+  }
+  function c_neofetch(){
+    print('neofetch','hd');
+    pr(kv('OS','│','Kali Linux x86_64','p'));
+    pr(kv('KERNEL','│','6.11.2-amd64','y'));
+    pr(kv('SHELL','│','zsh 5.9','y'));
+    pr(kv('TERMINAL','│','kitty','y'));
+    pr(kv('DE','│','i3wm','p'));
+    pr(kv('CPU','│','Intel i5 @ 2.40GHz','y'));
+    pr(kv(L('MEMORY','MEMORIA'),'│','6GB / 16GB','y'));
+    pr(kv(L('TIME','HORA'),'│',new Date().toISOString().slice(11,19)+' UTC','muted'));
+  }
+  function c_contact(){
+    print(L('CONTACT & SOCIAL','CONTACTO Y REDES'),'hd');
+    pr('  <a href="https://github.com/buda-sys/buda-sys" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>');
+    pr('  <a href="https://discord.gg/mqXsQYN3" target="_blank" rel="noopener"><i class="bi bi-discord"></i> Discord</a>');
+    pr('  <a href="contact.html"><i class="bi bi-envelope"></i> '+L('Contact','Contacto')+'</a>');
+    pr('  <a href="disclaimer.html"><i class="bi bi-shield-check"></i> '+L('Disclaimer','Aviso Legal')+'</a>');
+  }
 
-    <!-- Operator Stats -->
-    <div class="blk rv">
-      <div class="blk-head" style="background:rgba(255,230,0,0.06);border-bottom:1px solid rgba(255,230,0,0.2);">
-        <div class="blk-title" style="color:var(--y)"><i class="bi bi-person-badge-fill" style="color:var(--y)"></i> <span data-i18n="about.sidebar.operatorStats.title">OPERATOR STATS</span></div>
-        <span class="blk-badge active" data-i18n="about.badge.active">● ACTIVE</span>
-      </div>
-      <div class="blk-body" style="padding:10px;">
-        <div class="neo">
-          <div class="neo-prompt"><span style="color:var(--y)">buda-sys</span><span style="color:var(--ink3)">@</span><span style="color:var(--p)">ops</span> ~ $ whoami</div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sidebar.operatorStats.handle">HANDLE</span><span class="neo-sep">│</span><span style="color:var(--y)">Buda-sys</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sidebar.operatorStats.role">ROLE</span><span class="neo-sep">│</span><span style="color:var(--p)">Pentester</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sidebar.operatorStats.status">STATUS</span><span class="neo-sep">│</span><span style="color:var(--y)" data-i18n="about.sidebar.operatorStats.statusVal">▶ ACTIVE</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sidebar.operatorStats.uptime">UPTIME</span><span class="neo-sep">│</span><span style="color:var(--ink2)" id="uptime">--</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sidebar.operatorStats.conn">CONN</span><span class="neo-sep">│</span><span style="color:var(--c)">TOR // VPN</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sidebar.operatorStats.loc">LOC</span><span class="neo-sep">│</span><span style="color:#f472b6" data-i18n="about.sidebar.operatorStats.locVal">Panama City</span></div>
-        </div>
-      </div>
-    </div>
+  var CMDS={
+    whoami:c_whoami, dossier:c_dossier, about:c_dossier,
+    experience:c_experience, exp:c_experience,
+    skills:c_skills, tools:c_tools, arsenal:c_tools,
+    projects:c_projects, proj:c_projects,
+    htb:c_htb, thm:c_thm, labs:c_labs, certs:c_certs,
+    neofetch:c_neofetch, sysinfo:c_neofetch, contact:c_contact, social:c_contact
+  };
+  var ORDER=['whoami','dossier','experience','skills','tools','projects','htb','thm','labs','certs','neofetch','contact'];
 
-    <!-- HTB -->
-    <div class="blk rv d1">
-      <div class="blk-head" style="background:rgba(255,230,0,0.06);border-bottom:1px solid rgba(255,230,0,0.25);border-left:3px solid var(--y);">
-        <div class="blk-title" style="color:var(--y)"><i class="bi bi-box-fill" style="color:var(--y)"></i> HACK THE BOX</div>
-        <span class="blk-badge active" style="color:var(--y);border-color:rgba(255,230,0,.4);background:rgba(255,230,0,.08);" data-i18n="about.htb.badge.season">● SEASON X</span>
-      </div>
-      <div class="blk-body" style="padding:10px;">
-        <div class="neo">
-          <div class="neo-prompt"><span style="color:var(--y)">buda-sys</span><span style="color:var(--ink3)">@</span><span style="color:var(--p)">htb</span> ~ $ stats</div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.htb.rank">RANK</span><span class="neo-sep">│</span><span style="color:var(--y)">Hacker</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.htb.global">GLOBAL</span><span class="neo-sep">│</span><span style="color:var(--p)">#913</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.htb.season">SEASON</span><span class="neo-sep">│</span><span style="color:var(--c)">#6631</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.htb.flags">FLAGS</span><span class="neo-sep">│</span><span style="color:var(--y)">32</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.htb.points">POINTS</span><span class="neo-sep">│</span><span style="color:#f472b6">19 pts</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.htb.s10flags">S10 FLAGS</span><span class="neo-sep">│</span><span style="color:var(--ink2)">2 / 26</span></div>
-          <div class="mini-bar" style="margin-top:8px;">
-            <div class="mini-bar-label"><span data-i18n="about.htb.points">POINTS</span><span style="color:var(--y)">19</span></div>
-            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="14" style="background:linear-gradient(90deg,#15803d,#ffe600)"></div></div>
-          </div>
-          <div class="mini-bar">
-            <div class="mini-bar-label"><span data-i18n="about.htb.s10flags">S10 FLAGS</span><span>2/26</span></div>
-            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="8" style="background:linear-gradient(90deg,#7f1d1d,#ef4444)"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  function help(){
+    print(L('Available commands — click one or type it:','Comandos disponibles — haz clic o escríbelo:'),'hd');
+    pr('  '+cmd('whoami')+'      <span class="muted">'+L('operator identity','identidad del operador')+'</span>');
+    pr('  '+cmd('dossier')+'     <span class="muted">'+L('who I am','quién soy')+'</span>');
+    pr('  '+cmd('experience')+'  <span class="muted">'+L('client pentests & path','pentests a clientes y camino')+'</span>');
+    pr('  '+cmd('skills')+'      <span class="muted">'+L('skill levels','niveles de habilidad')+'</span>');
+    pr('  '+cmd('tools')+'       <span class="muted">'+L('the arsenal','el arsenal')+'</span>');
+    pr('  '+cmd('projects')+'    <span class="muted">'+L('current projects','proyectos actuales')+'</span>');
+    pr('  '+cmd('htb')+' <span class="muted">/</span> '+cmd('thm')+'    <span class="muted">'+L('platform stats','estadísticas de plataformas')+'</span>');
+    pr('  '+cmd('labs')+'        <span class="muted">'+L('training profiles','perfiles de entrenamiento')+'</span>');
+    pr('  '+cmd('certs')+'       <span class="muted">'+L('certifications','certificaciones')+'</span>');
+    pr('  '+cmd('neofetch')+'    <span class="muted">'+L('system info','info del sistema')+'</span>');
+    pr('  '+cmd('contact')+'     <span class="muted">'+L('links & social','enlaces y redes')+'</span>');
+    print('');
+    pr('  '+cmd('all')+'  '+cmd('clear')+'   <span class="muted">· Tab '+L('autocompletes','autocompleta')+' · ↑/↓ '+L('history','historial')+'</span>');
+  }
+  function runAll(){c_whoami();print('');c_dossier();print('');c_experience();print('');c_skills();print('');c_tools();print('');c_projects();print('');c_htb();print('');c_thm();print('');c_labs();print('');c_certs();print('');c_contact();}
 
-    <!-- THM -->
-    <div class="blk rv d2">
-      <div class="blk-head" style="background:rgba(168,85,247,0.07);border-bottom:1px solid rgba(168,85,247,0.3);border-left:3px solid var(--p);">
-        <div class="blk-title" style="color:var(--p)"><i class="bi bi-lightning-charge-fill" style="color:var(--p)"></i> TRYHACKME</div>
-        <span class="blk-badge done" style="color:var(--p);border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.1);" data-i18n="about.thm.badge.top">● TOP 2%</span>
-      </div>
-      <div class="blk-body" style="padding:10px;">
-        <div class="neo">
-          <div class="neo-prompt"><span style="color:var(--p)">buda-sys</span><span style="color:var(--ink3)">@</span><span style="color:var(--p)">thm</span> ~ $ stats</div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.thm.title">TITLE</span><span class="neo-sep">│</span><span style="color:var(--p)">[0xD][LEGEND]</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.thm.rank">RANK</span><span class="neo-sep">│</span><span style="color:var(--c)">#27395</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.thm.badges">BADGES</span><span class="neo-sep">│</span><span style="color:var(--p)">24</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.thm.rooms">ROOMS</span><span class="neo-sep">│</span><span style="color:var(--y)">186</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.thm.topLabel">TOP</span><span class="neo-sep">│</span><span style="color:#f472b6">2%</span></div>
-          <div class="mini-bar" style="margin-top:8px;">
-            <div class="mini-bar-label"><span data-i18n="about.thm.roomsDone">ROOMS DONE</span><span style="color:var(--p)">74%</span></div>
-            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="74" style="background:linear-gradient(90deg,#5b21b6,#a78bfa)"></div></div>
-          </div>
-          <div class="mini-bar">
-            <div class="mini-bar-label"><span data-i18n="about.thm.badges">BADGES</span><span>48%</span></div>
-            <div class="mini-bar-track"><div class="mini-bar-fill" data-w="48" style="background:linear-gradient(90deg,#6d28d9,#c084fc)"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  function run(name){
+    if(name==='help'||name==='?'){help();return true;}
+    if(name==='clear'){clearB();return true;}
+    if(name==='all'){runAll();return true;}
+    if(CMDS[name]){pulse();CMDS[name]();return true;}
+    return false;
+  }
 
-    <!-- Skills -->
-    <div class="blk rv d1">
-      <div class="blk-head">
-        <div class="blk-title"><i class="bi bi-bar-chart-fill"></i> <span data-i18n="about.skills.title">SKILLS</span></div>
-      </div>
-      <div class="blk-body">
-        <div class="skill-row">
-          <div class="skill-meta"><span class="skill-name">LINUX / BASH</span><span class="skill-pct" style="color:var(--y)">55%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-w="55" style="background:linear-gradient(90deg,var(--y),#ffee33)"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-meta"><span class="skill-name">PYTHON</span><span class="skill-pct" style="color:var(--p)">40%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-w="40" style="background:linear-gradient(90deg,#4c1d95,#a78bfa)"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-meta"><span class="skill-name">PENTESTING</span><span class="skill-pct" style="color:var(--y)">62%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-w="62" style="background:linear-gradient(90deg,var(--y),#ffee33)"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-meta"><span class="skill-name">NETWORKING</span><span class="skill-pct" style="color:var(--c)">35%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-w="35" style="background:linear-gradient(90deg,#0e7490,#22d3ee)"></div></div>
-        </div>
-        <div class="skill-row">
-          <div class="skill-meta"><span class="skill-name">RED TEAM</span><span class="skill-pct" style="color:var(--p)">20%</span></div>
-          <div class="skill-track"><div class="skill-fill" data-w="20" style="background:linear-gradient(90deg,#4c1d95,#a78bfa)"></div></div>
-        </div>
-      </div>
-    </div>
+  /* autocomplete + history */
+  var hist=[],hi=-1;
+  function cands(){return ['help','clear','all'].concat(ORDER,['exp','about','arsenal','sysinfo','social']);}
+  function complete(){
+    var v=input.value.toLowerCase();if(!v)return;
+    var cs=cands().filter(function(c){return c.indexOf(v)===0&&c!==v;});
+    if(!cs.length)return;
+    if(cs.length===1){input.value=cs[0];return;}
+    var pre=cs[0];for(var i=1;i<cs.length;i++){while(cs[i].indexOf(pre)!==0)pre=pre.slice(0,-1);}
+    if(pre.length>v.length)input.value=pre;
+    echo(input.value);print(cs.join('   '),'muted');
+  }
 
-    <!-- Tools -->
-    <div class="blk rv d2">
-      <div class="blk-head">
-        <div class="blk-title"><i class="bi bi-tools"></i> <span data-i18n="about.tools.title">ARSENAL</span></div>
-      </div>
-      <div class="blk-body">
-        <div class="tool-section">
-          <div class="tool-cat" style="color:var(--y);font-size:9px;letter-spacing:2px;font-weight:700;" data-i18n="about.tools.recon">◈ RECON</div>
-          <div class="tool-tags">
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Nmap</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">FFUF</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Burp Suite</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Subfinder</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Katana</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Amass</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Httpx</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Nuclei</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Feroxbuster</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Shodan</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">TheHarvester</span>
-            <span class="tool-tag" style="border-color:rgba(255,230,0,.25);color:var(--y)">Waybackurls</span>
-          </div>
-        </div>
-        <div class="tool-section">
-          <div class="tool-cat" style="color:#f472b6;font-size:9px;letter-spacing:2px;font-weight:700;" data-i18n="about.tools.exploitation">◈ EXPLOITATION</div>
-          <div class="tool-tags">
-            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Metasploit</span>
-            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">SQLMap</span>
-            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Hydra</span>
-            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">NetExec</span>
-            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Mimikatz</span>
-            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Kerbrute</span>
-            <span class="tool-tag" style="border-color:rgba(244,114,182,.25);color:#f472b6">Rubeus</span>
-          </div>
-        </div>
-        <div class="tool-section">
-          <div class="tool-cat" style="color:var(--p);font-size:9px;letter-spacing:2px;font-weight:700;" data-i18n="about.tools.postExploit">◈ POST-EXPLOIT</div>
-          <div class="tool-tags">
-            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">John / Hashcat</span>
-            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">LinPEAS</span>
-            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">WinPEAS</span>
-            <span class="tool-tag" style="border-color:rgba(168,85,247,.3);color:var(--p)">BloodHound</span>
-          </div>
-        </div>
-      </div>
-    </div>
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Tab'){e.preventDefault();complete();return;}
+    if(e.key==='ArrowUp'){if(hist.length){hi=hi<0?hist.length-1:Math.max(0,hi-1);input.value=hist[hi]||'';e.preventDefault();}return;}
+    if(e.key==='ArrowDown'){if(hist.length){if(hi<0)return;hi++;if(hi>=hist.length){hi=-1;input.value='';}else input.value=hist[hi];e.preventDefault();}return;}
+    if(e.key!=='Enter')return;
+    var v=input.value;input.value='';echo(v);
+    var low=v.trim().toLowerCase();if(!low)return;
+    if(low){hist.push(low);if(hist.length>60)hist.shift();}hi=-1;
+    if(!run(low))print('command not found: '+v.trim().slice(0,24)+"   ("+L("type 'help'","escribe 'help'")+")",'err');
+  });
 
-    <!-- Labs -->
-    <div class="blk rv">
-      <div class="blk-head" style="background:linear-gradient(90deg,rgba(255,230,0,.05),rgba(168,85,247,.05));border-bottom:1px solid rgba(255,230,0,.15);">
-        <div class="blk-title"><i class="bi bi-broadcast" style="color:var(--y)"></i> <span style="color:var(--y)" data-i18n="about.labs.training">TRAINING</span> <span style="color:var(--p)" data-i18n="about.labs.grounds">GROUNDS</span></div>
-      </div>
-      <div class="blk-body" style="padding:10px;">
-        <a href="https://tryhackme.com/p/budasys" target="_blank" class="lab-link" style="border-color:rgba(168,85,247,.25);background:rgba(168,85,247,.05);">
-          <i class="bi bi-lightning-charge-fill" style="color:var(--p)"></i> TryHackMe
-          <span class="lv">buda-sys</span>
-        </a>
-        <a href="https://app.hackthebox.com/profile/budasys" target="_blank" class="lab-link" style="border-color:rgba(255,230,0,.25);background:rgba(255,230,0,.05);">
-          <i class="bi bi-box-fill" style="color:var(--y)"></i> Hack The Box
-          <span class="lv">buda-sys</span>
-        </a>
-        <a href="https://bugcrowd.com/h/buda-sys" target="_blank" class="lab-link" style="border-color:rgba(0,234,255,.2);background:rgba(0,234,255,.04);">
-          <i class="bi bi-bug-fill" style="color:var(--y)"></i> Bugcrowd
-          <span class="lv">buda-sys</span>
-        </a>
-      </div>
-    </div>
+  body.addEventListener('click',function(e){
+    var el=e.target.closest('.lnk');if(!el)return;
+    var name=el.dataset.cmd;echo(name);run(name);input.focus();
+  });
+  if(term)term.addEventListener('click',function(e){if(!e.target.closest('a,.lnk'))input.focus();});
 
-    <!-- Neofetch -->
-    <div class="blk rv d1">
-      <div class="blk-head">
-        <div class="blk-title"><i class="bi bi-terminal-fill"></i> <span data-i18n="about.sysinfo.title">SYSTEM INFO</span></div>
-      </div>
-      <div class="blk-body" style="padding:10px;">
-        <div class="neo">
-          <div class="neo-prompt">
-            <span style="color:var(--y)">buda-sys</span><span class="at">@</span><span class="m">kali</span> ~ $ neofetch
-          </div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sysinfo.os">OS</span><span class="neo-sep">│</span><span style="color:var(--p)">Kali Linux x86_64</span></div>
-          <div class="neo-row"><span class="neo-key">KERNEL</span><span class="neo-sep">│</span><span style="color:var(--y)">6.11.2-amd64</span></div>
-          <div class="neo-row"><span class="neo-key">SHELL</span><span class="neo-sep">│</span><span style="color:var(--y)">zsh 5.9</span></div>
-          <div class="neo-row"><span class="neo-key">TERMINAL</span><span class="neo-sep">│</span><span style="color:var(--y)">kitty</span></div>
-          <div class="neo-row"><span class="neo-key">DE</span><span class="neo-sep">│</span><span style="color:var(--p)">i3wm</span></div>
-          <div class="neo-row"><span class="neo-key">CPU</span><span class="neo-sep">│</span><span style="color:var(--y)">Intel i5 @ 2.40GHz</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sysinfo.memory">MEMORY</span><span class="neo-sep">│</span><span style="color:var(--y)">6GB / 16GB</span></div>
-          <div class="neo-row"><span class="neo-key" data-i18n="about.sysinfo.time">TIME</span><span class="neo-sep">│</span><span style="color:var(--ink2)" id="neo-time">--:--:-- UTC</span></div>
-          <div class="neo-colors">
-            <div class="neo-swatch" style="background:var(--y)"></div>
-            <div class="neo-swatch" style="background:var(--c)"></div>
-            <div class="neo-swatch" style="background:var(--p)"></div>
-            <div class="neo-swatch" style="background:#c084fc"></div>
-            <div class="neo-swatch" style="background:#f472b6"></div>
-            <div class="neo-swatch" style="background:var(--ink)"></div>
-            <div class="neo-swatch" style="background:var(--ink3)"></div>
-            <div class="neo-swatch" style="background:var(--bg3)"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </aside>
-
-  <!-- ════ MAIN ════ -->
-  <main class="main">
-
-    <!-- Dossier -->
-    <div>
-      <div class="sec-label" data-i18n="about.main.dossier.label">OPERATOR DOSSIER</div>
-      <div class="about-text rv" data-i18n-html="about.main.dossier.text">
-        I am <span class="y">Buda-sys</span>, a pentester and cybersecurity undergraduate student at
-        <span class="p">Universidad Tecnológica de Panamá</span>, focused on red team operations.
-        Passionate about vulnerability research, offensive automation and building lab environments to
-        develop and test security tools. <span class="y">Buda Hack Security</span> is my personal space
-        to document explorations, write-ups and technical reflections on offensive security.
-      </div>
-    </div>
-
-    <!-- Experience -->
-    <div>
-      <div class="sec-label rv" data-i18n="about.main.exp.label">EXPERIENCE</div>
-      <div class="blk rv d1">
-        <div class="blk-head">
-          <div class="blk-title"><i class="bi bi-signpost-split-fill"></i> <span data-i18n="about.main.exp.title">MY PATH</span></div>
-          <span class="blk-badge active">2026</span>
-        </div>
-        <div class="blk-body">
-          <div class="path-intro">
-            <p class="path-desc" data-i18n="about.main.exp.intro">In 2026 I carried out penetration tests for real clients in three sectors:</p>
-            <div class="path-tags"><span class="path-tag"><i class="bi bi-bank" aria-hidden="true"></i> <span data-i18n="about.main.exp.client.bank">Bank</span></span><span class="path-tag"><i class="bi bi-receipt" aria-hidden="true"></i> <span data-i18n="about.main.exp.client.einvoice">E-invoicing company</span></span><span class="path-tag"><i class="bi bi-people" aria-hidden="true"></i> <span data-i18n="about.main.exp.client.coop">Cooperative</span></span></div>
-          </div>
-          <ol class="path-list">
-            <li class="path-item">
-              <span class="path-node" style="color:var(--y)" aria-hidden="true"><i class="bi bi-wifi"></i></span>
-              <h3 class="path-title" data-i18n="about.main.exp.wifi.title">Wireless network penetration testing</h3>
-              <p class="path-desc" data-i18n="about.main.exp.wifi.desc">Assessing Wi-Fi networks: discovering access points and clients, reviewing the encryption in use and testing how strong the passwords are.</p>
-              <div class="path-tags"><span class="path-tag">Wi-Fi</span><span class="path-tag">WPA/WPA2</span><span class="path-tag">802.11</span></div>
-            </li>
-            <li class="path-item">
-              <span class="path-node" style="color:var(--p)" aria-hidden="true"><i class="bi bi-globe"></i></span>
-              <h3 class="path-title" data-i18n="about.main.exp.web.title">Web penetration testing</h3>
-              <p class="path-desc" data-i18n="about.main.exp.web.desc">Finding and exploiting vulnerabilities in web applications and WordPress sites: insecure APIs, file upload, LFI, XSS, CORS misconfigurations, command injection and SSRF.</p>
-              <div class="path-tags"><span class="path-tag">WordPress</span><span class="path-tag">API</span><span class="path-tag">File Upload</span><span class="path-tag">LFI</span><span class="path-tag">XSS</span><span class="path-tag">CORS</span><span class="path-tag">SSRF</span><span class="path-tag">Command Injection</span></div>
-            </li>
-            <li class="path-item">
-              <span class="path-node" style="color:var(--c)" aria-hidden="true"><i class="bi bi-hdd-rack"></i></span>
-              <h3 class="path-title" data-i18n="about.main.exp.linux.title">Linux server penetration testing</h3>
-              <p class="path-desc" data-i18n="about.main.exp.linux.desc">Enumerating exposed services, gaining initial access, escalating privileges to root and pivoting into internal networks.</p>
-              <div class="path-tags"><span class="path-tag">Linux</span><span class="path-tag">SSH</span><span class="path-tag">PrivEsc</span><span class="path-tag">Pivoting</span></div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </div>
-
-    <!-- Current Projects -->
-    <div>
-      <div class="sec-label rv" data-i18n="about.main.activeOps.label">ACTIVE OPERATIONS</div>
-      <div class="blk rv d1">
-        <div class="blk-head">
-          <div class="blk-title"><i class="bi bi-code-slash"></i> <span data-i18n="about.main.currentProjects.title">CURRENT PROJECTS</span></div>
-          <span class="blk-badge active" data-i18n="about.badge.active">● ACTIVE</span>
-        </div>
-        <div class="blk-body">
-
-          <div class="proj active-proj rv">
-            <div class="proj-head">
-              <div class="proj-title" style="color:var(--y)">
-                <i class="bi bi-globe" style="color:var(--y)"></i> BUDA HACK SECURITY BLOG
-              </div>
-              <span class="proj-id">P-01</span>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc" data-i18n="about.main.proj1.desc">Personal blog documenting write-ups, vulnerabilities and ethical hacking practices with a terminal-inspired design.</p>
-              <div class="proj-bar"><div class="proj-bar-fill" data-w="70" style="background:linear-gradient(90deg,var(--y),#ffee33)"></div></div>
-            </div>
-          </div>
-
-          <div class="proj rv d1">
-            <div class="proj-head">
-              <div class="proj-title" style="color:var(--p)">
-                <i class="bi bi-hdd-network" style="color:var(--p)"></i> KAYRAT
-              </div>
-              <span class="proj-id">P-02</span>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc" data-i18n="about.main.proj2.desc">Educational RAT for Windows, designed for controlled lab environments to study persistence techniques.</p>
-              <div class="proj-bar"><div class="proj-bar-fill" data-w="45" style="background:linear-gradient(90deg,#4c1d95,#a78bfa)"></div></div>
-            </div>
-          </div>
-
-          <div class="proj rv d2">
-            <div class="proj-head">
-              <div class="proj-title" style="color:var(--c)">
-                <i class="bi bi-diagram-3" style="color:var(--c)"></i> FORCEWEB
-              </div>
-              <span class="proj-id">P-03</span>
-            </div>
-            <div class="proj-body">
-              <p class="proj-desc" data-i18n="about.main.proj3.desc">Advanced web login brute forcer designed to test authentication systems using customizable POST requests and intelligent failure detection.</p>
-              <div class="proj-bar"><div class="proj-bar-fill" data-w="90" style="background:linear-gradient(90deg,#1e3a8a,#38bdf8)"></div></div>
-              <a href="https://github.com/buda-sys/forceweb" target="_blank" class="proj-repo">
-                <i class="bi bi-github"></i> <span data-i18n="about.main.proj3.viewRepo">VIEW REPOSITORY</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Certifications -->
-    <div>
-      <div class="sec-label rv" data-i18n="about.main.certs.label">PROFESSIONAL CERTIFICATIONS</div>
-      <div class="blk rv d1">
-        <div class="blk-head">
-          <div class="blk-title"><i class="bi bi-award-fill"></i> <span data-i18n="about.main.certs.title">CERTIFICATIONS</span></div>
-          <span class="blk-badge locked" data-i18n="about.badge.locked">● LOCKED</span>
-        </div>
-        <div class="blk-body" style="padding:0;">
-          <div class="cert-box" style="border:none;">
-            <i class="bi bi-hourglass-split cert-icon"></i>
-            <div class="cert-title" data-i18n="about.main.certs.comingSoon">COMING SOON...</div>
-            <div class="cert-sub" data-i18n="about.main.certs.accessLocked">ACCESS LOCKED</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </main>
-</div>
+  function boot(){
+    clearB();
+    pr('<span class="muted">$ cat /home/buda-sys/about.txt</span>');
+    pr('<span class="hd">'+L('Operator dossier loaded.','Dosier del operador cargado.')+'</span>');
+    print('');
+    c_whoami();
+    print('');
+    pr('<span class="muted">'+L("Type ","Escribe ")+cmd('help')+L(' to see all commands, or click any ',' para ver todos los comandos, o haz clic en cualquier ')+cmd('experience')+' / '+cmd('projects')+' …</span>');
+  }
+  document.addEventListener('bhs:langchange',boot);
+  boot();input.focus();
+});
+</script>
 
 <!-- ══ FOOTER ══ -->
 <footer>
@@ -886,6 +783,7 @@ window.I18N_ES = {
   "nav.about": "Sobre Mí",
   "nav.gallery": "Galería",
   "nav.viewProjects": "Ver Proyectos",
+  "about.term.ph": "escribe help…",
   "about.hero.dossierTag": "DOSIER DEL OPERADOR — ETAPA 02 — CLASIFICADO",
   "about.hero.sub": "PENTESTER · RED TEAM · SEGURIDAD OFENSIVA · PANAMÁ",
   "about.hero.stat.class": "CLASE",
