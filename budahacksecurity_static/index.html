@@ -1793,235 +1793,342 @@ window.I18N_ES = {
   function echo(v){ printHTML('<span class="pr">'+esc(psEl.textContent)+'</span> <span class="cmd">'+esc(v)+'</span>'); }
   function clearB(){ body.innerHTML=''; }
   function setPrompt(p){ psEl.textContent=p; }
-  function delay(rows){ var i=0; (function n(){ if(i>=rows.length) return; var r=rows[i++]; print(r[0], r[1]||''); setTimeout(n, 150); })(); }
+  function delay(rows){ var i=0; (function n(){ if(i>=rows.length) return; var r=rows[i++]; print(r[0], r[1]||''); setTimeout(n, 140); })(); }
+  function ask(en,es_){ return es()?es_:en; }
 
-  /* ===================== CHALLENGES ===================== */
-  var CH=[
-    /* ---- PENTESTER ---- */
-    { id:'pt-recon', role:'pentester', diff:'easy', ps:'pentester@target:~$',
-      title:{en:'Open-port recon', es:'Reconocimiento de puertos'},
-      flag:'BHS{p0rt_sc4n_r3c0n}',
-      brief:{en:'Host 10.10.14.7 is online. Exactly one TCP port is open. Scan it, then "submit <port>".',
-             es:'El host 10.10.14.7 está en línea. Solo un puerto TCP está abierto. Escanéalo y luego "submit <puerto>".'},
-      cmds:{ nmap:function(a){ if(a.indexOf('10.10.14.7')<0){ print(es()?'Uso: nmap 10.10.14.7':'Usage: nmap 10.10.14.7','err'); return; }
-        print('Starting Nmap 7.94 against 10.10.14.7 ...','muted');
-        delay([['Nmap scan report for 10.10.14.7','cy'],['Host is up (0.011s latency).','muted'],
-          ['PORT     STATE    SERVICE','muted'],['22/tcp   filtered ssh','muted'],['80/tcp   closed   http','muted'],
-          ['8080/tcp open     http-proxy','ok'],['443/tcp  closed   https','muted'],
-          [(es()?'Escaneo listo. Envía el puerto abierto → submit <puerto>':'Done. Submit the open port → submit <port>'),'muted']]); } },
-      hints:[{en:'A port scanner lists open ports.',es:'Un escáner de puertos lista los puertos abiertos.'},
-             {en:'Run: nmap 10.10.14.7',es:'Ejecuta: nmap 10.10.14.7'},
-             {en:"Look for the line that says 'open'.",es:"Busca la línea que dice 'open'."}],
-      check:function(v){ return v.replace(/[^0-9]/g,'')==='8080'; } },
-
-    { id:'pt-dir', role:'pentester', diff:'medium', ps:'pentester@target:~$',
-      title:{en:'Hidden directory', es:'Directorio oculto'},
-      flag:'BHS{d1r_brut3_f0rc3}',
-      brief:{en:'Web server at http://10.10.14.7 hides an admin panel. Brute-force the paths and "submit <path>" (e.g. /something).',
-             es:'El servidor http://10.10.14.7 oculta un panel de administración. Fuerza bruta de rutas y "submit <ruta>" (ej. /algo).'},
-      cmds:{ gobuster:dirscan, dirb:dirscan, ffuf:dirscan, feroxbuster:dirscan, curl:function(a){ print(a&&a.indexOf('/admin')>-1?'HTTP/1.1 200 OK  — Admin Login':'HTTP/1.1 404 Not Found','muted'); } },
-      hints:[{en:'Directory brute-forcing reveals hidden paths.',es:'La fuerza bruta de directorios revela rutas ocultas.'},
-             {en:'Try: gobuster dir -u http://10.10.14.7',es:'Prueba: gobuster dir -u http://10.10.14.7'},
-             {en:'Admin panels often sit at an obvious name.',es:'Los paneles admin suelen estar en un nombre obvio.'}],
-      check:function(v){ return v.toLowerCase().replace(/\/+$/,'').replace(/^([^\/])/,'/$1')==='/admin'; } },
-
-    { id:'pt-sqli', role:'pentester', diff:'hard', ps:'pentester@target:~$',
-      title:{en:'Login bypass (SQLi)', es:'Bypass de login (SQLi)'},
-      flag:'BHS{sql1_4uth_byp4ss}',
-      brief:{en:"Login runs: SELECT * FROM users WHERE user='$u' AND pass='$p'. Submit an injection for the password that bypasses auth — \"submit <payload>\". Type 'source' to see the query again.",
-             es:"El login ejecuta: SELECT * FROM users WHERE user='$u' AND pass='$p'. Envía una inyección para la contraseña que evada la autenticación — \"submit <payload>\". Escribe 'source' para ver la consulta."},
-      cmds:{ source:function(){ print("SELECT * FROM users WHERE user='$u' AND pass='$p';",'cy'); } },
-      hints:[{en:'Make the WHERE clause always true.',es:'Haz que el WHERE sea siempre verdadero.'},
-             {en:'A comment (--) can ignore the rest of the query.',es:'Un comentario (--) ignora el resto de la consulta.'},
-             {en:"Think:  ' OR '1'='1",es:"Piensa:  ' OR '1'='1"}],
-      check:function(v){ var s=v.toLowerCase().replace(/\s+/g,''); return /'or'?1'?='?1/.test(s) || /or1=1/.test(s); } },
-
-    /* ---- RED TEAM (conceptual / educational) ---- */
-    { id:'rt-mem', role:'redteam', diff:'easy', ps:'redteam@ops:~$',
-      title:{en:'Evade the AV', es:'Evadir el AV'},
-      flag:'BHS{f1l3l3ss_3x3c}',
-      brief:{en:'An EDR scans anything written to disk. Name the realistic technique that runs a payload in memory, never touching disk. "submit <answer>".',
-             es:'Un EDR escanea todo lo que se escribe en disco. Nombra la técnica realista que ejecuta el payload en memoria, sin tocar disco. "submit <respuesta>".'},
-      cmds:{},
-      hints:[{en:'Disk writes get scanned; memory usually is not.',es:'Lo que toca disco se escanea; la memoria normalmente no.'},
-             {en:"Two words: in-memory / fileless.",es:'Dos palabras: en memoria / fileless.'},
-             {en:'Reflective loading keeps code off disk.',es:'La carga reflectiva mantiene el código fuera del disco.'}],
-      check:function(v){ return /in[\- ]?memory|fileless|sin\s*disco|en\s*memoria|reflect/i.test(v); } },
-
-    { id:'rt-amsi', role:'redteam', diff:'medium', ps:'redteam@ops:~$',
-      title:{en:'Silence the scanner', es:'Silenciar el escáner'},
-      flag:'BHS{4ms1_byp4ss}',
-      brief:{en:'Before PowerShell runs a script, Windows passes it to a scanning interface. Name the 4-letter interface a red teamer bypasses. "submit <acronym>".',
-             es:'Antes de ejecutar un script, PowerShell lo pasa a una interfaz de escaneo de Windows. Nombra la interfaz de 4 letras que se evade. "submit <acrónimo>".'},
-      cmds:{},
-      hints:[{en:'Windows added it in 2015 to scan scripts and macros.',es:'Windows la añadió en 2015 para escanear scripts y macros.'},
-             {en:'4-letter acronym, starts with A.',es:'Acrónimo de 4 letras, empieza con A.'},
-             {en:'Antimalware Scan Interface.',es:'Antimalware Scan Interface.'}],
-      check:function(v){ return /^amsi$/i.test(v.trim()); } },
-
-    /* ---- CRACKER ---- */
-    { id:'cr-id', role:'cracker', diff:'easy', ps:'cracker@lab:~$',
-      title:{en:'Identify the hash', es:'Identifica el hash'},
-      flag:'BHS{h4sh_1d}',
-      brief:{en:'Captured hash: 5f4dcc3b5aa765d61d8327deb882cf99 . Identify the algorithm, then "submit <name>". Try "hashid <hash>".',
-             es:'Hash capturado: 5f4dcc3b5aa765d61d8327deb882cf99 . Identifica el algoritmo y "submit <nombre>". Prueba "hashid <hash>".'},
-      cmds:{ hashid:hashid, 'hash-identifier':hashid },
-      hints:[{en:'Count the hex characters.',es:'Cuenta los caracteres hex.'},
-             {en:'32 hex chars = 128-bit digest.',es:'32 caracteres hex = resumen de 128 bits.'},
-             {en:"It's MD5.",es:'Es MD5.'}],
-      check:function(v){ return /^md5$/i.test(v.trim()); } },
-
-    { id:'cr-crack', role:'cracker', diff:'medium', ps:'cracker@lab:~$',
-      title:{en:'Crack the hash', es:'Rompe el hash'},
-      flag:'BHS{cr4ck3d_1t}',
-      brief:{en:'Crack MD5 5f4dcc3b5aa765d61d8327deb882cf99 with a wordlist and "submit <plaintext>". Try "hashcat -m 0 hash rockyou.txt".',
-             es:'Rompe el MD5 5f4dcc3b5aa765d61d8327deb882cf99 con un diccionario y "submit <texto>". Prueba "hashcat -m 0 hash rockyou.txt".'},
-      cmds:{ hashcat:crack, john:crack },
-      hints:[{en:'Use a wordlist attack.',es:'Usa un ataque de diccionario.'},
-             {en:'hashcat -m 0 hash rockyou.txt',es:'hashcat -m 0 hash rockyou.txt'},
-             {en:'The most classic default password...',es:'La contraseña por defecto más clásica...'}],
-      check:function(v){ return v.trim().toLowerCase()==='password'; } },
-
-    /* ---- ANALYST (blue) ---- */
-    { id:'an-ip', role:'analyst', diff:'easy', ps:'analyst@soc:~$',
-      title:{en:'Spot the attacker', es:'Detecta al atacante'},
-      flag:'BHS{brut3_d3t3ct3d}',
-      brief:{en:'Read the auth.log below. One IP hammered SSH with failed logins. "submit <ip>". Try "grep Failed".',
-             es:'Lee el auth.log de abajo. Una IP martilló SSH con intentos fallidos. "submit <ip>". Prueba "grep Failed".'},
-      start:function(){ delay([
-        ['Jan  7 02:11:04 sshd: Accepted password for admin from 10.0.0.4','muted'],
-        ['Jan  7 02:12:51 sshd: Failed password for root from 192.168.1.50','muted'],
-        ['Jan  7 02:12:53 sshd: Failed password for root from 192.168.1.50','muted'],
-        ['Jan  7 02:12:55 sshd: Failed password for admin from 192.168.1.50','muted'],
-        ['Jan  7 02:12:57 sshd: Failed password for admin from 192.168.1.50','muted'],
-        ['Jan  7 02:13:00 sshd: Failed password for test from 192.168.1.50','muted'],
-        ['Jan  7 02:14:22 sshd: Accepted password for git from 10.0.0.9','muted']]); },
-      cmds:{ grep:function(){ print('192.168.1.50 → 5 failed logins','cy'); print('10.0.0.4 → 0, 10.0.0.9 → 0','muted'); } },
-      hints:[{en:'Count failed logins per source IP.',es:'Cuenta los fallos por IP de origen.'},
-             {en:'One IP appears far more than the rest.',es:'Una IP aparece mucho más que el resto.'},
-             {en:"It's 192.168.1.50.",es:'Es 192.168.1.50.'}],
-      check:function(v){ return v.trim()==='192.168.1.50'; } },
-
-    { id:'an-attack', role:'analyst', diff:'medium', ps:'analyst@soc:~$',
-      title:{en:'Name the attack', es:'Nombra el ataque'},
-      flag:'BHS{att4ck_1d}',
-      brief:{en:'Many failed logins against one account, then a success from the same IP. Name the attack type (two words). "submit <answer>".',
-             es:'Muchos fallos de login contra una cuenta y luego un éxito desde la misma IP. Nombra el tipo de ataque (dos palabras). "submit <respuesta>".'},
-      cmds:{},
-      hints:[{en:'Many password guesses against one account.',es:'Muchos intentos de contraseña contra una cuenta.'},
-             {en:'...until one finally works.',es:'...hasta que uno funciona.'},
-             {en:"It's a brute force.",es:'Es fuerza bruta.'}],
-      check:function(v){ return /brute\s*force|fuerza\s*bruta/i.test(v); } },
-
-    /* ---- FORENSICS ---- */
-    { id:'fo-strings', role:'forensics', diff:'easy', ps:'forensics@dfir:~$',
-      title:{en:'Hidden string', es:'Cadena oculta'},
-      flag:'BHS{str1ngs_rev34l}',
-      brief:{en:'A suspicious file note.bin. Pull its printable strings to find the flag, then submit it. Try "strings note.bin".',
-             es:'Un archivo sospechoso note.bin. Extrae sus cadenas imprimibles para hallar la flag y envíala. Prueba "strings note.bin".'},
-      cmds:{ strings:function(){ delay([['ELF........@....','muted'],['/lib64/ld-linux','muted'],['GCC: (Debian)','muted'],
-        ['do_not_share','muted'],['BHS{str1ngs_rev34l}','ok'],['__libc_start_main','muted']]); } },
-      hints:[{en:'Printable strings can hide secrets.',es:'Las cadenas imprimibles pueden ocultar secretos.'},
-             {en:'Run: strings note.bin',es:'Ejecuta: strings note.bin'},
-             {en:'Look for the BHS{...} line.',es:'Busca la línea BHS{...}.'}],
-      check:function(v){ return v.trim().toLowerCase()==='bhs{str1ngs_rev34l}'; } },
-
-    { id:'fo-b64', role:'forensics', diff:'medium', ps:'forensics@dfir:~$',
-      title:{en:'Decode the token', es:'Decodifica el token'},
-      flag:'BHS{b4s3_d3c0d3d}',
-      brief:{en:'Intercepted token: QlVEQS1zeXM= . Decode it and "submit <plaintext>". Try "base64 -d".',
-             es:'Token interceptado: QlVEQS1zeXM= . Decodifícalo y "submit <texto>". Prueba "base64 -d".'},
-      cmds:{ base64:b64, echo:b64, cyberchef:b64 },
-      hints:[{en:"The '=' padding hints Base64.",es:"El relleno '=' delata Base64."},
-             {en:'echo QlVEQS1zeXM= | base64 -d',es:'echo QlVEQS1zeXM= | base64 -d'},
-             {en:'It decodes to a name.',es:'Se decodifica a un nombre.'}],
-      check:function(v){ return v.trim().toLowerCase()==='buda-sys'; } }
-  ];
-
+  /* shared command outputs */
+  function nmapScan(a){ if(String(a).indexOf('10.10.14.7')<0){ print(ask('Usage: nmap 10.10.14.7','Uso: nmap 10.10.14.7'),'err'); return; }
+    print('Starting Nmap 7.94 against 10.10.14.7 ...','muted');
+    delay([['Nmap scan report for 10.10.14.7','cy'],['Host is up (0.011s latency).','muted'],['PORT     STATE    SERVICE','muted'],
+      ['22/tcp   filtered ssh','muted'],['80/tcp   closed   http','muted'],['8080/tcp open     http-proxy','ok'],['443/tcp  closed   https','muted'],
+      [ask('Done. Submit the open port -> submit <port>','Listo. Envia el puerto abierto -> submit <puerto>'),'muted']]); }
+  function curlHeaders(){ delay([['HTTP/1.1 200 OK','muted'],['Date: Mon, 08 Dec 2025 09:14:02 GMT','muted'],
+      ['Server: Apache/2.4.49 (Unix)','ok'],['X-Powered-By: PHP/7.4.3','muted'],['Content-Type: text/html','muted'],
+      [ask('Which server software is this? -> submit <name>','Que software de servidor es? -> submit <nombre>'),'muted']]); }
+  function curlRobots(a){ if(String(a).indexOf('robots')<0){ print('HTTP/1.1 200 OK','muted'); return; }
+      delay([['User-agent: *','muted'],['Disallow: /images/','muted'],['Disallow: /css/','muted'],['Disallow: /secret-admin/','ok'],
+      [ask('Submit the hidden path -> submit <path>','Envia la ruta oculta -> submit <ruta>'),'muted']]); }
   function dirscan(){ print('===============================================================','muted');
     delay([['/index.html        (Status: 200) [Size: 1024]','muted'],['/images            (Status: 301) [Size: 0]','muted'],
       ['/css               (Status: 301) [Size: 0]','muted'],['/admin             (Status: 200) [Size: 2048]','ok'],
       ['/login             (Status: 200) [Size: 980]','muted'],
-      [(es()?'Fuerza bruta completa. Envía la ruta oculta → submit <ruta>':'Done. Submit the hidden path → submit <path>'),'muted']]); }
-  function hashid(){ print('Analyzing 5f4dcc3b5aa765d61d8327deb882cf99','muted'); print('[+] MD5','cy'); print('[+] NTLM','muted'); }
-  function crack(){ print('hashcat -m 0 ... rockyou.txt','muted'); delay([['Dictionary cache built...','muted'],
+      [ask('Done. Submit the hidden path -> submit <path>','Listo. Envia la ruta oculta -> submit <ruta>'),'muted']]); }
+  function hashidMD5(){ print('Analyzing 5f4dcc3b5aa765d61d8327deb882cf99','muted'); print('[+] MD5','cy'); print('[+] NTLM','muted'); }
+  function hashid256(){ print('Analyzing e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855','muted'); print('[+] SHA-256','cy'); print('[+] SHA3-256','muted'); }
+  function crackMD5(){ print('hashcat -m 0 ... rockyou.txt','muted'); delay([['Dictionary cache built...','muted'],
     ['5f4dcc3b5aa765d61d8327deb882cf99:password','ok'],['Status....: Cracked','ok'],
-    [(es()?'Enviado el texto → submit <texto>':'Submit the plaintext → submit <plaintext>'),'muted']]); }
-  function b64(){ print('BUDA-sys','ok'); print(es()?'Enviado el texto → submit BUDA-sys':'Submit the plaintext → submit BUDA-sys','muted'); }
+    [ask('Submit the plaintext -> submit <plaintext>','Envia el texto -> submit <texto>'),'muted']]); }
+  function b64dec(){ print('BUDA-sys','ok'); print(ask('Submit the plaintext -> submit BUDA-sys','Envia el texto -> submit BUDA-sys'),'muted'); }
+  function stringsBin(){ delay([['ELF........@....','muted'],['/lib64/ld-linux','muted'],['GCC: (Debian)','muted'],
+    ['do_not_share','muted'],['BHS{str1ngs_rev34l}','ok'],['__libc_start_main','muted']]); }
+  function xxdMagic(){ delay([['00000000: 8950 4e47 0d0a 1a0a 0000 000d  .PNG........','ok'],
+    ['00000010: 4948 4452 0000 0100 0000 0100  IHDR........','muted'],
+    [ask('Identify the file type from the magic bytes -> submit <type>','Identifica el tipo por los magic bytes -> submit <tipo>'),'muted']]); }
+  function exifTool(){ delay([['ExifTool Version Number : 12.40','muted'],['File Type               : JPEG','muted'],
+    ['GPS Position            : 8.983, -79.519','muted'],['Make                    : Canon','muted'],
+    ['User Comment            : BHS{3x1f_m3t4}','ok'],
+    [ask('Submit the flag -> submit BHS{...}','Envia la flag -> submit BHS{...}'),'muted']]); }
+  function netstatOut(){ delay([['Proto  Local Address      Foreign Address        State','muted'],
+    ['tcp    10.0.0.5:49233     185.220.101.4:443      ESTABLISHED','ok'],
+    ['tcp    10.0.0.5:49240     185.220.101.4:443      TIME_WAIT','muted'],
+    ['tcp    10.0.0.5:49251     185.220.101.4:443      ESTABLISHED','muted'],
+    [ask('Same host every ~60s. Name the behavior -> submit <word>','Mismo host cada ~60s. Nombra el comportamiento -> submit <palabra>'),'muted']]); }
+  function authLog(){ delay([
+    ['Jan  7 02:11:04 sshd: Accepted password for admin from 10.0.0.4','muted'],
+    ['Jan  7 02:12:51 sshd: Failed password for root from 192.168.1.50','muted'],
+    ['Jan  7 02:12:53 sshd: Failed password for root from 192.168.1.50','muted'],
+    ['Jan  7 02:12:55 sshd: Failed password for admin from 192.168.1.50','muted'],
+    ['Jan  7 02:12:57 sshd: Failed password for admin from 192.168.1.50','muted'],
+    ['Jan  7 02:13:00 sshd: Failed password for test from 192.168.1.50','muted'],
+    ['Jan  7 02:14:22 sshd: Accepted password for git from 10.0.0.9','muted']]); }
+
+  /* ===================== CHALLENGES (5 per role) ===================== */
+  var CH=[
+    /* ---------- PENTESTER ---------- */
+    { id:'pt-headers', role:'pentester', diff:'intro', ps:'pentester@target:~$', flag:'BHS{s3rv3r_b4nn3r}',
+      title:{en:'Server banner', es:'Banner del servidor'},
+      brief:{en:'Fingerprint http://10.10.14.7 from its HTTP headers and submit the web server software. Try "curl -I http://10.10.14.7".',
+             es:'Identifica http://10.10.14.7 por sus cabeceras HTTP y envia el software del servidor web. Prueba "curl -I http://10.10.14.7".'},
+      cmds:{ curl:curlHeaders }, check:function(v){ return /apache/i.test(v); },
+      hints:[{en:'Headers often leak the software.',es:'Las cabeceras suelen filtrar el software.'},
+             {en:'Run: curl -I http://10.10.14.7',es:'Ejecuta: curl -I http://10.10.14.7'},
+             {en:'Read the "Server:" header.',es:'Mira la cabecera "Server:".'}] },
+    { id:'pt-recon', role:'pentester', diff:'easy', ps:'pentester@target:~$', flag:'BHS{p0rt_sc4n_r3c0n}',
+      title:{en:'Open-port recon', es:'Reconocimiento de puertos'},
+      brief:{en:'Host 10.10.14.7 has exactly one open TCP port. Scan it, then "submit <port>".',
+             es:'El host 10.10.14.7 tiene un solo puerto TCP abierto. Escanealo y luego "submit <puerto>".'},
+      cmds:{ nmap:nmapScan }, check:function(v){ return v.replace(/[^0-9]/g,'')==='8080'; },
+      hints:[{en:'A port scanner lists open ports.',es:'Un escaner de puertos lista los abiertos.'},
+             {en:'Run: nmap 10.10.14.7',es:'Ejecuta: nmap 10.10.14.7'},
+             {en:"Find the line that says 'open'.",es:"Busca la linea que dice 'open'."}] },
+    { id:'pt-robots', role:'pentester', diff:'medium', ps:'pentester@target:~$', flag:'BHS{r0b0ts_l3ak}',
+      title:{en:'robots.txt leak', es:'Fuga en robots.txt'},
+      brief:{en:'Sites often hide paths in robots.txt. Read it and "submit <path>". Try "curl http://10.10.14.7/robots.txt".',
+             es:'Los sitios ocultan rutas en robots.txt. Leelo y "submit <ruta>". Prueba "curl http://10.10.14.7/robots.txt".'},
+      cmds:{ curl:curlRobots }, check:function(v){ return v.toLowerCase().replace(/\/+$/,'').replace(/^([^\/])/,'/$1')==='/secret-admin'; },
+      hints:[{en:'robots.txt tells crawlers what to skip.',es:'robots.txt dice a los bots que saltar.'},
+             {en:'curl http://10.10.14.7/robots.txt',es:'curl http://10.10.14.7/robots.txt'},
+             {en:'Look at the Disallow lines.',es:'Mira las lineas Disallow.'}] },
+    { id:'pt-dir', role:'pentester', diff:'hard', ps:'pentester@target:~$', flag:'BHS{d1r_brut3_f0rc3}',
+      title:{en:'Hidden directory', es:'Directorio oculto'},
+      brief:{en:'Brute-force the paths of http://10.10.14.7 to find the admin panel and "submit <path>". Try "gobuster dir -u http://10.10.14.7".',
+             es:'Fuerza bruta de rutas de http://10.10.14.7 para hallar el panel admin y "submit <ruta>". Prueba "gobuster dir -u http://10.10.14.7".'},
+      cmds:{ gobuster:dirscan, dirb:dirscan, ffuf:dirscan, feroxbuster:dirscan }, check:function(v){ return v.toLowerCase().replace(/\/+$/,'').replace(/^([^\/])/,'/$1')==='/admin'; },
+      hints:[{en:'Directory brute-forcing reveals hidden paths.',es:'La fuerza bruta de directorios revela rutas ocultas.'},
+             {en:'gobuster dir -u http://10.10.14.7',es:'gobuster dir -u http://10.10.14.7'},
+             {en:'Admin panels sit at an obvious name.',es:'Los paneles admin estan en un nombre obvio.'}] },
+    { id:'pt-sqli', role:'pentester', diff:'expert', ps:'pentester@target:~$', flag:'BHS{sql1_4uth_byp4ss}',
+      title:{en:'Login bypass (SQLi)', es:'Bypass de login (SQLi)'},
+      brief:{en:"Login runs: SELECT * FROM users WHERE user='$u' AND pass='$p'. Submit an injection for the password that bypasses auth -- \"submit <payload>\". Type 'source' to see the query.",
+             es:"El login ejecuta: SELECT * FROM users WHERE user='$u' AND pass='$p'. Envia una inyeccion para la contrasena que evada la autenticacion -- \"submit <payload>\". Escribe 'source' para ver la consulta."},
+      cmds:{ source:function(){ print("SELECT * FROM users WHERE user='$u' AND pass='$p';",'cy'); } },
+      check:function(v){ var s=v.toLowerCase().replace(/\s+/g,''); return /'or'?1'?='?1/.test(s) || /or1=1/.test(s); },
+      hints:[{en:'Make the WHERE clause always true.',es:'Haz que el WHERE sea siempre verdadero.'},
+             {en:'A comment (--) ignores the rest.',es:'Un comentario (--) ignora el resto.'},
+             {en:"Think:  ' OR '1'='1",es:"Piensa:  ' OR '1'='1"}] },
+
+    /* ---------- RED TEAM (conceptual / educational) ---------- */
+    { id:'rt-mem', role:'redteam', diff:'intro', ps:'redteam@ops:~$', flag:'BHS{f1l3l3ss_3x3c}',
+      title:{en:'Evade the AV', es:'Evadir el AV'},
+      brief:{en:'An EDR scans anything written to disk. Name the technique that runs a payload in memory, never touching disk. "submit <answer>".',
+             es:'Un EDR escanea todo lo que se escribe en disco. Nombra la tecnica que ejecuta el payload en memoria, sin tocar disco. "submit <respuesta>".'},
+      cmds:{}, check:function(v){ return /in[\- ]?memory|fileless|sin\s*disco|en\s*memoria|reflect/i.test(v); },
+      hints:[{en:'Disk writes get scanned; memory usually not.',es:'Lo que toca disco se escanea; la memoria normalmente no.'},
+             {en:'Two words: in-memory / fileless.',es:'Dos palabras: en memoria / fileless.'},
+             {en:'Reflective loading keeps code off disk.',es:'La carga reflectiva mantiene el codigo fuera del disco.'}] },
+    { id:'rt-dns', role:'redteam', diff:'easy', ps:'redteam@ops:~$', flag:'BHS{dns_tunn3l}',
+      title:{en:'Sneak the beacon out', es:'Saca el beacon'},
+      brief:{en:'Your C2 must beacon out of a network that only allows name resolution. Which protocol do you tunnel over? "submit <protocol>".',
+             es:'Tu C2 debe salir de una red que solo permite resolucion de nombres. Sobre que protocolo haces el tunel? "submit <protocolo>".'},
+      cmds:{}, check:function(v){ return /^dns$/i.test(v.trim()); },
+      hints:[{en:'It is almost always allowed outbound.',es:'Casi siempre esta permitido hacia afuera.'},
+             {en:'It resolves names to IPs.',es:'Resuelve nombres a IPs.'},
+             {en:'Three letters: D-N-S.',es:'Tres letras: D-N-S.'}] },
+    { id:'rt-amsi', role:'redteam', diff:'medium', ps:'redteam@ops:~$', flag:'BHS{4ms1_byp4ss}',
+      title:{en:'Silence the scanner', es:'Silenciar el escaner'},
+      brief:{en:'Before PowerShell runs a script, Windows passes it to a scanning interface. Name the 4-letter interface red teamers bypass. "submit <acronym>".',
+             es:'Antes de ejecutar un script, PowerShell lo pasa a una interfaz de escaneo. Nombra la interfaz de 4 letras que se evade. "submit <acronimo>".'},
+      cmds:{}, check:function(v){ return /^amsi$/i.test(v.trim()); },
+      hints:[{en:'Added in 2015 to scan scripts/macros.',es:'Anadida en 2015 para escanear scripts/macros.'},
+             {en:'4-letter acronym starting with A.',es:'Acronimo de 4 letras que empieza con A.'},
+             {en:'Antimalware Scan Interface.',es:'Antimalware Scan Interface.'}] },
+    { id:'rt-run', role:'redteam', diff:'hard', ps:'redteam@ops:~$', flag:'BHS{r3g_run_k3y}',
+      title:{en:'Stay after reboot', es:'Permanecer tras reinicio'},
+      brief:{en:'Name the Windows registry key that auto-starts a program at user logon (one word). "submit <key>".',
+             es:'Nombra la clave del registro de Windows que auto-inicia un programa al iniciar sesion (una palabra). "submit <clave>".'},
+      cmds:{}, check:function(v){ return /^run$/i.test(v.trim().replace(/.*\\/,'')); },
+      hints:[{en:'It lives under ...\\CurrentVersion\\___',es:'Esta bajo ...\\CurrentVersion\\___'},
+             {en:'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\___',es:'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\___'},
+             {en:'Three letters: Run.',es:'Tres letras: Run.'}] },
+    { id:'rt-lsass', role:'redteam', diff:'expert', ps:'redteam@ops:~$', flag:'BHS{cr3d_dump}',
+      title:{en:'Dump the creds', es:'Volcar credenciales'},
+      brief:{en:'To extract Windows credentials from memory, which process do you dump? "submit <process>".',
+             es:'Para extraer credenciales de Windows de la memoria, que proceso vuelcas? "submit <proceso>".'},
+      cmds:{}, check:function(v){ return /lsass/i.test(v); },
+      hints:[{en:'It handles local security auth.',es:'Maneja la autenticacion de seguridad local.'},
+             {en:'Local Security Authority Subsystem Service.',es:'Local Security Authority Subsystem Service.'},
+             {en:'lsass.exe',es:'lsass.exe'}] },
+
+    /* ---------- CRACKER ---------- */
+    { id:'cr-id', role:'cracker', diff:'intro', ps:'cracker@lab:~$', flag:'BHS{h4sh_1d}',
+      title:{en:'Identify the hash', es:'Identifica el hash'},
+      brief:{en:'Captured: 5f4dcc3b5aa765d61d8327deb882cf99 . Identify the algorithm and "submit <name>". Try "hashid <hash>".',
+             es:'Capturado: 5f4dcc3b5aa765d61d8327deb882cf99 . Identifica el algoritmo y "submit <nombre>". Prueba "hashid <hash>".'},
+      cmds:{ hashid:hashidMD5, 'hash-identifier':hashidMD5 }, check:function(v){ return /^md5$/i.test(v.trim()); },
+      hints:[{en:'Count the hex characters.',es:'Cuenta los caracteres hex.'},
+             {en:'32 hex chars = 128-bit digest.',es:'32 hex = resumen de 128 bits.'},
+             {en:"It's MD5.",es:'Es MD5.'}] },
+    { id:'cr-id256', role:'cracker', diff:'easy', ps:'cracker@lab:~$', flag:'BHS{sh4256_1d}',
+      title:{en:'Identify the longer hash', es:'Identifica el hash largo'},
+      brief:{en:'Captured a 64-hex-char hash: e3b0c442...b852b855 . Identify the algorithm and "submit <name>". Try "hashid <hash>".',
+             es:'Capturado un hash de 64 hex: e3b0c442...b852b855 . Identifica el algoritmo y "submit <nombre>". Prueba "hashid <hash>".'},
+      cmds:{ hashid:hashid256, 'hash-identifier':hashid256 }, check:function(v){ return /sha-?256/i.test(v); },
+      hints:[{en:'64 hex chars = 256-bit digest.',es:'64 hex = resumen de 256 bits.'},
+             {en:'Part of the SHA-2 family.',es:'De la familia SHA-2.'},
+             {en:"It's SHA-256.",es:'Es SHA-256.'}] },
+    { id:'cr-crack', role:'cracker', diff:'medium', ps:'cracker@lab:~$', flag:'BHS{cr4ck3d_1t}',
+      title:{en:'Crack the hash', es:'Rompe el hash'},
+      brief:{en:'Crack MD5 5f4dcc3b5aa765d61d8327deb882cf99 with a wordlist and "submit <plaintext>". Try "hashcat -m 0 hash rockyou.txt".',
+             es:'Rompe el MD5 5f4dcc3b5aa765d61d8327deb882cf99 con un diccionario y "submit <texto>". Prueba "hashcat -m 0 hash rockyou.txt".'},
+      cmds:{ hashcat:crackMD5, john:crackMD5 }, check:function(v){ return v.trim().toLowerCase()==='password'; },
+      hints:[{en:'Use a wordlist attack.',es:'Usa un ataque de diccionario.'},
+             {en:'hashcat -m 0 hash rockyou.txt',es:'hashcat -m 0 hash rockyou.txt'},
+             {en:'The most classic default password...',es:'La contrasena por defecto mas clasica...'}] },
+    { id:'cr-shadow', role:'cracker', diff:'hard', ps:'cracker@lab:~$', flag:'BHS{sh4d0w_6}',
+      title:{en:'Read /etc/shadow', es:'Leer /etc/shadow'},
+      brief:{en:'A shadow entry starts with $6$. Which hashing algorithm does the $6$ prefix denote? "submit <algorithm>".',
+             es:'Una entrada de shadow empieza con $6$. Que algoritmo denota el prefijo $6$? "submit <algoritmo>".'},
+      cmds:{}, check:function(v){ return /sha-?512/i.test(v); },
+      hints:[{en:'$1$ = MD5, $5$ = SHA-256, $6$ = ?',es:'$1$ = MD5, $5$ = SHA-256, $6$ = ?'},
+             {en:'A 512-bit member of SHA-2.',es:'Un miembro de 512 bits de SHA-2.'},
+             {en:'SHA-512.',es:'SHA-512.'}] },
+    { id:'cr-pth', role:'cracker', diff:'expert', ps:'cracker@lab:~$', flag:'BHS{p4ss_th3_h4sh}',
+      title:{en:'Skip the cracking', es:'Saltar el cracking'},
+      brief:{en:'You captured an NTLM hash and want to authenticate without cracking it. Name the technique. "submit <answer>".',
+             es:'Capturaste un hash NTLM y quieres autenticarte sin romperlo. Nombra la tecnica. "submit <respuesta>".'},
+      cmds:{}, check:function(v){ return /pass.?the.?hash|^pth$/i.test(v.trim()); },
+      hints:[{en:'You reuse the hash itself to log in.',es:'Reutilizas el propio hash para entrar.'},
+             {en:'Three words, abbreviated PtH.',es:'Tres palabras, abreviado PtH.'},
+             {en:'Pass-the-Hash.',es:'Pass-the-Hash.'}] },
+
+    /* ---------- ANALYST (blue / SOC) ---------- */
+    { id:'an-ip', role:'analyst', diff:'intro', ps:'analyst@soc:~$', flag:'BHS{brut3_d3t3ct3d}',
+      title:{en:'Spot the attacker', es:'Detecta al atacante'},
+      brief:{en:'Read the auth.log below. One IP hammered SSH with failed logins. "submit <ip>". Try "grep Failed".',
+             es:'Lee el auth.log de abajo. Una IP martillo SSH con fallos. "submit <ip>". Prueba "grep Failed".'},
+      start:authLog, cmds:{ grep:function(){ print('192.168.1.50 -> 5 failed logins','cy'); print('10.0.0.4 -> 0, 10.0.0.9 -> 0','muted'); } },
+      check:function(v){ return v.trim()==='192.168.1.50'; },
+      hints:[{en:'Count failed logins per source IP.',es:'Cuenta los fallos por IP.'},
+             {en:'One IP appears far more.',es:'Una IP aparece mucho mas.'},
+             {en:"It's 192.168.1.50.",es:'Es 192.168.1.50.'}] },
+    { id:'an-attack', role:'analyst', diff:'easy', ps:'analyst@soc:~$', flag:'BHS{att4ck_1d}',
+      title:{en:'Name the attack', es:'Nombra el ataque'},
+      brief:{en:'Many failed logins against one account, then a success from the same IP. Name the attack (two words). "submit <answer>".',
+             es:'Muchos fallos contra una cuenta y luego un exito desde la misma IP. Nombra el ataque (dos palabras). "submit <respuesta>".'},
+      cmds:{}, check:function(v){ return /brute\s*force|fuerza\s*bruta/i.test(v); },
+      hints:[{en:'Many guesses against one account.',es:'Muchos intentos contra una cuenta.'},
+             {en:'...until one works.',es:'...hasta que uno funciona.'},
+             {en:"It's a brute force.",es:'Es fuerza bruta.'}] },
+    { id:'an-vt', role:'analyst', diff:'medium', ps:'analyst@soc:~$', flag:'BHS{vt_l00kup}',
+      title:{en:'Check the file', es:'Revisa el archivo'},
+      brief:{en:'You have a suspicious file hash. Name the free online service to check it against known malware. "submit <service>".',
+             es:'Tienes el hash de un archivo sospechoso. Nombra el servicio gratuito para compararlo con malware conocido. "submit <servicio>".'},
+      cmds:{}, check:function(v){ return /virus\s*total/i.test(v); },
+      hints:[{en:'Dozens of AV engines in one page.',es:'Decenas de motores AV en una pagina.'},
+             {en:'Owned by Google, two words.',es:'De Google, dos palabras.'},
+             {en:'VirusTotal.',es:'VirusTotal.'}] },
+    { id:'an-beacon', role:'analyst', diff:'hard', ps:'analyst@soc:~$', flag:'BHS{c2_b34c0n}',
+      title:{en:'Catch the callback', es:'Atrapa el callback'},
+      brief:{en:'netstat shows a process connecting to 185.220.101.4 every ~60s. What is this malware behavior called (one word)? "submit <word>". Try "netstat -ano".',
+             es:'netstat muestra un proceso conectando a 185.220.101.4 cada ~60s. Como se llama este comportamiento (una palabra)? "submit <palabra>". Prueba "netstat -ano".'},
+      cmds:{ netstat:netstatOut }, check:function(v){ return /beacon|callback|c2/i.test(v); },
+      hints:[{en:'Regular, timed check-ins to a server.',es:'Chequeos regulares y cronometrados a un servidor.'},
+             {en:'Cobalt Strike made the term popular.',es:'Cobalt Strike popularizo el termino.'},
+             {en:'A C2 beacon / callback.',es:'Un beacon / callback de C2.'}] },
+    { id:'an-sched', role:'analyst', diff:'expert', ps:'analyst@soc:~$', flag:'BHS{sch3d_t4sk}',
+      title:{en:'Find the persistence', es:'Halla la persistencia'},
+      brief:{en:'Autoruns shows a task launching "powershell -enc <base64>" every 10 min. Name this persistence mechanism (two words). "submit <answer>".',
+             es:'Autoruns muestra una tarea lanzando "powershell -enc <base64>" cada 10 min. Nombra este mecanismo de persistencia (dos palabras). "submit <respuesta>".'},
+      cmds:{}, check:function(v){ return /scheduled\s*task|tarea\s*programada/i.test(v); },
+      hints:[{en:'schtasks / Task Scheduler creates it.',es:'schtasks / Programador de tareas lo crea.'},
+             {en:'Runs on a timer or trigger.',es:'Se ejecuta por tiempo o disparador.'},
+             {en:'A scheduled task.',es:'Una tarea programada.'}] },
+
+    /* ---------- FORENSICS (DFIR) ---------- */
+    { id:'fo-b64', role:'forensics', diff:'intro', ps:'forensics@dfir:~$', flag:'BHS{b4s3_d3c0d3d}',
+      title:{en:'Decode the token', es:'Decodifica el token'},
+      brief:{en:'Intercepted token: QlVEQS1zeXM= . Decode it and "submit <plaintext>". Try "base64 -d".',
+             es:'Token interceptado: QlVEQS1zeXM= . Decodificalo y "submit <texto>". Prueba "base64 -d".'},
+      cmds:{ base64:b64dec, echo:b64dec, cyberchef:b64dec }, check:function(v){ return v.trim().toLowerCase()==='buda-sys'; },
+      hints:[{en:"The '=' padding hints Base64.",es:"El relleno '=' delata Base64."},
+             {en:'echo QlVEQS1zeXM= | base64 -d',es:'echo QlVEQS1zeXM= | base64 -d'},
+             {en:'It decodes to a name.',es:'Se decodifica a un nombre.'}] },
+    { id:'fo-strings', role:'forensics', diff:'easy', ps:'forensics@dfir:~$', flag:'BHS{str1ngs_rev34l}',
+      title:{en:'Hidden string', es:'Cadena oculta'},
+      brief:{en:'Suspicious file note.bin. Pull its printable strings to find the flag, then submit it. Try "strings note.bin".',
+             es:'Archivo sospechoso note.bin. Extrae sus cadenas imprimibles para hallar la flag y enviala. Prueba "strings note.bin".'},
+      cmds:{ strings:stringsBin }, check:function(v){ return v.trim().toLowerCase()==='bhs{str1ngs_rev34l}'; },
+      hints:[{en:'Printable strings can hide secrets.',es:'Las cadenas imprimibles ocultan secretos.'},
+             {en:'Run: strings note.bin',es:'Ejecuta: strings note.bin'},
+             {en:'Look for the BHS{...} line.',es:'Busca la linea BHS{...}.'}] },
+    { id:'fo-hex', role:'forensics', diff:'medium', ps:'forensics@dfir:~$', flag:'BHS{m4g1c_byt3s}',
+      title:{en:'Magic bytes', es:'Magic bytes'},
+      brief:{en:'A file "evidence.dat" has no extension. Read its first bytes (89 50 4E 47) and identify the real file type. "submit <type>". Try "xxd evidence.dat".',
+             es:'El archivo "evidence.dat" no tiene extension. Lee sus primeros bytes (89 50 4E 47) e identifica el tipo real. "submit <tipo>". Prueba "xxd evidence.dat".'},
+      cmds:{ xxd:xxdMagic, file:function(){ print('evidence.dat: PNG image data, 256 x 256','cy'); } },
+      check:function(v){ return /png/i.test(v); },
+      hints:[{en:'The first bytes are a signature.',es:'Los primeros bytes son una firma.'},
+             {en:'0x89 50 4E 47 = .P N G',es:'0x89 50 4E 47 = .P N G'},
+             {en:"It's a PNG image.",es:'Es una imagen PNG.'}] },
+    { id:'fo-exif', role:'forensics', diff:'hard', ps:'forensics@dfir:~$', flag:'BHS{3x1f_m3t4}',
+      title:{en:'Metadata hunt', es:'Caza de metadatos'},
+      brief:{en:'A photo "clue.jpg" hides a note in its EXIF metadata. Read it and submit the flag. Try "exiftool clue.jpg".',
+             es:'Una foto "clue.jpg" oculta una nota en sus metadatos EXIF. Leela y envia la flag. Prueba "exiftool clue.jpg".'},
+      cmds:{ exiftool:exifTool }, check:function(v){ return v.trim().toLowerCase()==='bhs{3x1f_m3t4}'; },
+      hints:[{en:'Images carry EXIF metadata.',es:'Las imagenes llevan metadatos EXIF.'},
+             {en:'Run: exiftool clue.jpg',es:'Ejecuta: exiftool clue.jpg'},
+             {en:'Read the User Comment field.',es:'Lee el campo User Comment.'}] },
+    { id:'fo-steg', role:'forensics', diff:'expert', ps:'forensics@dfir:~$', flag:'BHS{st3g0_lsb}',
+      title:{en:'Hidden in pixels', es:'Oculto en los pixeles'},
+      brief:{en:'A normal-looking PNG hides data in the least-significant bits of its pixels. Name the technique (one word). "submit <answer>".',
+             es:'Un PNG normal oculta datos en los bits menos significativos de sus pixeles. Nombra la tecnica (una palabra). "submit <respuesta>".'},
+      cmds:{}, check:function(v){ return /stegan/i.test(v); },
+      hints:[{en:'Hiding data inside other data.',es:'Ocultar datos dentro de otros datos.'},
+             {en:'Greek for "covered writing".',es:'Del griego "escritura oculta".'},
+             {en:'Steganography.',es:'Esteganografia.'}] }
+  ];
 
   /* ===================== ROLES ===================== */
   var ROLES=[
-    { id:'pentester', name:'pentester', label:{en:'recon & exploitation', es:'reconocimiento y explotación'} },
-    { id:'redteam',   name:'redteam',   label:{en:'evasion & C2', es:'evasión y C2'} },
-    { id:'cracker',   name:'cracker',   label:{en:'passwords & hashes', es:'contraseñas y hashes'} },
+    { id:'pentester', name:'pentester', label:{en:'recon & exploitation', es:'reconocimiento y explotacion'} },
+    { id:'redteam',   name:'redteam',   label:{en:'evasion & C2', es:'evasion y C2'} },
+    { id:'cracker',   name:'cracker',   label:{en:'passwords & hashes', es:'contrasenas y hashes'} },
     { id:'analyst',   name:'analyst',   label:{en:'blue team & SOC', es:'blue team y SOC'} },
     { id:'forensics', name:'forensics', label:{en:'DFIR & evidence', es:'DFIR y evidencia'} }
   ];
   function chalsFor(role){ return CH.filter(function(c){ return c.role===role; }); }
-  var DIFFS=['easy','medium','hard'];
-  function diffLabel(d){ return es()? ({easy:'fácil',medium:'media',hard:'difícil'})[d] : d; }
+  function diffLabel(d){ return es()? ({intro:'intro',easy:'facil',medium:'media',hard:'dificil',expert:'experto'})[d] : d; }
   function pad(s,n){ s=String(s); while(s.length<n) s+=' '; return s; }
 
-  /* ===================== STATE ===================== */
   var state='role', curRole=null, curChal=null, hintIdx=0;
 
   function roleMenu(){
     state='role'; curRole=null; curChal=null; setPrompt('buda@bhs:~$');
     print(es()?'Bienvenido al laboratorio de Buda-sys.':'Welcome to the Buda-sys security lab.','hd');
-    print(es()?'Elige un rol para empezar — escríbelo y pulsa Enter:':'Pick a role to start — type it and press Enter:','muted');
+    print(es()?'Elige un rol para empezar -- escribelo y pulsa Enter:':'Pick a role to start -- type it and press Enter:','muted');
     print('');
     var sol=getSolved();
     ROLES.forEach(function(r){
       var list=chalsFor(r.id), done=list.filter(function(c){return sol.indexOf(c.id)>-1;}).length;
-      var tag=es()? (list.length+' retos'+(done?' · '+done+' ✓':'')) : (list.length+' challenges'+(done?' · '+done+' ✓':''));
-      printHTML('  <b>'+pad(r.name,11).replace(/ /g,'&nbsp;')+'</b> '+esc(t(r.label))+'  <span class="open">· '+esc(tag)+'</span>','role');
+      var tag=(es()? (list.length+' retos'):(list.length+' challenges'))+(done?' - '+done+' ✓':'');
+      printHTML('  <b>'+pad(r.name,11).replace(/ /g,'&nbsp;')+'</b> '+esc(t(r.label))+'  <span class="open">- '+esc(tag)+'</span>','role');
     });
     print('');
-    print(es()?"Comandos:  <rol>  ·  help  ·  clear":"Commands:  <role>  ·  help  ·  clear",'muted');
+    print(es()?"Comandos:  <rol>  -  help  -  clear":"Commands:  <role>  -  help  -  clear",'muted');
   }
 
   function diffMenu(role){
     state='diff'; curRole=role; curChal=null; setPrompt('buda@bhs:~$');
     var r=ROLES.filter(function(x){return x.id===role;})[0];
     var list=chalsFor(role), sol=getSolved();
-    print((es()?'Rol: ':'Role: ')+r.name+' — '+t(r.label),'hd');
-    print(es()?'Elige un desafío por dificultad (escribe la dificultad o el número):':'Pick a challenge by difficulty (type the difficulty or the number):','muted');
+    print((es()?'Rol: ':'Role: ')+r.name+' -- '+t(r.label),'hd');
+    print(es()?'Elige un desafio (escribe la dificultad o el numero):':'Pick a challenge (type the difficulty or the number):','muted');
     print('');
     list.forEach(function(c,i){
       var done=sol.indexOf(c.id)>-1;
-      printHTML('  <span class="cy">'+(i+1)+')</span> '+esc(pad(diffLabel(c.diff),7))+' '+esc(t(c.title))+(done?'  <span class="open">✓</span>':''),'role');
+      printHTML('  <span class="cy">'+(i+1)+')</span> '+esc(pad(diffLabel(c.diff),8))+' '+esc(t(c.title))+(done?'  <span class="open">✓</span>':''),'role');
     });
     print('');
-    print(es()?"Comandos:  <dificultad>  ·  back (roles)  ·  clear":"Commands:  <difficulty>  ·  back (roles)  ·  clear",'muted');
+    print(es()?"Comandos:  <dificultad>  -  back (roles)  -  clear":"Commands:  <difficulty>  -  back (roles)  -  clear",'muted');
   }
 
   function startChal(c){
     state='play'; curChal=c; hintIdx=0; setPrompt(c.ps);
-    print((es()?'» Desafío: ':'» Challenge: ')+t(c.title)+'  ['+diffLabel(c.diff)+']','hd');
+    print((es()?'>> Desafio: ':'>> Challenge: ')+t(c.title)+'  ['+diffLabel(c.diff)+']','hd');
     print(t(c.brief),'cy');
     if(c.start){ print(''); c.start(); }
     print('');
-    print(es()?"Comandos:  hint  ·  submit <respuesta>  ·  help  ·  back":"Commands:  hint  ·  submit <answer>  ·  help  ·  back",'muted');
+    print(es()?"Comandos:  hint  -  submit <respuesta>  -  help  -  back":"Commands:  hint  -  submit <answer>  -  help  -  back",'muted');
   }
 
   function giveHint(){
     var h=curChal.hints||[];
     if(hintIdx<h.length){ print((es()?'Pista ':'Hint ')+(hintIdx+1)+'/'+h.length+': '+t(h[hintIdx]),'cy'); hintIdx++; }
-    else print(es()?'No hay más pistas — tú puedes.':"No more hints — you've got this.",'muted');
+    else print(es()?'No hay mas pistas -- tu puedes.':"No more hints -- you've got this.",'muted');
   }
   function listHelp(){
     var k=Object.keys(curChal.cmds||{});
-    print((es()?'Comandos del desafío: ':'Challenge commands: ')+(k.length?k.join(', '):'—'),'muted');
-    print(es()?'Siempre: hint · submit <respuesta> · back · roles · clear':'Always: hint · submit <answer> · back · roles · clear','muted');
+    print((es()?'Comandos del desafio: ':'Challenge commands: ')+(k.length?k.join(', '):'-'),'muted');
+    print(es()?'Siempre: hint - submit <respuesta> - back - roles - clear':'Always: hint - submit <answer> - back - roles - clear','muted');
   }
   function win(){
     markSolved(curChal.id);
-    print(es()?'✓ ¡Correcto! Desafío resuelto.':'✓ Correct! Challenge solved.','ok');
+    print(es()?'✓ Correcto! Desafio resuelto.':'✓ Correct! Challenge solved.','ok');
     var f=document.createElement('div'); f.className='term-flag';
     f.textContent=(es()?'Flag capturada: ':'Flag captured: ')+curChal.flag; body.appendChild(f); scrollB();
     if(term){ term.classList.add('lit'); setTimeout(function(){ term.classList.remove('lit'); }, 2500); }
     print('');
-    print(es()?"Escribe 'back' para otro desafío o 'roles' para cambiar de rol.":"Type 'back' for another challenge or 'roles' to switch role.",'muted');
+    print(es()?"Escribe 'back' para otro desafio o 'roles' para cambiar de rol.":"Type 'back' for another challenge or 'roles' to switch role.",'muted');
   }
   function routePlay(raw){
     var c=raw.trim(), low=c.toLowerCase();
@@ -2052,10 +2159,9 @@ window.I18N_ES = {
       var list=chalsFor(curRole), pick=null;
       if(/^[1-9]$/.test(low)) pick=list[parseInt(low,10)-1];
       if(!pick) pick=list.filter(function(c){ return c.diff===low || diffLabel(c.diff)===low; })[0];
-      if(pick){ clearB(); startChal(pick); } else print(es()?'Dificultad no válida. Escribe easy/medium/hard o el número.':'Invalid difficulty. Type easy/medium/hard or the number.','err');
+      if(pick){ clearB(); startChal(pick); } else print(es()?'No valido. Escribe intro/easy/medium/hard/expert o el numero.':'Invalid. Type intro/easy/medium/hard/expert or the number.','err');
       return;
     }
-    // role state
     if(low==='help'){ print(es()?'Escribe un rol (p. ej. pentester). clear limpia la pantalla.':'Type a role (e.g. pentester). clear wipes the screen.','muted'); return; }
     if(low==='clear'){ clearB(); roleMenu(); return; }
     var r=ROLES.filter(function(x){ return x.name===low || x.id===low || low.replace(/\s+/g,'')===x.id; })[0];
