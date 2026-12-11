@@ -431,11 +431,11 @@
     letter-spacing: 1px; background: var(--bg-overlay); padding: 3px 8px;
     border-radius: 100px; border: 1px solid var(--border);
   }
-  .card-arcade-img-wrap { overflow: hidden; height: 190px; flex-shrink: 0; }
+  .card-arcade-img-wrap { overflow: hidden; aspect-ratio: 1 / 1; flex-shrink: 0; background: #05080f; }
   .card-arcade-img {
-    width: 100%; height: 100%; display: block; object-fit: cover; object-position: center;
+    width: 100%; height: 100%; display: block; object-fit: contain; object-position: center;
     transition: transform .4s ease, filter .4s ease;
-    filter: brightness(.85) saturate(.8);
+    filter: none;
   }
   .module-card-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
   .module-card-progress { display: flex; flex-direction: column; gap: 6px; }
