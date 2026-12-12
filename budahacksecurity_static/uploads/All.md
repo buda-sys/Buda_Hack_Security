@@ -124,7 +124,7 @@ Upon visiting the `hackathons` directory, we encountered the message:
 
 This message appears to be a **hint**.
 
-<img src="/budahacksecurity/uploads/md_images/all/5.png" style="max-width:100%; border-radius:8px;">
+<img src="/budahacksecurity/uploads/md_images/all/all5.png" style="max-width:100%; border-radius:8px;">
 
 After inspecting the page source, we found **two additional messages left by the directory creator**, one of which appeared to be an **encrypted password**.
 

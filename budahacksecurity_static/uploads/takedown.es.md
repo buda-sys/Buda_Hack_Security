@@ -25,7 +25,7 @@ nmap -sC -sV --min-rate 5000 -Pn -n -vvv -oN Scan takedown.thm.local
 A partir de los resultados del escaneo, podemos observar que en el **puerto 80** el archivo `robots.txt` es accesible, y dentro de él podemos acceder a `favicon.ico`.
 Si revisamos el PDF proporcionado, aprendemos que **favicon.ico es en realidad una muestra de malware de acceso inicial**.
 
-<img src="/budahacksecurity/uploads/md_images/take/17.png" style="max-width:100%; border-radius:8px;">
+<img src="/budahacksecurity/uploads/md_images/take/t17.png" style="max-width:100%; border-radius:8px;">
 
 Procedemos a descargar el favicon y analizarlo.
 

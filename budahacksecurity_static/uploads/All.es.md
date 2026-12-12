@@ -124,7 +124,7 @@ Al visitar el directorio `hackathons`, encontramos el mensaje:
 
 Este mensaje parece ser una **pista**.
 
-<img src="/budahacksecurity/uploads/md_images/all/5.png" style="max-width:100%; border-radius:8px;">
+<img src="/budahacksecurity/uploads/md_images/all/all5.png" style="max-width:100%; border-radius:8px;">
 
 Tras inspeccionar el código fuente de la página, encontramos **dos mensajes adicionales dejados por el creador del directorio**, uno de los cuales parecía ser una **contraseña cifrada**.
 

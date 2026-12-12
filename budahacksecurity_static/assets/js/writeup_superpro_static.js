@@ -273,6 +273,21 @@
     const sidebar = $("#sidebar-index");
     if (!sidebar || !container) return;
     sidebar.innerHTML = "";
+
+    /* Título del documento como primera entrada del índice (encima de sus subtítulos) */
+    const titleEl = document.getElementById("holo-title") || document.getElementById("doc-title");
+    const docTitle = titleEl ? titleEl.textContent.trim() : "";
+    if (docTitle && docTitle.toUpperCase() !== "WRITE-UP" && docTitle !== "—") {
+      const tli = document.createElement("li"); tli.className = "h1 idx-doc-title";
+      const ta = document.createElement("a"); ta.href = "#top"; ta.textContent = docTitle;
+      ta.addEventListener("click", e => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        history.replaceState(null, "", location.pathname + location.search);
+      });
+      tli.appendChild(ta); sidebar.appendChild(tli);
+    }
+
     const headings = Array.from(container.querySelectorAll("h1,h2,h3"));
     if (!headings.length) return;
     const used = new Set();

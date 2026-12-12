@@ -1,5 +1,31 @@
 [
   {
+    "slug": "baby",
+    "file": "uploads/baby.md",
+    "title": "Baby",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-12",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Windows Active Directory walkthrough: LDAP enumeration, a password found in a user description, password spraying, a forced password change, and privilege escalation abusing SeBackupPrivilege to read NTDS.dit and dump the domain hashes.",
+    "description_es": "Walkthrough de Active Directory en Windows: enumeración LDAP, contraseña encontrada en la descripción de un usuario, password spraying, cambio forzado de contraseña y escalada de privilegios abusando de SeBackupPrivilege para leer NTDS.dit y volcar los hashes del dominio.",
+    "subcategory": "labs",
+    "os": "windows"
+  },
+  {
+    "slug": "cap",
+    "file": "uploads/cap.md",
+    "title": "Cap",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-12",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Linux walkthrough: HTTP enumeration leading to an IDOR that exposes a packet capture with SSH credentials, then privilege escalation to root by abusing a cap_setuid capability set on the python3.8 binary.",
+    "description_es": "Walkthrough de Linux: enumeración HTTP que lleva a un IDOR que expone una captura de paquetes con credenciales SSH, y escalada de privilegios a root abusando de la capability cap_setuid asignada al binario python3.8.",
+    "subcategory": "labs",
+    "os": "linux"
+  },
+  {
     "slug": "mision-secundaria-1-advent-cyber-2025",
     "file": "uploads/Mision_Secundaria_1_-_Advent_Cyber_2025.md",
     "title": "Secondary Mission 1  Advent Cyber 2025",
@@ -44,7 +70,7 @@
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up challenge of Spookifier ",
     "description_es": "Write-up del reto Spookifier",
-    "subcategory": "labs"
+    "subcategory": "challenge"
   },
   {
     "slug": "Skill-Assessment-file-inclusion",
@@ -150,7 +176,7 @@
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up Sherlock",
     "description_es": "Write-up del Sherlock",
-    "subcategory": "labs"
+    "subcategory": "challenge"
   },
   {
     "slug": "Crocc Crew",
@@ -195,7 +221,8 @@
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Write-up Hack The Box machine",
     "description_es": "Write-up de la máquina de Hack The Box",
-    "subcategory": "labs"
+    "subcategory": "labs",
+    "os": "linux"
   },
   {
     "slug": "Internal",
@@ -329,7 +356,8 @@
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Detailed walkthrough of the Support machine covering SMB enumeration, LDAP enumeration and credential extraction, Active Directory reconnaissance with BloodHound, Kerberoasting, WinRM access, and privilege escalation via Active Directory abuse.",
     "description_es": "Walkthrough detallado de la máquina Support que cubre enumeración SMB, enumeración LDAP y extracción de credenciales, reconocimiento de Active Directory con BloodHound, Kerberoasting, acceso por WinRM y escalada de privilegios mediante abuso de Active Directory.",
-    "subcategory": "labs"
+    "subcategory": "labs",
+    "os": "windows"
   },
   {
     "slug": "crack_power",

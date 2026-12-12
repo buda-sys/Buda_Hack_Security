@@ -68,7 +68,7 @@ Mientras analizamos la funcionalidad de cambio de contraseña en la sección **S
 
 Para probar si existen controles de acceso incorrectos, cambiamos el método HTTP de `POST` a `GET` para verificar si es posible eludir los mecanismos de seguridad implementados y cambiar exitosamente la contraseña del administrador.
 
-<img src="/budahacksecurity/uploads/md_images/web_attack/w4.png" style="max-width:100%; border-radius:8px;">
+<img src="/budahacksecurity/uploads/md_images/web_attack/W4.png" style="max-width:100%; border-radius:8px;">
 
 Después de cambiar la contraseña del administrador, iniciamos sesión usando las nuevas credenciales y observamos que el panel de administración contiene un widget que permite agregar eventos al diccionario. Interceptamos la petición asociada a esta funcionalidad usando **Burp Suite**.
 

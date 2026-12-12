@@ -59,7 +59,7 @@ para su análisis
 
 Se confirmó el acceso FTP anónimo autenticándonos exitosamente en el servidor `10.67.172.221`, el cual ejecuta `vsFTPd 3.0.3`. Al explorar la estructura de directorios, se encontró que el directorio `/pub` contenía tres archivos de interés: `info.txt` (103 bytes), `jokes.txt` (248 bytes) y `trace.pcapng` (737,512 bytes). Todos los archivos fueron descargados a la máquina local usando el comando `mget` para su posterior análisis.
 
-#### Análisis de Archivos
+##### Análisis de Archivos
 
 **info.txt**
 

@@ -68,7 +68,7 @@ While analyzing the password change functionality in the **Settings** section, w
 
 To test for improper access controls, we change the HTTP method from `POST` to `GET` to check whether it is possible to bypass the implemented security mechanisms and successfully change the administrator’s password.
 
-<img src="/budahacksecurity/uploads/md_images/web_attack/w4.png" style="max-width:100%; border-radius:8px;">
+<img src="/budahacksecurity/uploads/md_images/web_attack/W4.png" style="max-width:100%; border-radius:8px;">
 
 After changing the administrator’s password, we log in using the new credentials and observe that the admin panel contains a widget that allows adding events to the dictionary. We intercept the request associated with this functionality using **Burp Suite**.
 
