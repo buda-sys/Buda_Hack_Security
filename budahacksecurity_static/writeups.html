@@ -158,7 +158,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .wu-card:active{transform:scale(.98);}
 .wu-card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle 260px at var(--mx) var(--my),rgba(255,255,255,.13),transparent 70%);}
 .wu-card:hover::after{opacity:1;}
-.wu-thumb{position:relative;overflow:hidden;aspect-ratio:1/1;background:#02040a;}
+.wu-thumb{position:relative;overflow:hidden;aspect-ratio:5/4;background:#02040a;}
 .wu-thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease;}
 .wu-card:hover .wu-thumb img{transform:scale(1.06);}
 .wu-info{display:flex;flex-direction:column;gap:8px;flex:1;padding:20px;border-top:1px solid var(--border);}
@@ -169,9 +169,6 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .wu-go{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ac);margin-top:4px;}
 .wu-go i{transition:transform .2s;}
 .wu-card:hover .wu-go i{transform:translateX(5px);}
-
-/* Platform pictures are 5:4 */
-.wu-cards.platforms .wu-thumb{aspect-ratio:5/4;}
 
 /* Write-up cards: section art as backdrop, title on top */
 .wu-doc .wu-thumb{aspect-ratio:16/10;}
@@ -405,7 +402,7 @@ window.addEventListener('scroll',function(){var t=document.documentElement.scrol
    Levels live in the URL hash (#hackthebox/labs/linux), so Back, reload and
    shared links work. Add a level by adding a node to TREE. */
 document.addEventListener('DOMContentLoaded',async function(){
-  var ART='assets/img/writeups/';
+  var ART='assets/img/autothumbs/'; /* section pictures: <art>.png, 5:4 */
   var TREE={
     name:'Write-ups',
     text:{en:'Vulnerable machines solved step by step, from the first scan to root. Pick a platform and get in.',es:'Máquinas vulnerables resueltas paso a paso, del primer escaneo a root. Elige una plataforma y entra.'},
@@ -414,7 +411,7 @@ document.addEventListener('DOMContentLoaded',async function(){
         text:{en:'Vulnerable machines that run on your own computer with Docker.',es:'Máquinas vulnerables que corren en tu propio equipo con Docker.'}},
       tryhackme:{name:'TryHackMe',art:'tryhackme',ac:'red',
         text:{en:'Guided rooms and machines, from first steps to insane.',es:'Salas y máquinas guiadas, desde lo básico hasta lo extremo.'}},
-      hackthebox:{name:'Hack The Box',art:'hackthebox',ac:'yellow',
+      hackthebox:{name:'Hack The Box',art:'htb',ac:'yellow',
         text:{en:'Academy modules and labs.',es:'Módulos de Academy y laboratorios.'},
         kids:{
           academy:{name:'Academy',art:'academy',ac:'purple',
@@ -497,7 +494,7 @@ document.addEventListener('DOMContentLoaded',async function(){
   function folderCard(node,path,i){
     var n=count(path);
     return'<li style="--i:'+i+'"><a class="wu-card ac-'+node.ac+'" href="#'+path+'">'
-      +'<span class="wu-thumb"><img src="'+ART+node.art+'.webp" alt="" width="800" height="800"></span>'
+      +'<span class="wu-thumb"><img src="'+ART+node.art+'.png" alt="" width="1402" height="1122"></span>'
       +'<span class="wu-info"><span class="wu-row"><span class="wu-name">'+node.name+'</span>'
       +(failed?'':'<span class="wu-num">'+n+' write-up'+(n===1?'':'s')+'</span>')+'</span>'
       +'<span class="wu-text">'+tr(node.text)+'</span>'+mix(path)
@@ -509,7 +506,7 @@ document.addEventListener('DOMContentLoaded',async function(){
     var own=d.thumb&&d.thumb.indexOf('/autothumbs/')<0?d.thumb:'',name=esc(shortTitle(d.title));
     var href=docHref(d);
     return'<li style="--i:'+Math.min(i,9)+'"><a class="wu-card wu-doc'+(own?' wu-own':'')+' ac-'+node.ac+'" href="'+esc(href)+'">'
-      +'<span class="wu-thumb"><img src="'+(own?esc(own):ART+node.art+'.webp')+'" alt="" loading="lazy">'+(own?'':'<span class="wu-title">'+name+'</span>')+'</span>'
+      +'<span class="wu-thumb"><img src="'+(own?esc(own):ART+node.art+'.png')+'" alt="" loading="lazy">'+(own?'':'<span class="wu-title">'+name+'</span>')+'</span>'
       +'<span class="wu-info">'+(own?'<span class="wu-name">'+name+'</span>':'')+'<span class="wu-row">'+(ds?'<span class="wu-diff '+ds+'">'+diffLabel(ds)+'</span>':'<span></span>')
       +'<span class="wu-date">'+esc(d.date)+'</span></span>'
       +'<span class="wu-text">'+esc(desc)+'</span>'
@@ -519,7 +516,7 @@ document.addEventListener('DOMContentLoaded',async function(){
   function render(){
     var chain=resolve(),here=chain[chain.length-1],node=here.node,isRoot=chain.length===1;
     head.className='hero-content'+(isRoot?' is-root':' ac-'+node.ac);
-    art.src=ART+(node.art||'home')+'.webp';
+    art.src=isRoot?'assets/img/writeups/home.webp':ART+node.art+'.png';
     if(isRoot)title.innerHTML='CTF <span class="hl-cyan">Write-ups</span><br>'+(es()?'y <span class="hl-green">Soluciones</span>':'&amp; <span class="hl-green">Solutions</span>');
     else title.textContent=node.name;
     cta.hidden=!isRoot||!data.length;
@@ -555,7 +552,6 @@ document.addEventListener('DOMContentLoaded',async function(){
     }
     cards.innerHTML=html.join('');
     cards.classList.toggle('two',folders&&n===2);
-    cards.classList.toggle('platforms',isRoot);
     msg.hidden=!failed&&n>0;
     msg.textContent=failed?(es()?'No se pudieron cargar los write-ups. Recarga la página.':'Could not load the write-ups. Reload the page.')
       :q?(es()?'No hay ninguna máquina con ese nombre aquí.':'No machine with that name here.')
