@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Write-ups | Buda Hack Security</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/favicon_ico/favicon.ico">
   <link rel="stylesheet" href="assets/css/updates.css">
@@ -89,116 +89,153 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 
 .content-wrapper{position:relative;z-index:10;padding-bottom:80px;}
 
-/* HERO */
-.hero{position:relative;overflow:hidden;min-height:400px;display:flex;align-items:center;padding:72px 0 60px;border-bottom:1px solid var(--border);}
+/* HERO: title of the current level */
+.hero{position:relative;overflow:hidden;padding:44px 0 40px;border-bottom:1px solid var(--border);}
 .hero-blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
 .hero-blob-1{width:500px;height:500px;background:radial-gradient(circle,rgba(0,234,255,.1),transparent 70%);top:-120px;left:-80px;animation:float-glow 8s ease-in-out infinite;}
 .hero-blob-2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,230,0,.08),transparent 70%);bottom:-80px;right:-60px;animation:float-glow 10s ease-in-out infinite reverse;}
-#star-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.4;}
-.hero-content{position:relative;z-index:2;animation:fade-up .7s ease both;}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;padding:6px 14px;border:1px solid var(--border-cyan);border-radius:100px;background:var(--cyan-dim);}
-.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:status-blink 1.5s step-end infinite;}
-.hero-title{font-family:var(--grotesk);font-size:clamp(2rem,5vw,3.4rem);font-weight:700;color:var(--text-hi);line-height:1.15;letter-spacing:-1px;margin-bottom:20px;}
-.hl-cyan{color:var(--cyan);text-shadow:0 0 14px rgba(0,234,255,.5);}
-.hl-green{color:var(--green);text-shadow:0 0 14px rgba(255,230,0,.5);}
-.hero-sub{font-size:15px;color:var(--text-body);max-width:480px;margin-bottom:0;line-height:1.75;}
+#hero-matrix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;}
+.hero-content{position:relative;z-index:2;display:flex;align-items:center;gap:28px;min-height:132px;}
+.hero-art{width:132px;height:132px;flex-shrink:0;border-radius:var(--r-lg);border:1px solid var(--ac);box-shadow:0 0 28px var(--ac-soft);object-fit:cover;view-transition-name:level-art;}
+.hero-art[hidden]{display:none;}
+.hero-title{font-family:var(--grotesk);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--text-hi);line-height:1.1;letter-spacing:-1px;margin:0 0 10px;}
+.hero-title:focus{outline:none;}
+.hero-sub{font-size:15px;color:var(--text-body);max-width:56ch;margin:0;line-height:1.7;}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;list-style:none;margin:0 0 12px;padding:0;font-size:13px;}
+.crumbs:empty{display:none;}
+.crumbs a{color:var(--cyan);text-decoration:none;padding:4px 0;}
+.crumbs a:hover{text-decoration:underline;}
+.crumbs li+li::before{content:'›';color:var(--text-muted);margin-right:8px;}
+.crumbs [aria-current]{color:var(--text-body);}
 
-/* Stats grid */
-.hero-stats-bar{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--bg-surface);animation:fade-up .7s .25s ease both;}
-.hstat-cell{padding:14px 16px;display:flex;flex-direction:column;gap:5px;border-right:1px solid var(--border);transition:background .2s;cursor:pointer;}
-.hstat-cell:last-child{border-right:none;}
-.hstat-cell:hover{background:var(--bg-raised);}
-.hstat-cell::after{content:'';display:block;height:2px;background:currentColor;opacity:.15;margin-top:4px;}
-.hstat-val{font-family:var(--grotesk);font-size:20px;font-weight:700;line-height:1;}
-.hstat-label{font-family:var(--mono);font-size:7.5px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;}
+/* Landing hero: big title + floating picture */
+@keyframes hover-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.hl-cyan{color:var(--cyan);text-shadow:0 0 22px rgba(0,234,255,.45);}
+.hl-green{color:var(--green);text-shadow:0 0 22px rgba(255,230,0,.4);}
+.hero-content.is-root{flex-direction:row-reverse;justify-content:space-between;gap:56px;padding:20px 0;}
+.is-root .hero-art{width:min(36vw,380px);height:auto;aspect-ratio:1;border-radius:24px;border:1px solid var(--border-purp);box-shadow:0 0 0 6px var(--purple-dim),0 24px 80px rgba(168,85,247,.4);rotate:3deg;animation:hover-float 6s ease-in-out infinite;transition:rotate .5s cubic-bezier(.2,.8,.3,1);}
+.is-root .hero-art:hover{rotate:0deg;}
+.is-root .hero-title{font-size:clamp(2.6rem,6.2vw,5rem);letter-spacing:-.03em;margin-bottom:18px;}
+.is-root .hero-sub{font-size:17px;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+.hero-cta[hidden]{display:none;}
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:100px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s;}
+.cta:hover{transform:translateY(-3px);}
+.cta:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+.cta-main,.cta-main:hover{background:#ffe600;color:#000;}
+.cta-main:hover{box-shadow:0 8px 34px rgba(255,230,0,.45);}
+.cta-alt{color:var(--text-hi);border:1px solid var(--border-hi);background:var(--bg-surface);}
+.cta-alt:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:0 8px 34px var(--cyan-dim);}
+.cta-alt i{transition:transform .5s;}
+.cta-alt:hover i{transform:rotate(360deg);}
 
-/* Terminal */
-.hero-terminal{position:relative;z-index:2;background:var(--bg-surface);border:1px solid var(--border-hi);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-card);animation:fade-up .7s .15s ease both;}
-.terminal-bar{background:var(--bg-raised);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
-.t-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.t-dot-r{background:#ff5f57;}.t-dot-y{background:#febc2e;}.t-dot-g{background:#28c840;}
-.t-title{font-family:var(--mono);font-size:10px;color:var(--text-muted);letter-spacing:1px;margin:0 auto;}
-.terminal-body{padding:18px 20px;font-family:var(--mono);font-size:12px;line-height:2.1;min-height:190px;position:relative;overflow:hidden;}
-.terminal-body::after{content:'';position:absolute;left:0;right:0;top:-2px;height:1px;background:rgba(0,234,255,.07);animation:scan-h 5s linear infinite;pointer-events:none;}
-.t-prompt{color:var(--cyan);}
-.t-cmd{color:var(--text-hi);}
-.t-out{color:var(--text-muted);padding-left:14px;}
-.t-cyan{color:var(--cyan);}
-.t-green{color:var(--green);}
-.t-yellow{color:var(--yellow);}
-.t-cursor{display:inline-block;width:8px;height:13px;background:var(--cyan);vertical-align:middle;animation:type-cursor .9s step-end infinite;margin-left:2px;box-shadow:0 0 6px var(--cyan);}
+/* ACCENTS */
+.ac-yellow{--ac:var(--green);--ac-soft:var(--green-dim);}
+.ac-purple{--ac:var(--purple);--ac-soft:var(--purple-dim);}
+.ac-cyan{--ac:var(--cyan);--ac-soft:var(--cyan-dim);}
+.ac-red{--ac:var(--red);--ac-soft:var(--red-dim);}
 
-/* Section */
-.section-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;}
-.section-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px;white-space:nowrap;text-shadow:0 0 6px rgba(255,230,0,.3);}
-.section-line{flex:1;height:1px;background:var(--border);max-width:120px;}
+/* CARDS */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg;}
+@keyframes spin-border{to{--spin:360deg}}
+.wu-ring{position:absolute;inset:0;z-index:2;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .3s;background:conic-gradient(from var(--spin),transparent 0 12%,var(--ac) 30%,var(--text-hi) 36%,var(--ac) 42%,transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);}
+.wu-card:hover .wu-ring,.wu-card:focus-visible .wu-ring{opacity:1;animation:spin-border 2.4s linear infinite;}
+/* Difficulty mix of each section */
+.wu-mix{display:flex;gap:3px;height:6px;margin-top:8px;}
+.wu-mix span{flex:var(--n) 0 0;border-radius:6px;background:var(--mc);transform-origin:left;transition:transform .25s;}
+.wu-card:hover .wu-mix span{transform:scaleY(1.5);}
+.wu-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;}
+.wu-legend span{display:inline-flex;align-items:center;gap:6px;}
+.wu-legend span::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mc);}
+.m-easy{--mc:var(--green);}.m-medium{--mc:var(--cyan);}.m-hard{--mc:var(--red);}.m-crazy{--mc:var(--purple);}
+@keyframes card-rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.wu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;list-style:none;margin:0 auto;padding:0;}
+.wu-cards.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;}
+.wu-cards>li{perspective:1000px;animation:card-rise .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*60ms);}
+.wu-card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;text-decoration:none;color:var(--text-body);background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-lg);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .18s ease-out,border-color .25s,box-shadow .25s;}
+.wu-card:hover,.wu-card:focus-visible{box-shadow:0 18px 60px var(--ac-soft);color:var(--text-body);}
+.wu-card:focus-visible{outline:2px solid var(--ac);outline-offset:4px;}
+.wu-card:active{transform:scale(.98);}
+.wu-card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle 260px at var(--mx) var(--my),rgba(255,255,255,.13),transparent 70%);}
+.wu-card:hover::after{opacity:1;}
+.wu-thumb{position:relative;overflow:hidden;aspect-ratio:1/1;background:#02040a;}
+.wu-thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease;}
+.wu-card:hover .wu-thumb img{transform:scale(1.06);}
+.wu-info{display:flex;flex-direction:column;gap:8px;flex:1;padding:20px;border-top:1px solid var(--border);}
+.wu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.wu-name{font-family:var(--grotesk);font-size:20px;font-weight:700;line-height:1.25;color:var(--text-hi);}
+.wu-num{font-size:12px;font-weight:600;white-space:nowrap;color:var(--ac);background:var(--ac-soft);border-radius:100px;padding:4px 11px;}
+.wu-text{font-size:14px;line-height:1.6;flex:1;}
+.wu-go{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ac);margin-top:4px;}
+.wu-go i{transition:transform .2s;}
+.wu-card:hover .wu-go i{transform:translateX(5px);}
 
-/* Controls */
-.controls-wrap{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin-bottom:28px;}
-.controls-header{padding:12px 20px;background:var(--bg-raised);border-bottom:1px solid var(--border);}
-.filter-group-label{font-family:var(--mono);font-size:8px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
-.filters:last-of-type{margin-bottom:0;}
-.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);background:transparent;border:1px solid var(--border);padding:5px 12px;border-radius:100px;cursor:pointer;transition:all .2s;white-space:nowrap;}
-.pill:hover{color:var(--text-body);border-color:var(--border-hi);}
-.pill.active{color:var(--cyan);border-color:var(--border-cyan);background:var(--cyan-dim);}
-.pill.active.diff-easy{color:var(--green);border-color:var(--border-green);background:var(--green-dim);}
-.pill.active.diff-medium{color:var(--yellow);border-color:var(--border-yellow);background:var(--yellow-dim);}
-.pill.active.diff-hard{color:var(--red);border-color:var(--border-red);background:var(--red-dim);}
-.pill.active.diff-crazy{color:var(--purple);border-color:var(--border-purp);background:var(--purple-dim);}
-.pill[data-platform="tryhackme"] i{color:var(--purple);}
-.pill[data-platform="hackthebox"] i{color:var(--green);}
-.pill[data-platform="dockerlabs"] i{color:var(--cyan);}
-.pill.active[data-platform="tryhackme"]{color:var(--purple);border-color:var(--border-purp);background:var(--purple-dim);}
-.pill.active[data-platform="hackthebox"]{color:var(--green);border-color:var(--border-green);background:var(--green-dim);}
-.pill.active[data-platform="dockerlabs"]{color:var(--cyan);border-color:var(--border-cyan);background:var(--cyan-dim);}
-.pill-count{font-family:var(--mono);font-size:8px;background:var(--bg-overlay);color:var(--text-muted);padding:1px 6px;border-radius:100px;border:1px solid var(--border);}
-.search-row{display:flex;align-items:center;gap:10px;padding:10px 20px;transition:border-color .2s;border-top:1px solid var(--border);}
-.search-row:focus-within{border-top-color:var(--border-cyan);}
-.search-row i{color:var(--text-muted);font-size:14px;flex-shrink:0;}
-#searchInput{background:transparent;border:none;outline:none;font-family:var(--mono);font-size:13px;color:var(--text-hi);width:100%;letter-spacing:.3px;}
-#searchInput::placeholder{color:var(--text-faint);}
-#search-count{font-family:var(--mono);font-size:9px;color:var(--text-muted);white-space:nowrap;letter-spacing:1px;}
+/* Platform pictures are 5:4 */
+.wu-cards.platforms .wu-thumb{aspect-ratio:5/4;}
 
-/* WRITE-UP LIST */
-.pill{font-size:11px;letter-spacing:.5px;text-transform:none;padding:7px 14px;color:var(--text-body);}
-.controls-header{display:flex;flex-direction:column;gap:16px;padding:16px 20px;}
-.pill-count{font-size:10px;}
-.filter-group-label{font-size:10px;color:var(--text-body);}
-#searchInput::placeholder{color:var(--text-muted);}
-#search-count{font-size:11px;}
-#sectionGroup[hidden]{display:none;}
-.wl-list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--bg-surface);}
-.wl-list:empty{display:none;}
-.wl-item+.wl-item{border-top:1px solid var(--border);}
-.wl-link{display:grid;grid-template-columns:minmax(0,1fr) 150px 84px 96px 16px;align-items:center;gap:20px;padding:16px 20px;text-decoration:none;color:var(--text-body);transition:background .2s;}
-.wl-link:hover,.wl-link:focus-visible{background:var(--bg-overlay);}
-.wl-link:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;}
-.wl-title{display:block;font-family:var(--grotesk);font-size:16px;font-weight:700;color:var(--text-hi);line-height:1.35;overflow-wrap:anywhere;transition:color .2s;}
-.wl-link:hover .wl-title{color:var(--cyan);}
-.wl-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.55;margin-top:3px;}
-.wl-plat,.wl-date{font-size:12px;white-space:nowrap;}
-.wl-date{font-variant-numeric:tabular-nums;}
-.wl-diff{font-size:12px;font-weight:600;white-space:nowrap;}
-.wl-diff.easy{color:var(--green);}
-.wl-diff.medium{color:var(--cyan);}
-.wl-diff.hard{color:var(--red);}
-.wl-diff.crazy{color:var(--purple);}
-.wl-arrow{color:var(--text-muted);font-size:13px;transition:transform .2s,color .2s;}
-.wl-link:hover .wl-arrow{color:var(--cyan);transform:translateX(3px);}
-@media(max-width:768px){
-  .wl-link{display:flex;flex-wrap:wrap;gap:6px 16px;padding:16px;}
-  .wl-main{flex:0 0 100%;}
-  .wl-arrow{display:none;}
+/* Write-up cards: section art as backdrop, title on top */
+.wu-doc .wu-thumb{aspect-ratio:16/10;}
+.wu-doc .wu-thumb img{opacity:.55;filter:blur(1.5px);}
+.wu-doc:hover .wu-thumb img{opacity:.8;filter:none;}
+.wu-thumb .wu-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-family:var(--grotesk);font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.2;color:#fff;text-shadow:0 2px 14px #000,0 0 5px #000;text-wrap:balance;overflow-wrap:anywhere;background:radial-gradient(ellipse at center,rgba(2,4,10,.62),rgba(2,4,10,.18));}
+.wu-doc .wu-text{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:none;}
+.wu-doc .wu-go{margin-top:auto;padding-top:6px;}
+.wu-date{font-size:12px;font-variant-numeric:tabular-nums;}
+.wu-diff{font-size:12px;font-weight:600;border-radius:100px;padding:3px 11px;}
+.wu-diff.easy{color:var(--green);background:var(--green-dim);}
+.wu-diff.medium{color:var(--cyan);background:var(--cyan-dim);}
+.wu-diff.hard{color:var(--red);background:var(--red-dim);}
+.wu-diff.crazy{color:var(--purple);background:var(--purple-dim);}
+
+/* The machine's own picture: shown clean, title goes below */
+.wu-own .wu-thumb img,.wu-own:hover .wu-thumb img{opacity:1;filter:none;}
+
+/* SEARCH BY MACHINE NAME + DIFFICULTY FILTER */
+.wu-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin:0 0 28px;padding:18px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-lg);}
+.wu-tools[hidden]{display:none;}
+.wu-search{position:relative;flex:1 1 300px;max-width:440px;}
+.wu-search i{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text-body);pointer-events:none;transition:color .2s;}
+.wu-search input{width:100%;height:46px;padding:0 18px 0 46px;font-family:var(--sans);font-size:16px;color:var(--text-hi);background:var(--bg-surface);border:1px solid var(--border-hi);border-radius:100px;outline:none;transition:border-color .2s,box-shadow .2s;}
+.wu-search input::placeholder{color:var(--text-body);opacity:.8;}
+.wu-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 24px var(--cyan-dim);}
+.wu-search:focus-within i{color:var(--cyan);}
+.wu-cards.still>li{animation:none;}
+.wu-filters{display:flex;flex-wrap:wrap;gap:10px;}
+.wu-filters[hidden]{display:none;}
+.wu-filter{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text-body);background:var(--bg-surface);border:1px solid var(--border-hi);border-radius:100px;cursor:pointer;transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .2s;}
+.wu-filter.easy::before,.wu-filter.medium::before,.wu-filter.hard::before,.wu-filter.crazy::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--fc);}
+.wu-filter span{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;}
+.wu-filter:hover{border-color:var(--fc);color:var(--fc);transform:translateY(-2px);}
+.wu-filter:focus-visible{outline:2px solid var(--fc);outline-offset:3px;}
+.wu-filter[aria-pressed="true"]{color:var(--fc);border-color:var(--fc);background:var(--fs);box-shadow:0 0 18px var(--fs);}
+.wu-filter{--fc:var(--text-hi);--fs:var(--bg-overlay);}
+.wu-filter.easy{--fc:var(--green);--fs:var(--green-dim);}
+.wu-filter.medium{--fc:var(--cyan);--fs:var(--cyan-dim);}
+.wu-filter.hard{--fc:var(--red);--fs:var(--red-dim);}
+.wu-filter.crazy{--fc:var(--purple);--fs:var(--purple-dim);}
+
+#wuMsg{text-align:center;padding:56px 24px;font-size:15px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-lg);}
+#wuMsg[hidden]{display:none;}
+
+::view-transition-group(level-art){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.3,1);}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;}
+
+@media(max-width:991px){.wu-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}}
+@media(max-width:600px){
+  .wu-cards,.wu-cards.two{grid-template-columns:minmax(0,1fr);}
+  .hero{padding:28px 0;}
+  .hero-content{gap:16px;min-height:0;}
+  .hero-content.is-root{padding:12px 0;}
+  .is-root .hero-art{display:none;}
+  .cta{flex:1 1 100%;justify-content:center;}
+  .hero-art{width:76px;height:76px;align-self:flex-start;border-radius:var(--r-md);}
+}
+@media(prefers-reduced-motion:reduce){
+  .wu-cards>li,.hero-blob,.is-root .hero-art,.wu-card .wu-ring{animation:none!important;}
+  .wu-card,.wu-card *{transition:none;}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;}
 }
 
-#emptyMsg{display:none;text-align:center;padding:64px 24px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);}
-#emptyMsg i{font-size:36px;color:var(--text-faint);display:block;margin-bottom:16px;}
-#emptyMsg p{font-family:var(--sans);font-size:14px;color:var(--text-muted);letter-spacing:1px;line-height:2;}
-
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-.reveal-d1{transition-delay:.1s;}.reveal-d2{transition-delay:.2s;}
 
 .footer{background:var(--bg-base)!important;border-top:1px solid var(--border)!important;padding:48px 24px 64px!important;}
 .footer-logo{font-family:var(--grotesk);font-size:18px;font-weight:700;color:var(--text-hi);margin-bottom:6px;}
@@ -211,10 +248,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .footer-copy{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--text-muted);}
 .text-accent{color:var(--green)!important;}
 
-@media(max-width:991px){.hero-terminal{margin-top:32px;}}
-@media(max-width:768px){.navbar{top:0;padding:0 16px!important;}.hero{padding:48px 0;}.hero-stats-bar{grid-template-columns:repeat(3,1fr);}}
-@media(max-width:480px){.hero-stats-bar{grid-template-columns:1fr 1fr;}}
-
+@media(max-width:768px){.navbar{top:0;padding:0 16px!important;}}
 </style>
   <link rel="stylesheet" href="assets/css/light/main.css">
   <link rel="stylesheet" href="assets/css/light/writeups.css">
@@ -253,116 +287,39 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- HERO: filled in by the script for each level -->
   <section class="hero">
-    <canvas id="hero-matrix" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.28;"></canvas>
-    <canvas id="star-canvas"></canvas>
+    <canvas id="hero-matrix"></canvas>
     <div class="hero-blob hero-blob-1"></div>
     <div class="hero-blob hero-blob-2"></div>
     <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <div class="hero-content">
-            <div class="hero-eyebrow" data-i18n="hero.eyebrow">Technical Reports &amp; Walkthroughs</div>
-            <h1 class="hero-title"><span data-i18n="hero.ctf">CTF</span> <span class="hl-cyan" data-i18n="hero.writeups">Write-ups</span><br><span data-i18n="hero.and">&amp;</span> <span class="hl-green">Solutions</span></h1>
-            <p class="hero-sub" data-i18n="hero.sub">Machine walkthroughs from TryHackMe, Hack The Box and DockerLabs — with step-by-step solutions.</p>
-            <div class="hero-stats-bar" style="margin-top:28px">
-              <div class="hstat-cell" style="color:var(--cyan)" data-filter-plat="all">
-                <span class="hstat-val" id="stat-total" style="color:var(--cyan)">—</span>
-                <span class="hstat-label" data-i18n="hero.total">Total</span>
-              </div>
-              <div class="hstat-cell" style="color:var(--green)" data-filter-plat="tryhackme">
-                <span class="hstat-val" style="color:var(--green)" id="stat-thm">—</span>
-                <span class="hstat-label">TryHackMe</span>
-              </div>
-              <div class="hstat-cell" style="color:var(--green)" data-filter-plat="hackthebox">
-                <span class="hstat-val" style="color:var(--green)" id="stat-htb">—</span>
-                <span class="hstat-label">HackTheBox</span>
-              </div>
-              <div class="hstat-cell" style="color:var(--cyan)" data-filter-plat="dockerlabs">
-                <span class="hstat-val" style="color:var(--cyan)" id="stat-docker">—</span>
-                <span class="hstat-label">DockerLabs</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="hero-terminal">
-            <div class="terminal-bar">
-              <span class="t-dot t-dot-r"></span><span class="t-dot t-dot-y"></span><span class="t-dot t-dot-g"></span>
-              <span class="t-title">writeups ~ recon</span>
-            </div>
-            <div class="terminal-body">
-              <div><span class="t-prompt">hacker@budahack:~# </span><span class="t-cmd">ls -la writeups/</span></div>
-              <div class="t-out">drwxr-xr-x &nbsp;tryhackme/</div>
-              <div class="t-out">drwxr-xr-x &nbsp;hackthebox/ &nbsp;<span class="t-cyan">(academy, linux, windows, challenges)</span></div>
-              <div class="t-out">drwxr-xr-x &nbsp;dockerlabs/</div>
-              <div>&nbsp;</div>
-              <div><span class="t-prompt">hacker@budahack:~# </span><span class="t-cmd">cat summary.txt</span></div>
-              <div class="t-out"><span class="t-cyan" data-i18n="term.loaded">Loaded:</span> <span id="term-count">--</span> <span data-i18n="term.writeupsWord">write-ups</span></div>
-              <div class="t-out"><span class="t-green" data-i18n="term.status">Status:</span> <span data-i18n="term.allGood">All systems go</span></div>
-              <div class="t-out"><span class="t-yellow" data-i18n="term.mode">Mode:</span> <span data-i18n="term.eduOnly">Educational only</span></div>
-              <div>&nbsp;</div>
-              <div><span class="t-prompt">hacker@budahack:~# </span><span class="t-cursor"></span></div>
-            </div>
+      <div class="hero-content is-root" id="wuHead">
+        <img class="hero-art" id="wuArt" src="assets/img/writeups/home.webp" alt="" width="800" height="800">
+        <div>
+          <nav aria-label="Breadcrumb"><ol class="crumbs" id="wuCrumbs"></ol></nav>
+          <h1 class="hero-title" id="wuTitle" tabindex="-1">Write-ups</h1>
+          <p class="hero-sub" id="wuSub"></p>
+          <div class="hero-cta" id="wuCta" hidden>
+            <a class="cta cta-main" id="ctaLast"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i><span></span></a>
+            <a class="cta cta-alt" id="ctaRandom"><i class="bi bi-shuffle" aria-hidden="true"></i><span></span></a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CARDS SECTION -->
-  <div class="container my-5">
-
-    <div class="section-header reveal">
-      <span class="section-eyebrow" data-i18n="section.available">Available Write-ups</span>
-      <div class="section-line"></div>
-    </div>
-
-    <!-- FILTERS + SEARCH -->
-    <div class="controls-wrap" id="wuControls">
-      <div class="controls-header">
-        <div id="platformGroup">
-          <div class="filter-group-label" data-i18n="filter.platform">Platform</div>
-          <div class="filters" role="group" aria-label="Platform">
-          <button type="button" class="pill active" data-platform="all" aria-pressed="true"><span data-i18n="filter.all">All</span> <span class="pill-count" data-count="all">0</span></button>
-          <button type="button" class="pill" data-platform="tryhackme" aria-pressed="false">TryHackMe <span class="pill-count" data-count="tryhackme">0</span></button>
-          <button type="button" class="pill" data-platform="hackthebox" aria-pressed="false">Hack The Box <span class="pill-count" data-count="hackthebox">0</span></button>
-          <button type="button" class="pill" data-platform="dockerlabs" aria-pressed="false">DockerLabs <span class="pill-count" data-count="dockerlabs">0</span></button>
-          </div>
-        </div>
-        <div id="sectionGroup" hidden>
-          <div class="filter-group-label" data-i18n="filter.section">Hack The Box section</div>
-          <div class="filters" role="group" aria-label="Hack The Box section">
-          <button type="button" class="pill active" data-section="all" aria-pressed="true"><span data-i18n="filter.all">All</span></button>
-          <button type="button" class="pill" data-section="htb-academy" aria-pressed="false">Academy <span class="pill-count" data-count="htb-academy">0</span></button>
-          <button type="button" class="pill" data-section="htb-linux" aria-pressed="false">Linux <span class="pill-count" data-count="htb-linux">0</span></button>
-          <button type="button" class="pill" data-section="htb-windows" aria-pressed="false">Windows <span class="pill-count" data-count="htb-windows">0</span></button>
-          <button type="button" class="pill" data-section="htb-challenge" aria-pressed="false"><span data-i18n="filter.challenges">Challenges</span> <span class="pill-count" data-count="htb-challenge">0</span></button>
-          </div>
-        </div>
-        <div id="diffGroup">
-          <div class="filter-group-label" data-i18n="filter.difficulty">Difficulty</div>
-          <div class="filters" role="group" aria-label="Difficulty">
-          <button type="button" class="pill active" data-diff="all" aria-pressed="true"><span data-i18n="filter.all">All</span></button>
-          <button type="button" class="pill diff-easy" data-diff="easy" aria-pressed="false"><span data-i18n="diff.easy">Easy</span></button>
-          <button type="button" class="pill diff-medium" data-diff="medium" aria-pressed="false"><span data-i18n="diff.medium">Medium</span></button>
-          <button type="button" class="pill diff-hard" data-diff="hard" aria-pressed="false"><span data-i18n="diff.hard">Hard</span></button>
-          <button type="button" class="pill diff-crazy" data-diff="crazy" aria-pressed="false"><span data-i18n="diff.insane">Insane</span></button>
-          </div>
-        </div>
-      </div>
-      <div class="search-row">
+  <!-- CARDS -->
+  <main class="container my-5">
+    <div class="wu-tools" id="wuTools" hidden>
+      <div class="wu-search">
         <i class="bi bi-search" aria-hidden="true"></i>
-        <input id="searchInput" type="search" autocomplete="off" aria-label="Search write-ups" placeholder="Search write-ups… (e.g. privilege escalation, CVE, SQLi)" data-i18n-placeholder="search.placeholder">
-        <span id="search-count" aria-live="polite"></span>
+        <input id="wuSearch" type="search" autocomplete="off" spellcheck="false" maxlength="60" placeholder="Type the machine name…" aria-label="Search by machine name" data-i18n-placeholder="search.ph" data-i18n-aria-label="search.label">
       </div>
+      <div class="wu-filters" id="wuFilters" role="group" aria-label="Difficulty" data-i18n-aria-label="filter.difficulty"></div>
     </div>
-
-    <ul class="wl-list" id="wuList"></ul>
-    <div id="emptyMsg"><i class="bi bi-search" aria-hidden="true"></i><p></p></div>
-
-  </div>
+    <ul class="wu-cards" id="wuCards"></ul>
+    <p id="wuMsg" role="status" hidden></p>
+  </main>
 
   <footer class="footer text-center">
     <div class="container">
@@ -385,34 +342,14 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 <!-- ═══ i18n (EN/ES) ═══ -->
 <script>
 window.I18N_ES = {
+  "filter.difficulty": "Dificultad",
+  "search.ph": "Escribe el nombre de la máquina…",
+  "search.label": "Buscar por nombre de máquina",
   "nav.home": "Inicio",
   "nav.writeups": "Write-ups",
   "nav.about": "Sobre Mí",
   "nav.gallery": "Galería",
   "nav.viewProjects": "Ver Proyectos",
-  "hero.eyebrow": "Informes Técnicos y Walkthroughs",
-  "hero.ctf": "CTF",
-  "hero.writeups": "Write-ups",
-  "hero.and": "y",
-  "hero.sub": "Walkthroughs de máquinas de TryHackMe, Hack The Box y DockerLabs — con soluciones paso a paso.",
-  "hero.total": "Total",
-  "term.loaded": "Cargados:",
-  "term.writeupsWord": "write-ups",
-  "term.status": "Estado:",
-  "term.allGood": "Todos los sistemas operativos",
-  "term.mode": "Modo:",
-  "term.eduOnly": "Solo educativo",
-  "section.available": "Write-ups Disponibles",
-  "filter.platform": "Plataforma",
-  "filter.section": "Sección de Hack The Box",
-  "filter.challenges": "Retos",
-  "filter.difficulty": "Dificultad",
-  "filter.all": "Todos",
-  "diff.easy": "Fácil",
-  "diff.medium": "Media",
-  "diff.hard": "Difícil",
-  "diff.insane": "Extrema",
-  "search.placeholder": "Buscar write-ups… (ej. escalada de privilegios, CVE, SQLi)",
   "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
   "footer.contact": "Contacto",
   "footer.disclaimer": "Aviso Legal",
@@ -423,7 +360,6 @@ window.I18N_ES = {
 
 <script>
 window.addEventListener('scroll',function(){var t=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-bar').style.width=(t>0?(scrollY/t)*100:0)+'%';},{passive:true});
-(function(){var sc=document.getElementById('star-canvas');if(!sc)return;var ctx=sc.getContext('2d');function resize(){sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;}resize();window.addEventListener('resize',resize);var stars=Array.from({length:80},function(){return{x:Math.random()*sc.width,y:Math.random()*sc.height,s:Math.random()>.88?1.5:.8,b:Math.random()*Math.PI*2,sp:Math.random()*.008+.003};});(function draw(){ctx.clearRect(0,0,sc.width,sc.height);stars.forEach(function(s){s.b+=s.sp;ctx.fillStyle='rgba(255,255,255,'+(.07+.3*Math.abs(Math.sin(s.b)))+')';ctx.fillRect(s.x,s.y,s.s,s.s);});requestAnimationFrame(draw);})();})();
 (function () {
   var cv = document.getElementById('hero-matrix');
   if (!cv) return;
@@ -464,105 +400,208 @@ window.addEventListener('scroll',function(){var t=document.documentElement.scrol
     }
   }, 80);
 })();
-(function(){var els=document.querySelectorAll('.reveal');var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});})();
 
+/* ════════ WRITE-UPS NAVIGATOR ════════
+   Levels live in the URL hash (#hackthebox/labs/linux), so Back, reload and
+   shared links work. Add a level by adding a node to TREE. */
 document.addEventListener('DOMContentLoaded',async function(){
-  var list=document.getElementById('wuList'),emptyMsg=document.getElementById('emptyMsg'),emptyText=emptyMsg.querySelector('p');
-  var controls=document.getElementById('wuControls'),sectionGroup=document.getElementById('sectionGroup');
-  var searchInput=document.getElementById('searchInput'),searchCount=document.getElementById('search-count');
-  var termCount=document.getElementById('term-count');
-  var filters={platform:'all',section:'all',diff:'all'};
+  var ART='assets/img/writeups/';
+  var TREE={
+    name:'Write-ups',
+    text:{en:'Vulnerable machines solved step by step, from the first scan to root. Pick a platform and get in.',es:'Máquinas vulnerables resueltas paso a paso, del primer escaneo a root. Elige una plataforma y entra.'},
+    kids:{
+      dockerlabs:{name:'DockerLabs',art:'dockerlabs',ac:'cyan',
+        text:{en:'Vulnerable machines that run on your own computer with Docker.',es:'Máquinas vulnerables que corren en tu propio equipo con Docker.'}},
+      tryhackme:{name:'TryHackMe',art:'tryhackme',ac:'red',
+        text:{en:'Guided rooms and machines, from first steps to insane.',es:'Salas y máquinas guiadas, desde lo básico hasta lo extremo.'}},
+      hackthebox:{name:'Hack The Box',art:'hackthebox',ac:'yellow',
+        text:{en:'Academy modules and labs.',es:'Módulos de Academy y laboratorios.'},
+        kids:{
+          academy:{name:'Academy',art:'academy',ac:'purple',
+            text:{en:'Skill assessments from the Academy modules.',es:'Skill assessments de los módulos de Academy.'}},
+          labs:{name:'Labs',art:'labs',ac:'cyan',
+            text:{en:'Linux and Windows machines, plus challenges.',es:'Máquinas Linux y Windows, y challenges.'},
+            kids:{
+              linux:{name:'Linux',art:'linux',ac:'yellow',text:{en:'Linux machines, from enumeration to root.',es:'Máquinas Linux, de la enumeración a root.'}},
+              windows:{name:'Windows',art:'windows',ac:'cyan',text:{en:'Windows and Active Directory machines.',es:'Máquinas Windows y Active Directory.'}},
+              challenges:{name:'Challenges',art:'challenges',ac:'red',text:{en:'Standalone challenges and Sherlocks.',es:'Retos sueltos y Sherlocks.'}}
+            }}
+        }}
+    }
+  };
+  var cards=document.getElementById('wuCards'),msg=document.getElementById('wuMsg'),head=document.getElementById('wuHead');
+  var art=document.getElementById('wuArt'),crumbs=document.getElementById('wuCrumbs');
+  var title=document.getElementById('wuTitle'),sub=document.getElementById('wuSub');
+  var filters=document.getElementById('wuFilters'),activeDiff='all';
+  var tools=document.getElementById('wuTools'),cta=document.getElementById('wuCta');
+  var ctaLast=document.getElementById('ctaLast'),ctaRandom=document.getElementById('ctaRandom');
+  var search=document.getElementById('wuSearch');
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function es(){return !!(window.bhsGetLang&&window.bhsGetLang()==='es');}
+  function tr(o){return es()?o.es:o.en;}
   function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  /* lower-case and strip accents, so "inyeccion" matches "inyección" */
-  function norm(s){return(s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 
-  function platSlug(c){var s=(c||'').toLowerCase();if(s.includes('try'))return'tryhackme';if(s.includes('hack'))return'hackthebox';if(s.includes('docker'))return'dockerlabs';return'';}
+  /* Ignore case, accents, spaces and dashes: "mr robot" = "Mr. Robot", "lofi" = "Lo-Fi" */
+  function norm(s){return(s||'').toString().toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');}
+
+  /* Which level a write-up belongs to */
+  function docPath(d){
+    var c=(d.category||'').toLowerCase(),sc=(d.subcategory||'').toLowerCase();
+    if(c.includes('docker'))return'dockerlabs';
+    if(c.includes('try'))return'tryhackme';
+    if(!c.includes('hack'))return''; /* picoCTF is not listed on this page */
+    if(sc==='academy')return'hackthebox/academy';
+    if(sc.indexOf('challenge')===0)return'hackthebox/labs/challenges';
+    return'hackthebox/labs/'+((d.os||'').toLowerCase().indexOf('win')===0?'windows':'linux');
+  }
   function diffSlug(d){return{easy:'easy',medium:'medium',hard:'hard',insane:'crazy',crazy:'crazy'}[(d||'').toLowerCase().trim()]||'';}
-  function sectionSlug(d){
-    if(platSlug(d.category)!=='hackthebox')return'';
-    var sc=(d.subcategory||'').toLowerCase();
-    if(sc==='academy')return'htb-academy';
-    if(sc.indexOf('challenge')===0)return'htb-challenge';
-    return(d.os||'').toLowerCase().indexOf('win')===0?'htb-windows':'htb-linux';
-  }
-  function placeLabel(d){
-    var s=d._section;
-    if(s)return'HTB · '+{'htb-academy':'Academy','htb-linux':'Linux','htb-windows':'Windows','htb-challenge':es()?'Retos':'Challenges'}[s];
-    return{tryhackme:'TryHackMe',dockerlabs:'DockerLabs'}[d._platform];
-  }
-  function diffLabel(ds){return(es()?{easy:'Fácil',medium:'Media',hard:'Difícil',crazy:'Extrema'}:{easy:'Easy',medium:'Medium',hard:'Hard',crazy:'Insane'})[ds]||'';}
+  function diffLabel(s){return(es()?{easy:'Fácil',medium:'Media',hard:'Difícil',crazy:'Extrema'}:{easy:'Easy',medium:'Medium',hard:'Hard',crazy:'Insane'})[s];}
+  /* The level already says the platform: "TryHackMe - Retro Writeup" → "Retro" */
+  function shortTitle(t){return(t||'').replace(/^(tryhackme|dockerlabs|htb academy|htb labs)\s*-\s*/i,'').replace(/\s+write-?up$/i,'');}
 
   var data=[],failed=false;
   try{var res=await fetch('data/writeups.json',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);data=await res.json();}
   catch(e){console.error(e);failed=true;}
   if(!Array.isArray(data))data=[];
-  data.forEach(function(d){
-    d._platform=platSlug(d.category);d._section=sectionSlug(d);d._diff=diffSlug(d.difficulty);
-    d._search=norm([d.title,d.description,d.description_es,d.tags].join(' '));
-  });
-  /* picoCTF write-ups are not listed on this page */
-  data=data.filter(function(d){return d._platform;});
-  data.sort(function(a,b){return(b.date||'').localeCompare(a.date||'');});
+  data.forEach(function(d){d._path=docPath(d);});
+  data=data.filter(function(d){return d._path;}).sort(function(a,b){return(b.date||'').localeCompare(a.date||'');});
+  function count(path){return data.filter(function(d){return(d._path+'/').indexOf(path+'/')===0;}).length;}
 
-  var counts={all:data.length};
-  data.forEach(function(d){[d._platform,d._section].forEach(function(k){if(k)counts[k]=(counts[k]||0)+1;});});
-  document.querySelectorAll('.pill-count').forEach(function(el){el.textContent=counts[el.dataset.count]||0;});
-  if(termCount)termCount.textContent=data.length;
-  [['stat-total','all'],['stat-thm','tryhackme'],['stat-htb','hackthebox'],['stat-docker','dockerlabs']].forEach(function(x){
-    document.getElementById(x[0]).textContent=counts[x[1]]||0;
-  });
+  /* Hash → chain of nodes; an unknown hash falls back to the deepest valid level */
+  function resolve(){
+    var chain=[{node:TREE,path:''}];
+    location.hash.slice(1).split('/').some(function(k){
+      var cur=chain[chain.length-1],kids=cur.node.kids;
+      if(!kids||!Object.prototype.hasOwnProperty.call(kids,k))return true;
+      chain.push({node:kids[k],path:(cur.path?cur.path+'/':'')+k});
+    });
+    return chain;
+  }
+
+  function docHref(d){return'ver.html?doc='+encodeURIComponent(d.slug||'')+'&back='+encodeURIComponent('writeups.html#'+d._path);}
+
+  /* Any machine except the latest, which has its own button */
+  function randomHref(){var pool=data.length>1?data.slice(1):data;return docHref(pool[Math.floor(Math.random()*pool.length)]);}
+
+  /* Bar + legend with how many easy / medium / hard / insane a section has */
+  function mix(path){
+    var parts=['easy','medium','hard','crazy'].map(function(f){
+      return{f:f,n:data.filter(function(d){return(d._path+'/').indexOf(path+'/')===0&&diffSlug(d.difficulty)===f;}).length};
+    }).filter(function(x){return x.n;});
+    if(!parts.length)return'';
+    return'<span class="wu-mix" aria-hidden="true">'+parts.map(function(x){return'<span class="m-'+x.f+'" style="--n:'+x.n+'"></span>';}).join('')+'</span>'
+      +'<span class="wu-legend">'+parts.map(function(x){return'<span class="m-'+x.f+'">'+x.n+' '+diffLabel(x.f)+'</span>';}).join('')+'</span>';
+  }
+
+  function folderCard(node,path,i){
+    var n=count(path);
+    return'<li style="--i:'+i+'"><a class="wu-card ac-'+node.ac+'" href="#'+path+'">'
+      +'<span class="wu-thumb"><img src="'+ART+node.art+'.webp" alt="" width="800" height="800"></span>'
+      +'<span class="wu-info"><span class="wu-row"><span class="wu-name">'+node.name+'</span>'
+      +(failed?'':'<span class="wu-num">'+n+' write-up'+(n===1?'':'s')+'</span>')+'</span>'
+      +'<span class="wu-text">'+tr(node.text)+'</span>'+mix(path)
+      +'<span class="wu-go">'+(es()?'Entrar':'Enter')+' <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span><span class="wu-ring"></span></a></li>';
+  }
+  function docCard(d,node,i){
+    var ds=diffSlug(d.difficulty),desc=(es()&&d.description_es)||d.description||'';
+    /* Own picture = any "thumb" in writeups.json outside autothumbs/ (the generic platform logos) */
+    var own=d.thumb&&d.thumb.indexOf('/autothumbs/')<0?d.thumb:'',name=esc(shortTitle(d.title));
+    var href=docHref(d);
+    return'<li style="--i:'+Math.min(i,9)+'"><a class="wu-card wu-doc'+(own?' wu-own':'')+' ac-'+node.ac+'" href="'+esc(href)+'">'
+      +'<span class="wu-thumb"><img src="'+(own?esc(own):ART+node.art+'.webp')+'" alt="" loading="lazy">'+(own?'':'<span class="wu-title">'+name+'</span>')+'</span>'
+      +'<span class="wu-info">'+(own?'<span class="wu-name">'+name+'</span>':'')+'<span class="wu-row">'+(ds?'<span class="wu-diff '+ds+'">'+diffLabel(ds)+'</span>':'<span></span>')
+      +'<span class="wu-date">'+esc(d.date)+'</span></span>'
+      +'<span class="wu-text">'+esc(desc)+'</span>'
+      +'<span class="wu-go">'+(es()?'Leer write-up':'Read write-up')+' <i class="bi bi-arrow-right" aria-hidden="true"></i></span></span><span class="wu-ring"></span></a></li>';
+  }
 
   function render(){
-    var q=norm(searchInput.value.trim());
-    var shown=data.filter(function(d){
-      return(filters.platform==='all'||d._platform===filters.platform)
-        &&(filters.section==='all'||d._section===filters.section)
-        &&(filters.diff==='all'||d._diff===filters.diff)
-        &&(!q||d._search.includes(q));
-    });
-    list.innerHTML=shown.map(function(d){
-      var desc=(es()&&d.description_es)||d.description||'';
-      return'<li class="wl-item"><a class="wl-link" href="ver.html?doc='+encodeURIComponent(d.slug||'')+'">'
-        +'<span class="wl-main"><span class="wl-title">'+esc(d.title)+'</span>'+(desc?'<span class="wl-desc">'+esc(desc)+'</span>':'')+'</span>'
-        +'<span class="wl-plat">'+esc(placeLabel(d))+'</span>'
-        +'<span class="wl-diff '+d._diff+'">'+diffLabel(d._diff)+'</span>'
-        +'<span class="wl-date">'+esc(d.date)+'</span>'
-        +'<i class="bi bi-chevron-right wl-arrow" aria-hidden="true"></i></a></li>';
+    var chain=resolve(),here=chain[chain.length-1],node=here.node,isRoot=chain.length===1;
+    head.className='hero-content'+(isRoot?' is-root':' ac-'+node.ac);
+    art.src=ART+(node.art||'home')+'.webp';
+    if(isRoot)title.innerHTML='CTF <span class="hl-cyan">Write-ups</span><br>'+(es()?'y <span class="hl-green">Soluciones</span>':'&amp; <span class="hl-green">Solutions</span>');
+    else title.textContent=node.name;
+    cta.hidden=!isRoot||!data.length;
+    if(!cta.hidden){
+      ctaLast.href=docHref(data[0]);
+      ctaLast.lastElementChild.textContent=(es()?'Lo último: ':'Latest: ')+shortTitle(data[0].title);
+      ctaRandom.href=randomHref();
+      ctaRandom.lastElementChild.textContent=es()?'Máquina al azar':'Random machine';
+    }
+    sub.textContent=tr(node.text);
+    document.title=(isRoot?'':node.name+' · ')+'Write-ups | Buda Hack Security';
+    crumbs.innerHTML=isRoot?'':chain.map(function(c,i){
+      return i===chain.length-1?'<li aria-current="page">'+c.node.name+'</li>':'<li><a href="#'+c.path+'">'+c.node.name+'</a></li>';
     }).join('');
-    emptyMsg.style.display=shown.length?'none':'block';
-    emptyText.textContent=failed
-      ?(es()?'No se pudieron cargar los write-ups. Recarga la página.':'Could not load the write-ups. Reload the page.')
-      :(es()?'Ningún write-up coincide. Prueba otro filtro o búsqueda.':'No write-ups match. Try another filter or search.');
-    searchCount.textContent=shown.length+(es()?(shown.length===1?' resultado':' resultados'):(shown.length===1?' result':' results'));
+
+    /* Search and filters only appear where the machines are listed */
+    var html,n,q=norm(search.value),folders=!!node.kids;
+    tools.hidden=folders;
+    if(folders){
+      var keys=Object.keys(node.kids);n=keys.length;
+      html=keys.map(function(k,i){return folderCard(node.kids[k],(here.path?here.path+'/':'')+k,i);});
+    }else{
+      var docs=data.filter(function(d){
+        return d._path===here.path&&(!q||norm(shortTitle(d.title)).includes(q));
+      });
+      filters.innerHTML=['all','easy','medium','hard','crazy'].map(function(f){
+        var c=f==='all'?docs.length:docs.filter(function(d){return diffSlug(d.difficulty)===f;}).length;
+        return'<button type="button" class="wu-filter '+f+'" data-diff="'+f+'" aria-pressed="'+(f===activeDiff)+'">'+(f==='all'?(es()?'Todos':'All'):diffLabel(f))+' <span>'+c+'</span></button>';
+      }).join('');
+      if(activeDiff!=='all')docs=docs.filter(function(d){return diffSlug(d.difficulty)===activeDiff;});
+      n=docs.length;
+      html=docs.map(function(d,i){return docCard(d,node,i);});
+    }
+    cards.innerHTML=html.join('');
+    cards.classList.toggle('two',folders&&n===2);
+    cards.classList.toggle('platforms',isRoot);
+    msg.hidden=!failed&&n>0;
+    msg.textContent=failed?(es()?'No se pudieron cargar los write-ups. Recarga la página.':'Could not load the write-ups. Reload the page.')
+      :q?(es()?'No hay ninguna máquina con ese nombre aquí.':'No machine with that name here.')
+      :activeDiff!=='all'?(es()?'Aún no hay write-ups de esta dificultad aquí.':'No write-ups of this difficulty here yet.')
+      :(es()?'Aún no hay write-ups aquí.':'No write-ups here yet.');
   }
 
-  function setFilter(kind,value){
-    filters[kind]=value;
-    controls.querySelectorAll('.pill[data-'+kind+']').forEach(function(b){
-      var on=b.dataset[kind]===value;
-      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
-    });
-    if(kind==='platform'){sectionGroup.hidden=value!=='hackthebox';setFilter('section','all');return;}
+  /* Change level; the clicked picture flies up into the header */
+  function go(){
+    function swap(){activeDiff='all';search.value='';cards.classList.remove('still');render();window.scrollTo({top:0,behavior:'instant'});title.focus({preventScroll:true});}
+    var from=Array.from(cards.querySelectorAll('a')).filter(function(a){return a.getAttribute('href')===location.hash;})[0];
+    if(calm||!document.startViewTransition){swap();return;}
+    if(from){art.style.viewTransitionName='none';from.querySelector('img').style.viewTransitionName='level-art';}
+    document.startViewTransition(function(){art.style.viewTransitionName='';swap();});
+  }
+  search.addEventListener('input',function(){
+    if(!search.value)activeDiff='all';
+    cards.classList.add('still'); /* no entrance animation on every key */
     render();
-  }
-
-  controls.addEventListener('click',function(e){
-    var b=e.target.closest('.pill');if(!b)return;
-    ['platform','section','diff'].forEach(function(k){if(b.dataset[k])setFilter(k,b.dataset[k]);});
   });
-  searchInput.addEventListener('input',render);
-
-  /* Hero stats jump to that platform */
-  document.querySelectorAll('.hstat-cell[data-filter-plat]').forEach(function(cell){
-    cell.addEventListener('click',function(){
-      setFilter('platform',cell.dataset.filterPlat);
-      window.scrollTo({top:controls.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});
-    });
+  search.addEventListener('keydown',function(e){ /* Enter opens the only match */
+    var only=cards.querySelectorAll('.wu-doc');
+    if(e.key==='Enter'&&only.length===1&&search.value.trim())only[0].click();
   });
-
+  filters.addEventListener('click',function(e){
+    var b=e.target.closest('.wu-filter');if(!b)return;
+    activeDiff=b.dataset.diff;cards.classList.remove('still');render();
+    filters.querySelector('[data-diff="'+activeDiff+'"]').focus({preventScroll:true});
+  });
+  ctaRandom.addEventListener('click',function(){ctaRandom.href=randomHref();});
+  window.addEventListener('hashchange',go);
   document.addEventListener('bhs:langchange',render);
+
+  /* 3D tilt + light that follows the mouse */
+  if(!calm&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+    cards.addEventListener('pointermove',function(e){
+      var c=e.target.closest('.wu-card');if(!c)return;
+      var r=c.parentElement.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--rx',((.5-y)*9).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*9).toFixed(2)+'deg');
+      c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');
+    });
+    cards.addEventListener('pointerout',function(e){
+      var c=e.target.closest('.wu-card');if(!c||c.contains(e.relatedTarget))return;
+      c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');
+    });
+  }
   render();
 });
 </script>
