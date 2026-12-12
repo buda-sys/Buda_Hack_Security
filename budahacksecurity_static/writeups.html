@@ -160,71 +160,41 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 #searchInput::placeholder{color:var(--text-faint);}
 #search-count{font-family:var(--mono);font-size:9px;color:var(--text-muted);white-space:nowrap;letter-spacing:1px;}
 
-/* Platform tag on card */
-.plat-badge{font-family:var(--mono);font-size:8px;letter-spacing:1px;padding:2px 8px;border-radius:100px;text-transform:uppercase;}
-.plat-thm      {color:var(--green);  background:var(--green-dim); border:1px solid var(--border-green);}
-.plat-htb      {color:var(--green);  background:var(--green-dim); border:1px solid var(--border-green);}
-.plat-docker   {color:var(--cyan);   background:var(--cyan-dim);  border:1px solid var(--border-cyan);}
-.plat-other    {color:var(--purple);  background:var(--purple-dim);border:1px solid var(--border-purp);}
-
-/* Difficulty badge */
-.diff-badge{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;padding:3px 9px;border-radius:100px;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px;}
-.diff-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;}
-.diff-badge.easy  {color:var(--green); background:var(--green-dim); border:1px solid var(--border-green);}
-.diff-badge.medium{color:var(--yellow);background:var(--yellow-dim);border:1px solid var(--border-yellow);}
-.diff-badge.hard  {color:var(--red);   background:var(--red-dim);   border:1px solid var(--border-red);}
-.diff-badge.crazy {color:var(--purple);background:var(--purple-dim);border:1px solid var(--border-purp);}
-
-/* GRID */
-#cardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
-#cardsGrid.list-view{grid-template-columns:1fr;}
-.wu-item{animation:card-in .4s ease both;}
-.wu-item.hide{display:none!important;}
-
-/* Card */
-.neon-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;height:100%;display:flex;flex-direction:column;will-change:transform;position:relative;}
-.neon-card::before{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--cyan),var(--green),var(--purple));opacity:0;transition:opacity .3s;}
-.neon-card:hover{transform:translateY(-5px) scale(1.01);border-color:var(--border-cyan);box-shadow:0 0 24px rgba(0,234,255,.18),var(--shadow-card);}
-.neon-card:hover::before{opacity:1;}
-.neon-card:hover .wu-thumb img{transform:scale(1.05);filter:brightness(1) saturate(.9);}
-
-.wu-thumb{position:relative;height:185px;overflow:hidden;background:var(--bg-base);flex-shrink:0;}
-.wu-thumb img{width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.65);transition:transform .4s ease,filter .4s ease;}
-.wu-thumb-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.8));pointer-events:none;}
-.thumb-badges{position:absolute;top:10px;left:10px;display:flex;gap:5px;flex-wrap:wrap;}
-.diff-pos{position:absolute;bottom:10px;right:10px;}
-
-.card-body-inner{padding:18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
-.card-date{font-family:var(--mono);font-size:9px;color:var(--text-muted);display:flex;align-items:center;gap:5px;}
-.card-date i{font-size:9px;}
-.card-title{font-family:var(--grotesk);font-size:14px;font-weight:700;color:var(--text-hi);line-height:1.35;}
-.neon-card:hover .card-title{color:var(--cyan);transition:color .2s;}
-.card-desc{font-family:var(--sans);font-size:13px;color:var(--text-body);line-height:1.65;flex:1;}
-.neon-card:hover .card-desc{color:var(--text-hi);transition:color .2s;}
-
-.card-divider{height:1px;background:var(--border);margin:0;}
-.card-actions{padding:12px 20px;background:var(--bg-raised);display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.open-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--cyan);background:var(--cyan-dim);border:1px solid var(--border-cyan);padding:8px 18px;border-radius:var(--r-sm);text-decoration:none;transition:all .2s;}
-.open-btn:hover{background:rgba(0,234,255,.2);color:var(--cyan);transform:translateY(-1px);box-shadow:var(--shadow-cyan);}
-.card-slug{font-family:var(--mono);font-size:8px;color:var(--text-faint);letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;}
-
-/* List mode */
-#cardsGrid.list-view .neon-card{flex-direction:row;}
-#cardsGrid.list-view .neon-card::before{display:none;}
-#cardsGrid.list-view .wu-thumb{width:200px;height:auto;min-height:130px;flex-shrink:0;}
-#cardsGrid.list-view .card-body-inner{padding:16px;}
-#cardsGrid.list-view .card-actions{flex-direction:column;align-items:flex-start;width:auto;min-width:140px;padding:16px;}
-#cardsGrid.list-view .card-divider{display:none;}
-@media(max-width:600px){#cardsGrid.list-view .neon-card{flex-direction:column;}#cardsGrid.list-view .wu-thumb{width:100%;height:160px;}}
-
-.view-toggle{display:flex;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;}
-.view-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:var(--text-muted);font-size:13px;cursor:pointer;transition:all .2s;}
-.view-btn:hover{color:var(--text-body);background:var(--bg-overlay);}
-.view-btn.active{color:var(--cyan);background:var(--cyan-dim);}
+/* WRITE-UP LIST */
+.pill{font-size:11px;letter-spacing:.5px;text-transform:none;padding:7px 14px;color:var(--text-body);}
+.controls-header{display:flex;flex-direction:column;gap:16px;padding:16px 20px;}
+.pill-count{font-size:10px;}
+.filter-group-label{font-size:10px;color:var(--text-body);}
+#searchInput::placeholder{color:var(--text-muted);}
+#search-count{font-size:11px;}
+#sectionGroup[hidden]{display:none;}
+.wl-list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--bg-surface);}
+.wl-list:empty{display:none;}
+.wl-item+.wl-item{border-top:1px solid var(--border);}
+.wl-link{display:grid;grid-template-columns:minmax(0,1fr) 150px 84px 96px 16px;align-items:center;gap:20px;padding:16px 20px;text-decoration:none;color:var(--text-body);transition:background .2s;}
+.wl-link:hover,.wl-link:focus-visible{background:var(--bg-overlay);}
+.wl-link:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;}
+.wl-title{display:block;font-family:var(--grotesk);font-size:16px;font-weight:700;color:var(--text-hi);line-height:1.35;overflow-wrap:anywhere;transition:color .2s;}
+.wl-link:hover .wl-title{color:var(--cyan);}
+.wl-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.55;margin-top:3px;}
+.wl-plat,.wl-date{font-size:12px;white-space:nowrap;}
+.wl-date{font-variant-numeric:tabular-nums;}
+.wl-diff{font-size:12px;font-weight:600;white-space:nowrap;}
+.wl-diff.easy{color:var(--green);}
+.wl-diff.medium{color:var(--cyan);}
+.wl-diff.hard{color:var(--red);}
+.wl-diff.crazy{color:var(--purple);}
+.wl-arrow{color:var(--text-muted);font-size:13px;transition:transform .2s,color .2s;}
+.wl-link:hover .wl-arrow{color:var(--cyan);transform:translateX(3px);}
+@media(max-width:768px){
+  .wl-link{display:flex;flex-wrap:wrap;gap:6px 16px;padding:16px;}
+  .wl-main{flex:0 0 100%;}
+  .wl-arrow{display:none;}
+}
 
 #emptyMsg{display:none;text-align:center;padding:64px 24px;background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);}
 #emptyMsg i{font-size:36px;color:var(--text-faint);display:block;margin-bottom:16px;}
-#emptyMsg p{font-family:var(--mono);font-size:11px;color:var(--text-muted);letter-spacing:1px;line-height:2;}
+#emptyMsg p{font-family:var(--sans);font-size:14px;color:var(--text-muted);letter-spacing:1px;line-height:2;}
 
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
@@ -245,69 +215,6 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 @media(max-width:768px){.navbar{top:0;padding:0 16px!important;}.hero{padding:48px 0;}.hero-stats-bar{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:480px){.hero-stats-bar{grid-template-columns:1fr 1fr;}}
 
-/* ACCORDION SECTIONS */
-#wuRoot{display:flex;flex-direction:column;gap:14px;}
-.acc-section{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;transition:border-color .25s;}
-.acc-head{width:100%;display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--bg-raised);border:none;cursor:pointer;text-align:left;transition:background .2s;}
-.acc-head:hover{background:var(--bg-overlay);}
-.acc-ico{width:34px;height:34px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
-.acc-labels{display:flex;flex-direction:column;gap:2px;}
-.acc-name{font-family:var(--grotesk);font-size:15px;font-weight:700;color:var(--text-hi);letter-spacing:.3px;}
-.acc-sub{font-family:var(--mono);font-size:9px;color:var(--text-muted);letter-spacing:1px;}
-.acc-meta{margin-left:auto;display:flex;align-items:center;gap:14px;flex-shrink:0;}
-.acc-count{font-family:var(--mono);font-size:10px;color:var(--text-muted);background:var(--bg-overlay);border:1px solid var(--border);border-radius:100px;padding:3px 10px;letter-spacing:1px;}
-.acc-chev{color:var(--text-muted);font-size:14px;transition:transform .3s;}
-.acc-section.open>.acc-head .acc-chev{transform:rotate(180deg);}
-.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease;}
-.acc-section.open>.acc-body{grid-template-rows:1fr;}
-.acc-inner{overflow:hidden;min-height:0;}
-.acc-pad{padding:18px 20px 22px;}
-.acc-section[data-key="tryhackme"] .acc-ico{background:var(--purple-dim);color:var(--purple);}
-.acc-section[data-key="hackthebox"] .acc-ico{background:var(--green-dim);color:var(--green);}
-.acc-section[data-key="dockerlabs"] .acc-ico{background:var(--cyan-dim);color:var(--cyan);}
-.acc-section.open[data-key="tryhackme"]{border-color:var(--border-purp);}
-.acc-section.open[data-key="hackthebox"]{border-color:var(--border-green);}
-.acc-section.open[data-key="dockerlabs"]{border-color:var(--border-cyan);}
-.acc-section.sub{background:var(--bg-base);margin-bottom:12px;}
-.acc-section.sub:last-child{margin-bottom:0;}
-.acc-section.sub .acc-head{padding:12px 16px;background:var(--bg-surface);}
-.acc-section.sub .acc-ico{width:28px;height:28px;font-size:13px;}
-.acc-section.sub .acc-name{font-size:13px;}
-.acc-section[data-key="htb-academy"] .acc-ico{background:var(--yellow-dim);color:var(--yellow);}
-.acc-section[data-key="htb-labs"] .acc-ico{background:var(--green-dim);color:var(--green);}
-.acc-section.open.sub[data-key="htb-academy"]{border-color:var(--border-yellow);}
-.acc-section.open.sub[data-key="htb-labs"]{border-color:var(--border-green);}
-.wu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;}
-.acc-empty{display:none;text-align:center;padding:26px;font-family:var(--mono);font-size:11px;color:var(--text-muted);letter-spacing:1px;}
-.acc-empty.show{display:block;}
-#wuRoot.list-view .wu-grid{grid-template-columns:1fr;}
-#wuRoot.list-view .neon-card{flex-direction:row;}
-#wuRoot.list-view .neon-card::before{display:none;}
-#wuRoot.list-view .wu-thumb{width:200px;height:auto;min-height:130px;flex-shrink:0;}
-#wuRoot.list-view .card-divider{display:none;}
-@media(max-width:600px){#wuRoot.list-view .neon-card{flex-direction:column;}#wuRoot.list-view .wu-thumb{width:100%;height:160px;}}
-
-/* INTERACTIVE WRITE-UPS TERMINAL */
-.wt-terminal{background:var(--bg-surface);border:1px solid var(--border-hi);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-card);transition:border-color .3s,box-shadow .3s;}
-.wt-terminal.lit{border-color:var(--border-cyan);box-shadow:0 0 30px rgba(0,234,255,.28);}
-.wt-body{padding:18px 22px;font-family:var(--mono);font-size:12.5px;line-height:1.95;min-height:340px;max-height:62vh;overflow-y:auto;}
-.wt-body .l{white-space:pre-wrap;word-break:break-word;}
-.wt-body .pr{color:var(--cyan);}
-.wt-body .cmd{color:var(--text-hi);}
-.wt-body .ok{color:var(--green);}
-.wt-body .err{color:var(--red);}
-.wt-body .muted{color:var(--text-muted);}
-.wt-body .cy{color:var(--cyan);}
-.wt-body .pu{color:var(--purple);}
-.wt-body .yl{color:var(--yellow);}
-.wt-body .hd{color:var(--text-hi);font-weight:700;letter-spacing:.3px;}
-.wt-body .wt-row{cursor:pointer;border-radius:4px;transition:background .15s,color .15s;}
-.wt-body .wt-row:hover{background:var(--bg-overlay);color:var(--text-hi);}
-.wt-inputline{display:flex;align-items:center;gap:8px;padding:12px 22px;border-top:1px solid var(--border);background:var(--bg-raised);}
-.wt-ps{font-family:var(--mono);font-size:12.5px;color:var(--cyan);white-space:nowrap;flex-shrink:0;}
-#wt-input{flex:1;background:transparent;border:none;outline:none;font-family:var(--mono);font-size:12.5px;color:var(--text-hi);letter-spacing:.3px;}
-#wt-input::placeholder{color:var(--text-faint);}
-@media(max-width:600px){.wt-body{font-size:11.5px;padding:14px 16px;}.wt-inputline{padding:10px 16px;}}
 </style>
   <link rel="stylesheet" href="assets/css/light/main.css">
   <link rel="stylesheet" href="assets/css/light/writeups.css">
@@ -412,18 +319,48 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
       <div class="section-line"></div>
     </div>
 
-    <!-- INTERACTIVE TERMINAL -->
-    <div class="wt-terminal reveal reveal-d1" id="wu-term">
-      <div class="terminal-bar">
-        <span class="t-dot t-dot-r"></span><span class="t-dot t-dot-y"></span><span class="t-dot t-dot-g"></span>
-        <span class="t-title">writeups@budahack:~</span>
+    <!-- FILTERS + SEARCH -->
+    <div class="controls-wrap" id="wuControls">
+      <div class="controls-header">
+        <div id="platformGroup">
+          <div class="filter-group-label" data-i18n="filter.platform">Platform</div>
+          <div class="filters" role="group" aria-label="Platform">
+          <button type="button" class="pill active" data-platform="all" aria-pressed="true"><span data-i18n="filter.all">All</span> <span class="pill-count" data-count="all">0</span></button>
+          <button type="button" class="pill" data-platform="tryhackme" aria-pressed="false">TryHackMe <span class="pill-count" data-count="tryhackme">0</span></button>
+          <button type="button" class="pill" data-platform="hackthebox" aria-pressed="false">Hack The Box <span class="pill-count" data-count="hackthebox">0</span></button>
+          <button type="button" class="pill" data-platform="dockerlabs" aria-pressed="false">DockerLabs <span class="pill-count" data-count="dockerlabs">0</span></button>
+          </div>
+        </div>
+        <div id="sectionGroup" hidden>
+          <div class="filter-group-label" data-i18n="filter.section">Hack The Box section</div>
+          <div class="filters" role="group" aria-label="Hack The Box section">
+          <button type="button" class="pill active" data-section="all" aria-pressed="true"><span data-i18n="filter.all">All</span></button>
+          <button type="button" class="pill" data-section="htb-academy" aria-pressed="false">Academy <span class="pill-count" data-count="htb-academy">0</span></button>
+          <button type="button" class="pill" data-section="htb-linux" aria-pressed="false">Linux <span class="pill-count" data-count="htb-linux">0</span></button>
+          <button type="button" class="pill" data-section="htb-windows" aria-pressed="false">Windows <span class="pill-count" data-count="htb-windows">0</span></button>
+          <button type="button" class="pill" data-section="htb-challenge" aria-pressed="false"><span data-i18n="filter.challenges">Challenges</span> <span class="pill-count" data-count="htb-challenge">0</span></button>
+          </div>
+        </div>
+        <div id="diffGroup">
+          <div class="filter-group-label" data-i18n="filter.difficulty">Difficulty</div>
+          <div class="filters" role="group" aria-label="Difficulty">
+          <button type="button" class="pill active" data-diff="all" aria-pressed="true"><span data-i18n="filter.all">All</span></button>
+          <button type="button" class="pill diff-easy" data-diff="easy" aria-pressed="false"><span data-i18n="diff.easy">Easy</span></button>
+          <button type="button" class="pill diff-medium" data-diff="medium" aria-pressed="false"><span data-i18n="diff.medium">Medium</span></button>
+          <button type="button" class="pill diff-hard" data-diff="hard" aria-pressed="false"><span data-i18n="diff.hard">Hard</span></button>
+          <button type="button" class="pill diff-crazy" data-diff="crazy" aria-pressed="false"><span data-i18n="diff.insane">Insane</span></button>
+          </div>
+        </div>
       </div>
-      <div class="wt-body" id="wt-body"></div>
-      <div class="wt-inputline">
-        <span class="wt-ps" id="wt-ps">visitor@bhs:~$</span>
-        <input id="wt-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="write-ups terminal input" data-i18n-placeholder="wt.ph" placeholder="type a platform…">
+      <div class="search-row">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="searchInput" type="search" autocomplete="off" aria-label="Search write-ups" placeholder="Search write-ups… (e.g. privilege escalation, CVE, SQLi)" data-i18n-placeholder="search.placeholder">
+        <span id="search-count" aria-live="polite"></span>
       </div>
     </div>
+
+    <ul class="wl-list" id="wuList"></ul>
+    <div id="emptyMsg"><i class="bi bi-search" aria-hidden="true"></i><p></p></div>
 
   </div>
 
@@ -466,15 +403,9 @@ window.I18N_ES = {
   "term.mode": "Modo:",
   "term.eduOnly": "Solo educativo",
   "section.available": "Write-ups Disponibles",
-  "wt.ph": "escribe una plataforma…",
-  "acc.thmSub": "Rooms y máquinas guiadas",
-  "acc.htbSub": "Módulos de Academy y Labs",
-  "acc.dockerSub": "Máquinas vulnerables autoalojadas",
-  "acc.labs": "Laboratorios",
-  "acc.none": "Aún no hay write-ups aquí.",
-  "view.grid": "Cuadrícula",
-  "view.list": "Lista",
   "filter.platform": "Plataforma",
+  "filter.section": "Sección de Hack The Box",
+  "filter.challenges": "Retos",
   "filter.difficulty": "Dificultad",
   "filter.all": "Todos",
   "diff.easy": "Fácil",
@@ -482,7 +413,6 @@ window.I18N_ES = {
   "diff.hard": "Difícil",
   "diff.insane": "Extrema",
   "search.placeholder": "Buscar write-ups… (ej. escalada de privilegios, CVE, SQLi)",
-  "empty.msg": "No se encontraron write-ups<br><span style=\"font-size:10px;color:var(--text-faint)\">Prueba un filtro o término de búsqueda diferente</span>",
   "footer.tagline": "Exploraciones de Pentesting · Labs · Write-Ups",
   "footer.contact": "Contacto",
   "footer.disclaimer": "Aviso Legal",
@@ -537,259 +467,103 @@ window.addEventListener('scroll',function(){var t=document.documentElement.scrol
 (function(){var els=document.querySelectorAll('.reveal');var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target);}});},{threshold:.1});els.forEach(function(el){io.observe(el);});})();
 
 document.addEventListener('DOMContentLoaded',async function(){
-  var body=document.getElementById('wt-body'),input=document.getElementById('wt-input');
-  var psEl=document.getElementById('wt-ps'),term=document.getElementById('wu-term');
+  var list=document.getElementById('wuList'),emptyMsg=document.getElementById('emptyMsg'),emptyText=emptyMsg.querySelector('p');
+  var controls=document.getElementById('wuControls'),sectionGroup=document.getElementById('sectionGroup');
+  var searchInput=document.getElementById('searchInput'),searchCount=document.getElementById('search-count');
   var termCount=document.getElementById('term-count');
-  if(!body||!input)return;
+  var filters={platform:'all',section:'all',diff:'all'};
 
-  function es(){return(window.bhsGetLang&&window.bhsGetLang()==='es');}
-  function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-  function scrollB(){body.scrollTop=body.scrollHeight;}
-  function print(t,c){var d=document.createElement('div');d.className='l'+(c?(' '+c):'');d.textContent=(t==null?'':t);body.appendChild(d);scrollB();return d;}
-  function printHTML(h,c){var d=document.createElement('div');d.className='l'+(c?(' '+c):'');d.innerHTML=h;body.appendChild(d);scrollB();return d;}
-  function echo(v){printHTML('<span class="pr">'+esc(psEl.textContent)+'</span> <span class="cmd">'+esc(v)+'</span>');}
-  function clearB(){body.innerHTML='';}
-  function pulse(){if(term){term.classList.add('lit');setTimeout(function(){term.classList.remove('lit');},600);}}
-  function pad(s,n){s=String(s);while(s.length<n)s=' '+s;return s;}
-  function delay(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  function es(){return !!(window.bhsGetLang&&window.bhsGetLang()==='es');}
+  function esc(s){return(s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  /* lower-case and strip accents, so "inyeccion" matches "inyección" */
+  function norm(s){return(s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 
-  function platSlug(c){var s=(c||'').toLowerCase().trim();if(s.includes('try'))return'tryhackme';if(s.includes('hack'))return'hackthebox';if(s.includes('docker'))return'dockerlabs';return s||'other';}
-  function diffSlug(d){var m={easy:'easy',medium:'medium',hard:'hard',insane:'crazy',crazy:'crazy','fácil':'easy',facil:'easy',medio:'medium','difícil':'hard',dificil:'hard',loco:'crazy',extrema:'crazy'};return m[(d||'').toLowerCase().trim()]||'';}
-  function diffLabel(ds,raw,lang){var m={easy:{en:'Easy',es:'Fácil'},medium:{en:'Medium',es:'Media'},hard:{en:'Hard',es:'Difícil'},crazy:{en:'Insane',es:'Extrema'}};if(m[ds])return lang==='es'?m[ds].es:m[ds].en;return raw||ds;}
-  function diffColorCls(ds){return{easy:'ok',medium:'yl',hard:'err',crazy:'pu'}[ds]||'muted';}
-  function osSlug(d){var s=((d&&d.os)||'').toLowerCase().trim();if(s.indexOf('win')===0)return'windows';if(s.indexOf('lin')===0)return'linux';return'';}
-  function gridKey(doc){var p=platSlug(doc.category||'');if(p==='tryhackme')return'tryhackme';if(p==='dockerlabs')return'dockerlabs';if(p==='hackthebox'){var sc=(doc.subcategory||'').toLowerCase();if(sc==='academy')return'htb-academy';if(sc==='challenge'||sc==='challenges'||sc==='desafio'||sc==='desafios')return'htb-challenge';return osSlug(doc)==='windows'?'htb-windows':'htb-linux';}return null;}
-  function platLabel(doc){var m={tryhackme:'TryHackMe','htb-academy':'HTB · Academy','htb-linux':'HTB · Linux','htb-windows':'HTB · Windows','htb-challenge':'HTB · Challenges',dockerlabs:'DockerLabs'};return m[gridKey(doc)]||'Write-up';}
+  function platSlug(c){var s=(c||'').toLowerCase();if(s.includes('try'))return'tryhackme';if(s.includes('hack'))return'hackthebox';if(s.includes('docker'))return'dockerlabs';return'';}
+  function diffSlug(d){return{easy:'easy',medium:'medium',hard:'hard',insane:'crazy',crazy:'crazy'}[(d||'').toLowerCase().trim()]||'';}
+  function sectionSlug(d){
+    if(platSlug(d.category)!=='hackthebox')return'';
+    var sc=(d.subcategory||'').toLowerCase();
+    if(sc==='academy')return'htb-academy';
+    if(sc.indexOf('challenge')===0)return'htb-challenge';
+    return(d.os||'').toLowerCase().indexOf('win')===0?'htb-windows':'htb-linux';
+  }
+  function placeLabel(d){
+    var s=d._section;
+    if(s)return'HTB · '+{'htb-academy':'Academy','htb-linux':'Linux','htb-windows':'Windows','htb-challenge':es()?'Retos':'Challenges'}[s];
+    return{tryhackme:'TryHackMe',dockerlabs:'DockerLabs'}[d._platform];
+  }
+  function diffLabel(ds){return(es()?{easy:'Fácil',medium:'Media',hard:'Difícil',crazy:'Extrema'}:{easy:'Easy',medium:'Medium',hard:'Hard',crazy:'Insane'})[ds]||'';}
 
-  var data=[];
+  var data=[],failed=false;
   try{var res=await fetch('data/writeups.json',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);data=await res.json();}
-  catch(e){console.error(e);print(es()?'Error al cargar los write-ups.':'Failed to load write-ups.','err');return;}
+  catch(e){console.error(e);failed=true;}
   if(!Array.isArray(data))data=[];
-  data=data.filter(function(d){var p=platSlug(d.category||'');return p==='tryhackme'||p==='hackthebox'||p==='dockerlabs';});
+  data.forEach(function(d){
+    d._platform=platSlug(d.category);d._section=sectionSlug(d);d._diff=diffSlug(d.difficulty);
+    d._search=norm([d.title,d.description,d.description_es,d.tags].join(' '));
+  });
+  /* picoCTF write-ups are not listed on this page */
+  data=data.filter(function(d){return d._platform;});
+  data.sort(function(a,b){return(b.date||'').localeCompare(a.date||'');});
 
-  var groups={tryhackme:[],'htb-academy':[],'htb-linux':[],'htb-windows':[],'htb-challenge':[],dockerlabs:[]};
-  data.forEach(function(d){var k=gridKey(d);if(groups[k])groups[k].push(d);});
-  var counts={total:data.length,tryhackme:groups.tryhackme.length,hackthebox:groups['htb-academy'].length+groups['htb-linux'].length+groups['htb-windows'].length+groups['htb-challenge'].length,dockerlabs:groups.dockerlabs.length};
-  if(termCount)termCount.textContent=counts.total;
+  var counts={all:data.length};
+  data.forEach(function(d){[d._platform,d._section].forEach(function(k){if(k)counts[k]=(counts[k]||0)+1;});});
+  document.querySelectorAll('.pill-count').forEach(function(el){el.textContent=counts[el.dataset.count]||0;});
+  if(termCount)termCount.textContent=data.length;
+  [['stat-total','all'],['stat-thm','tryhackme'],['stat-htb','hackthebox'],['stat-docker','dockerlabs']].forEach(function(x){
+    document.getElementById(x[0]).textContent=counts[x[1]]||0;
+  });
 
-  function animCount(el,target){if(!el)return;var start=null;(function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.floor(p*target);if(p<1)requestAnimationFrame(step);else el.textContent=target;})(performance.now());}
-  var bar=document.querySelector('.hero-stats-bar');
-  if(bar){var statsObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(!e.isIntersecting)return;animCount(document.getElementById('stat-total'),counts.total);animCount(document.getElementById('stat-thm'),counts.tryhackme);animCount(document.getElementById('stat-htb'),counts.hackthebox);animCount(document.getElementById('stat-docker'),counts.dockerlabs);statsObs.disconnect();});},{threshold:.3});statsObs.observe(bar);}
+  function render(){
+    var q=norm(searchInput.value.trim());
+    var shown=data.filter(function(d){
+      return(filters.platform==='all'||d._platform===filters.platform)
+        &&(filters.section==='all'||d._section===filters.section)
+        &&(filters.diff==='all'||d._diff===filters.diff)
+        &&(!q||d._search.includes(q));
+    });
+    list.innerHTML=shown.map(function(d){
+      var desc=(es()&&d.description_es)||d.description||'';
+      return'<li class="wl-item"><a class="wl-link" href="ver.html?doc='+encodeURIComponent(d.slug||'')+'">'
+        +'<span class="wl-main"><span class="wl-title">'+esc(d.title)+'</span>'+(desc?'<span class="wl-desc">'+esc(desc)+'</span>':'')+'</span>'
+        +'<span class="wl-plat">'+esc(placeLabel(d))+'</span>'
+        +'<span class="wl-diff '+d._diff+'">'+diffLabel(d._diff)+'</span>'
+        +'<span class="wl-date">'+esc(d.date)+'</span>'
+        +'<i class="bi bi-chevron-right wl-arrow" aria-hidden="true"></i></a></li>';
+    }).join('');
+    emptyMsg.style.display=shown.length?'none':'block';
+    emptyText.textContent=failed
+      ?(es()?'No se pudieron cargar los write-ups. Recarga la página.':'Could not load the write-ups. Reload the page.')
+      :(es()?'Ningún write-up coincide. Prueba otro filtro o búsqueda.':'No write-ups match. Try another filter or search.');
+    searchCount.textContent=shown.length+(es()?(shown.length===1?' resultado':' resultados'):(shown.length===1?' result':' results'));
+  }
 
+  function setFilter(kind,value){
+    filters[kind]=value;
+    controls.querySelectorAll('.pill[data-'+kind+']').forEach(function(b){
+      var on=b.dataset[kind]===value;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
+    });
+    if(kind==='platform'){sectionGroup.hidden=value!=='hackthebox';setFilter('section','all');return;}
+    render();
+  }
+
+  controls.addEventListener('click',function(e){
+    var b=e.target.closest('.pill');if(!b)return;
+    ['platform','section','diff'].forEach(function(k){if(b.dataset[k])setFilter(k,b.dataset[k]);});
+  });
+  searchInput.addEventListener('input',render);
+
+  /* Hero stats jump to that platform */
   document.querySelectorAll('.hstat-cell[data-filter-plat]').forEach(function(cell){
-    cell.style.cursor='pointer';
     cell.addEventListener('click',function(){
-      var plat=cell.dataset.filterPlat;clearB();
-      if(plat==='tryhackme')listWrite('tryhackme','TryHackMe');
-      else if(plat==='dockerlabs')listWrite('dockerlabs','DockerLabs');
-      else if(plat==='hackthebox')menuHTB();
-      else menuHome();
-      if(term)term.scrollIntoView({behavior:'smooth',block:'center'});input.focus();
+      setFilter('platform',cell.dataset.filterPlat);
+      window.scrollTo({top:controls.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});
     });
   });
 
-  /* ---- state ---- */
-  var state='home',curKey='',curHeading='',curList=[],curListFull=[],curBack=null,curDoc=null,curDiff='all',booting=true;
-  var hist=[],histIdx=-1;
-
-  function setPrompt(p){psEl.textContent=p;}
-  function promptFor(key){var m={tryhackme:'~/tryhackme','htb-academy':'~/hackthebox/academy','htb-linux':'~/hackthebox/linux','htb-windows':'~/hackthebox/windows','htb-challenge':'~/hackthebox/challenges',dockerlabs:'~/dockerlabs',search:'~/search'};return 'visitor@bhs:'+(m[key]||'~')+'$';}
-
-  function menuHome(){
-    state='home';curList=[];curDoc=null;setPrompt('visitor@bhs:~$');
-    print(es()?'Explorador de write-ups de Buda-sys.':'Buda-sys write-up explorer.','hd');
-    print(es()?'Escribe una plataforma para ver sus write-ups:':'Type a platform to list its write-ups:','muted');
-    print('');
-    printHTML('  <b>tryhackme</b>   <span class="muted">— '+counts.tryhackme+' write-ups</span>','cy');
-    printHTML('  <b>hackthebox</b>  <span class="muted">— '+counts.hackthebox+' write-ups (academy · linux · windows · challenges)</span>','cy');
-    printHTML('  <b>dockerlabs</b>  <span class="muted">— '+counts.dockerlabs+' write-ups</span>','cy');
-    print('');
-    print(es()?'Comandos:  <plataforma> · all · random · buscar <texto> · help · clear':'Commands:  <platform> · all · random · search <text> · help · clear','muted');
-    print(es()?'Tip: usa Tab para autocompletar y ↑/↓ para el historial.':'Tip: use Tab to autocomplete and ↑/↓ for history.','muted');
-  }
-
-  function menuHTB(){
-    state='htb';setPrompt('visitor@bhs:~/hackthebox$');
-    print('Hack The Box','hd');
-    print(es()?'Elige una sección:':'Pick a section:','muted');
-    print('');
-    printHTML('  <b>academy</b>    <span class="muted">— '+groups['htb-academy'].length+(es()?' módulos':' modules')+'</span>','yl');
-    printHTML('  <b>linux</b>      <span class="muted">— '+groups['htb-linux'].length+(es()?' máquinas':' machines')+'</span>','ok');
-    printHTML('  <b>windows</b>    <span class="muted">— '+groups['htb-windows'].length+(es()?' máquinas':' machines')+'</span>','cy');
-    printHTML('  <b>challenges</b> <span class="muted">— '+groups['htb-challenge'].length+(es()?' retos':' challenges')+'</span>','pu');
-    print('');
-    print(es()?'Comandos:  academy · linux · windows · challenges · back · clear':'Commands:  academy · linux · windows · challenges · back · clear','muted');
-  }
-
-  function renderRows(list){
-    var lang=es()?'es':'en';
-    if(!list.length){print(es()?'(sin resultados)':'(no results)','muted');return;}
-    list.forEach(function(doc,i){
-      var ds=diffSlug(doc.difficulty||''),dl=ds?diffLabel(ds,doc.difficulty,lang):'';
-      var el=printHTML('  <span class="cy">'+pad(i+1,2)+')</span> '+esc(doc.title||'Untitled')
-        +(dl?'  <span class="'+diffColorCls(ds)+'">['+esc(dl)+']</span>':'')
-        +(doc.date?'  <span class="muted">· '+esc(doc.date)+'</span>':''),'wt-row');
-      el.addEventListener('click',function(){showPreview(doc);});
-    });
-  }
-
-  function showList(key,heading,list,backFn){
-    state='list';curKey=key;curHeading=heading;curListFull=list.slice();curList=list.slice();curDiff='all';curBack=backFn||menuHome;curDoc=null;
-    setPrompt(promptFor(key));
-    print(heading+'  '+ '('+list.length+')','hd');print('');
-    renderRows(curList);
-    print('');
-    print(es()?'Escribe el número para previsualizar · filtra: easy/medium/hard/insane · back · clear':'Type the number to preview · filter: easy/medium/hard/insane · back · clear','muted');
-  }
-  function listWrite(key,heading){showList(key,heading,groups[key]||[],key.indexOf('htb-')===0?menuHTB:menuHome);}
-
-  function reRenderList(){
-    clearB();
-    setPrompt(promptFor(curKey));
-    var extra=curDiff!=='all'?(' · '+(es()?'filtro: ':'filter: ')+curDiff):'';
-    print(curHeading+'  ('+curList.length+')'+extra,'hd');print('');
-    renderRows(curList);print('');
-    print(es()?'Escribe el número para previsualizar · filtra: easy/medium/hard/insane · all · back':'Type the number to preview · filter: easy/medium/hard/insane · all · back','muted');
-  }
-  function filterDiff(ds){
-    curDiff=ds;
-    curList=(ds==='all')?curListFull.slice():curListFull.filter(function(d){return diffSlug(d.difficulty||'')===ds;});
-    reRenderList();
-  }
-
-  function showPreview(doc){
-    state='preview';curDoc=doc;
-    var lang=es()?'es':'en',ds=diffSlug(doc.difficulty||''),dl=ds?diffLabel(ds,doc.difficulty,lang):(doc.difficulty||'');
-    var descSrc=(es()&&doc.description_es)?doc.description_es:(doc.description||'');
-    clearB();pulse();
-    printHTML('<span class="pu">┌─ '+esc(doc.title||'Untitled')+'</span>','hd');
-    printHTML('│ '+esc(platLabel(doc))+(dl?'  <span class="'+diffColorCls(ds)+'">['+esc(dl)+']</span>':'')+(doc.date?'  <span class="muted">· '+esc(doc.date)+'</span>':''));
-    print('│');
-    print('│ '+(descSrc||(es()?'(sin descripción)':'(no description)')),'cy');
-    printHTML('<span class="pu">└─</span>');
-    print('');
-    printHTML((es()?'Pulsa <b>Enter</b> o escribe <b>open</b> para abrir':'Press <b>Enter</b> or type <b>open</b> to open')+'  <span class="muted">· back · clear</span>','ok');
-  }
-
-  function openDoc(doc){
-    var slug=doc&&doc.slug||'';if(!slug){print('no slug','err');return;}
-    print((es()?'Abriendo ':'Opening ')+(doc.title||slug)+' …','ok');
-    pulse();
-    setTimeout(function(){window.location.href='ver.html?doc='+encodeURIComponent(slug);},360);
-  }
-
-  function doSearch(q){
-    q=(q||'').trim();if(!q){print(es()?'Uso: buscar <texto>':'Usage: search <text>','muted');return;}
-    var ql=q.toLowerCase();
-    var resx=data.filter(function(d){return((d.title||'')+' '+(d.description||'')+' '+(d.description_es||'')+' '+(d.tags||'')).toLowerCase().includes(ql);});
-    showList('search',(es()?'Resultados para "':'Results for "')+q+'"',resx,menuHome);
-  }
-  function listAll(){var all=groups.tryhackme.concat(groups['htb-academy'],groups['htb-linux'],groups['htb-windows'],groups['htb-challenge'],groups.dockerlabs);showList('all',es()?'Todos los write-ups':'All write-ups',all,menuHome);}
-  function openRandom(){var all=data;if(!all.length)return;showPreview(all[Math.floor(Math.random()*all.length)]);}
-
-  function help(){
-    print(es()?'Navegación:':'Navigation:','hd');
-    print(es()?'  tryhackme · hackthebox · dockerlabs  → listan sus write-ups':'  tryhackme · hackthebox · dockerlabs  → list their write-ups','muted');
-    print(es()?'  dentro de hackthebox:  academy · linux · windows · challenges':'  inside hackthebox:  academy · linux · windows · challenges','muted');
-    print(es()?'  en una lista:  número → vista previa,  Enter → abrir':'  in a list:  number → preview,  Enter → open','muted');
-    print(es()?'  filtra una lista:  easy · medium · hard · insane · all':'  filter a list:  easy · medium · hard · insane · all','muted');
-    print(es()?'  all · random · buscar <texto> · back · clear':'  all · random · search <text> · back · clear','muted');
-    print(es()?'  Tab autocompleta · ↑/↓ recorren el historial':'  Tab autocompletes · ↑/↓ cycle history','muted');
-  }
-
-  function redraw(){if(state==='home')menuHome();else if(state==='htb')menuHTB();else if(state==='preview'&&curDoc)showPreview(curDoc);else reRenderList();}
-
-  /* ---- autocomplete ---- */
-  function candidates(){
-    if(state==='home')return['tryhackme','hackthebox','dockerlabs','all','random','buscar ','search ','help','clear'];
-    if(state==='htb')return['academy','linux','windows','challenges','back','clear'];
-    if(state==='list')return['easy','medium','hard','insane','all','open ','back','clear','buscar ','search '];
-    if(state==='preview')return['open','back','clear'];
-    return['help','clear'];
-  }
-  function complete(){
-    var v=input.value,low=v.toLowerCase();
-    var cands=candidates().filter(function(c){return c.toLowerCase().indexOf(low)===0&&c.toLowerCase()!==low;});
-    if(!cands.length)return;
-    if(cands.length===1){input.value=cands[0];return;}
-    var pre=cands[0];
-    for(var i=1;i<cands.length;i++){while(cands[i].toLowerCase().indexOf(pre.toLowerCase())!==0)pre=pre.slice(0,-1);}
-    if(pre.length>v.length)input.value=pre;
-    echo(v);print(cands.map(function(c){return c.trim();}).join('   '),'muted');
-  }
-
-  input.addEventListener('keydown',function(e){
-    if(e.key==='Tab'){e.preventDefault();complete();return;}
-    if(e.key==='ArrowUp'){if(hist.length){histIdx=histIdx<0?hist.length-1:Math.max(0,histIdx-1);input.value=hist[histIdx]||'';e.preventDefault();}return;}
-    if(e.key==='ArrowDown'){if(hist.length){if(histIdx<0)return;histIdx++;if(histIdx>=hist.length){histIdx=-1;input.value='';}else input.value=hist[histIdx];e.preventDefault();}return;}
-    if(e.key!=='Enter')return;
-    var v=input.value;input.value='';
-    if(booting)return;
-    echo(v);
-    var raw=v.trim(),low=raw.toLowerCase();
-    if(raw){hist.push(raw);if(hist.length>60)hist.shift();}
-    histIdx=-1;
-    if(!low&&state!=='preview')return;
-
-    if(low==='clear'){clearB();redraw();return;}
-    if(low==='help'||low==='?'){help();return;}
-    if(low==='home'||low==='roles'||low==='cd'||low==='cd ~'||low==='~'){clearB();menuHome();return;}
-    var sm=raw.match(/^(?:buscar|search|grep)\s+(.+)$/i);
-    if(sm){clearB();doSearch(sm[1]);return;}
-
-    if(state==='preview'){
-      if(low===''||low==='open'||low==='o'||low==='abrir'||low==='enter'){openDoc(curDoc);return;}
-      if(low==='back'||low==='b'){reRenderList();return;}
-      if(/^[0-9]+$/.test(low)){var pi=parseInt(low,10)-1;if(curList[pi])showPreview(curList[pi]);else print(es()?'Número fuera de rango.':'Number out of range.','err');return;}
-      print(es()?'Enter/open para abrir · back para volver.':'Enter/open to open · back to go back.','err');return;
-    }
-    if(state==='home'){
-      if(low==='tryhackme'||low==='thm'||low==='try'){clearB();listWrite('tryhackme','TryHackMe');return;}
-      if(low==='hackthebox'||low==='htb'||low==='hack the box'||low==='hackthe box'){clearB();menuHTB();return;}
-      if(low==='dockerlabs'||low==='docker'||low==='dockerlab'){clearB();listWrite('dockerlabs','DockerLabs');return;}
-      if(low==='all'||low==='ls'){clearB();listAll();return;}
-      if(low==='random'||low==='rand'){clearB();openRandom();return;}
-      print('command not found: '+raw.slice(0,24)+(es()?"   (escribe una plataforma o 'help')":"   (type a platform or 'help')"),'err');return;
-    }
-    if(state==='htb'){
-      if(low==='back'||low==='cd ..'||low==='b'){clearB();menuHome();return;}
-      if(low==='academy'||low==='aca'){clearB();listWrite('htb-academy','Hack The Box · Academy');return;}
-      if(low==='linux'||low==='lin'){clearB();listWrite('htb-linux','Hack The Box · Linux');return;}
-      if(low==='windows'||low==='win'){clearB();listWrite('htb-windows','Hack The Box · Windows');return;}
-      if(low==='challenges'||low==='challenge'||low==='chall'||low==='desafios'||low==='desafíos'||low==='retos'){clearB();listWrite('htb-challenge','Hack The Box · Challenges');return;}
-      print('command not found: '+raw.slice(0,24)+"   (academy / linux / windows / challenges / back)",'err');return;
-    }
-    if(state==='list'){
-      if(low==='back'||low==='cd ..'||low==='b'){clearB();(curBack||menuHome)();return;}
-      if(low==='all'){filterDiff('all');return;}
-      var fds=diffSlug(low);if(fds&&['easy','medium','hard','crazy'].indexOf(fds)>=0){filterDiff(fds);return;}
-      var om=low.match(/^(?:open|o)\s+([0-9]+)$/);
-      if(/^[0-9]+$/.test(low)||om){var idx=parseInt(om?om[1]:low,10)-1;if(curList[idx])showPreview(curList[idx]);else print(es()?'Número fuera de rango.':'Number out of range.','err');return;}
-      var hit=curList.filter(function(d){return(d.slug||'').toLowerCase()===low||(d.title||'').toLowerCase()===low;})[0];
-      if(hit){showPreview(hit);return;}
-      print(es()?'Escribe el número del write-up, o back.':'Type the write-up number, or back.','err');return;
-    }
-  });
-
-  if(term)term.addEventListener('click',function(){input.focus();});
-  document.addEventListener('bhs:langchange',function(){clearB();redraw();});
-
-  /* boot animation */
-  (async function boot(){
-    var L=es()?[
-      ['muted','$ init writeup-explorer'],
-      ['muted','cargando índice… '+counts.total+' write-ups'],
-      ['muted','tryhackme ✓   hackthebox ✓   dockerlabs ✓'],
-      ['ok','listo.']
-    ]:[
-      ['muted','$ init writeup-explorer'],
-      ['muted','loading index… '+counts.total+' write-ups'],
-      ['muted','tryhackme ✓   hackthebox ✓   dockerlabs ✓'],
-      ['ok','ready.']
-    ];
-    for(var i=0;i<L.length;i++){print(L[i][1],L[i][0]);await delay(230);}
-    await delay(260);clearB();booting=false;menuHome();input.focus();
-  })();
+  document.addEventListener('bhs:langchange',render);
+  render();
 });
 </script>
 <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="krav0" data-description="Apoya a Buda Hack Security" data-message="Gracias por el apoyo ☕" data-color="#ffe600" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
