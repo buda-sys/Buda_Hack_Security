@@ -231,7 +231,7 @@ La aplicación revela los privilegios disponibles. Solo obtenemos el privilegio 
 Como podemos leer archivos y ya sabemos que se trata de un servidor nginx, intentamos leer su archivo de configuración:
 
 ```sql
-admin') union select 1, 2, LOAD_FILE("/etc/ginx/nginx.conf"), 4-- -
+admin') union select 1, 2, LOAD_FILE("/etc/nginx/nginx.conf"), 4-- -
 ```
 
 ---

@@ -231,7 +231,7 @@ The application reveals the available privileges. We only obtain the **FILE** pr
 Since we can read files and we already know this is an nginx server, we attempt to read its configuration file:
 
 ```sql
-admin') union select 1, 2, LOAD_FILE("/etc/ginx/nginx.conf"), 4-- -
+admin') union select 1, 2, LOAD_FILE("/etc/nginx/nginx.conf"), 4-- -
 ```
 
 ---
