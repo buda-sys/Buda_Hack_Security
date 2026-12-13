@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The game cannot talk to any server: connect-src 'none' makes the browser enforce it. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>BUDA-SYS Cyberspace — Buda Hack Security</title>
+  <meta name="description" content="Can you enter the BUDA-SYS cyberspace without being detected? A simulated hacking game that runs entirely in your browser.">
+  <link rel="icon" href="assets/img/favicon_ico/favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Saira:wdth,wght@50..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/cyberspace.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="hud">
+    <a class="brand" href="index.html">Buda<b>Hack</b></a>
+    <div class="chapter"><b id="ch-num"></b><span id="ch-name"></span></div>
+    <div class="trace" id="trace" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span data-t="trace"></span><div class="cells" id="cells" aria-hidden="true"></div><b id="trace-num">0</b>
+    </div>
+    <div class="pts"><span data-t="score"></span><b id="pts">1000</b></div>
+    <div class="hud-actions">
+      <button type="button" id="snd"></button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+      <a href="index.html" data-t="leave"></a>
+    </div>
+  </header>
+
+  <div class="tabs" role="group">
+    <button type="button" data-tab="term">Terminal</button>
+    <button type="button" data-tab="web" data-t="browser"></button>
+    <button type="button" data-tab="net" data-t="network"></button>
+  </div>
+
+  <main class="desk" id="desk" data-tab="term">
+    <section class="win term" id="term">
+      <header><h2>Terminal</h2><span id="where"></span><button type="button" class="max" data-max="term"></button></header>
+      <div class="out" id="out" role="log" aria-live="polite" tabindex="0"></div>
+      <form class="line" id="line" autocomplete="off">
+        <label for="cmd" id="ps"></label>
+        <input id="cmd" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+      </form>
+    </section>
+
+    <div class="split" id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-valuemin="28" aria-valuemax="72" aria-valuenow="50"></div>
+
+    <section class="win web" id="web">
+      <header><h2 data-t="browser"></h2><button type="button" class="max" data-max="web"></button></header>
+      <div class="browser" id="browser"></div>
+    </section>
+
+    <section class="net" id="net">
+      <div class="watch" id="watch"><canvas id="mara" aria-hidden="true"></canvas><div><b>Kristal</b><span id="mara-state"></span></div></div>
+      <div class="nodes" id="nodes"></div>
+      <div class="mission"><h2 data-t="objective"></h2><p id="obj"></p><p class="keys" data-t="keys"></p></div>
+    </section>
+  </main>
+
+  <div class="hunt" id="hunt" role="alert" hidden><b id="hunt-time"></b><p id="hunt-text"></p></div>
+  <div class="detect" id="detect" aria-hidden="true">
+    <div class="d-band"><canvas id="d-face"></canvas><div class="d-text"><span id="d-tag"></span><b id="d-head"></b><strong id="d-num"></strong><p id="d-say"></p></div></div>
+  </div>
+  <div class="card" id="card" aria-hidden="true"><span></span><b></b></div>
+
+  <dialog class="gate" id="gate" aria-labelledby="gate-title">
+    <h1 id="gate-title" data-t="title"></h1>
+    <p data-t="pitch"></p>
+    <p class="best" id="best"></p>
+    <div class="acts">
+      <button type="button" class="go" id="go-sound" data-t="goSound"></button>
+      <button type="button" id="go-quiet" data-t="goQuiet"></button>
+    </div>
+    <p class="fine" data-t="fiction"></p>
+  </dialog>
+
+  <dialog class="end" id="end" aria-labelledby="end-title">
+    <div class="e-top"><canvas id="e-face" aria-hidden="true"></canvas><p class="mara" id="e-mara"></p></div>
+    <h1 id="end-title" data-t="endTitle"></h1>
+    <p data-t="endText"></p>
+    <div class="end-score">
+      <div><b id="e-rank"></b><span data-t="rank"></span></div>
+      <div><b id="e-score"></b><span data-t="score"></span></div>
+      <div><b id="e-time"></b><span data-t="time"></span></div>
+      <div><b id="e-burns"></b><span data-t="burns"></span></div>
+      <div><b id="e-hints"></b><span data-t="hints"></span></div>
+    </div>
+    <p class="end-flag" id="e-flag"></p>
+    <h2 data-t="records"></h2>
+    <form class="sign" id="sign"><label for="ini" data-t="initials"></label><input id="ini" maxlength="3" autocomplete="off" spellcheck="false" required pattern="[A-Za-z0-9]{1,3}"><button data-t="saveIt"></button></form>
+    <ol class="top" id="top"></ol>
+    <h2 data-t="seen"></h2>
+    <ol class="end-seen" id="e-seen"></ol>
+    <p id="e-left"></p>
+    <h2 data-t="report"></h2>
+    <ul class="end-report" id="e-report"></ul>
+    <div class="acts">
+      <button type="button" class="go" id="again" data-t="again"></button>
+      <a href="index.html" data-t="home"></a>
+    </div>
+  </dialog>
+
+  <noscript>This game needs JavaScript.</noscript>
+  <script src="assets/js/cyberspace/sim.js"></script>
+  <script src="assets/js/cyberspace/fx.js"></script>
+  <script src="assets/js/cyberspace/browser.js"></script>
+  <script src="assets/js/cyberspace/ui.js"></script>
+</body>
+</html>
