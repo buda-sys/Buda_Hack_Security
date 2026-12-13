@@ -9,7 +9,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var TXT = {
     en: {
-      trace: 'Trace', leave: 'Leave', browser: 'Browser', network: 'Network', objective: 'Objective', cmd: 'Command', max: 'Expand window', split: 'Resize windows',
+      trace: 'Trace', leaveAll: 'Exit cyberspace', browser: 'Browser', network: 'Network', objective: 'Objective', cmd: 'Command', max: 'Expand window', split: 'Resize windows',
       snd: { all: 'Music', sfx: 'Effects', off: 'Muted' }, detection: 'Detection at', records: 'Best intruders', initials: 'Your initials', saveIt: 'Save', best: 'Record', watch: ['Calm', 'On alert', 'Hunting you'],
       alert: { tag: ['Movement detected', 'Intrusion', 'Intruder inside', 'One step from the end', 'Hunt over'], say: [['What was that?', 'Something moved.'], ['I HEARD YOU.', 'WHO IS THERE?'], ['I KNOW YOU ARE IN HERE.', 'DO NOT MOVE.'], ['I SEE YOU.', 'ONE MORE STEP AND IT IS OVER.'], ['GOT YOU.']] },
       keys: 'Tab completes. ↑ ↓ repeat. Type help, man <tool> or hint.',
@@ -29,7 +29,7 @@
       again: 'Play again', home: 'Back to the site', left: 'Evidence you left behind: ', clean: 'You left no evidence on any host.'
     },
     es: {
-      trace: 'Rastreo', leave: 'Salir', browser: 'Navegador', network: 'Red', objective: 'Objetivo', cmd: 'Comando', max: 'Ampliar ventana', split: 'Cambiar el tamaño de las ventanas',
+      trace: 'Rastreo', leaveAll: 'Salir del ciberespacio', browser: 'Navegador', network: 'Red', objective: 'Objetivo', cmd: 'Comando', max: 'Ampliar ventana', split: 'Cambiar el tamaño de las ventanas',
       snd: { all: 'Música', sfx: 'Efectos', off: 'Silencio' }, detection: 'Detección al', records: 'Mejores intrusos', initials: 'Tus iniciales', saveIt: 'Guardar', best: 'Récord', watch: ['Tranquila', 'En alerta', 'Cazándote'],
       alert: { tag: ['Movimiento detectado', 'Intrusión', 'Intruso dentro', 'Estás a un paso', 'Fin de la caza'], say: [['¿Qué fue eso?', 'Algo se movió.'], ['TE HE OÍDO.', '¿QUIÉN ANDA AHÍ?'], ['SÉ QUE ESTÁS AQUÍ DENTRO.', 'NO TE MUEVAS.'], ['TE VEO.', 'UN PASO MÁS Y SE ACABÓ.'], ['TE TENGO.']] },
       keys: 'Tab completa. ↑ ↓ repiten. Escribe help, man <herramienta> o hint.',
