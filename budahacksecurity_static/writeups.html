@@ -96,7 +96,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .hero-blob-2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,230,0,.08),transparent 70%);bottom:-80px;right:-60px;animation:float-glow 10s ease-in-out infinite reverse;}
 #hero-matrix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;}
 .hero-content{position:relative;z-index:2;display:flex;align-items:center;gap:28px;min-height:132px;}
-.hero-art{width:132px;height:132px;flex-shrink:0;border-radius:var(--r-lg);border:1px solid var(--ac);box-shadow:0 0 28px var(--ac-soft);object-fit:cover;view-transition-name:level-art;}
+.hero-art{width:auto;height:132px;flex-shrink:0;border-radius:var(--r-lg);border:1px solid var(--ac);box-shadow:0 0 28px var(--ac-soft);object-fit:cover;view-transition-name:level-art;}
 .hero-art[hidden]{display:none;}
 .hero-title{font-family:var(--grotesk);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--text-hi);line-height:1.1;letter-spacing:-1px;margin:0 0 10px;}
 .hero-title:focus{outline:none;}
@@ -158,9 +158,11 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .wu-card:active{transform:scale(.98);}
 .wu-card::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle 260px at var(--mx) var(--my),rgba(255,255,255,.13),transparent 70%);}
 .wu-card:hover::after{opacity:1;}
-.wu-thumb{position:relative;overflow:hidden;aspect-ratio:5/4;background:#02040a;}
-.wu-thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease;}
-.wu-card:hover .wu-thumb img{transform:scale(1.06);}
+/* Pictures are never cropped: the frame takes the ratio of the tallest one in
+   the grid (--ratio, set on load) and a blurred copy fills any space left */
+.wu-thumb{position:relative;overflow:hidden;aspect-ratio:var(--ratio,5/4);background:#02040a;}
+.wu-thumb::before{content:'';position:absolute;inset:-24px;background:var(--img,none) center/cover;filter:blur(16px) brightness(.5);}
+.wu-thumb img{position:relative;width:100%;height:100%;display:block;object-fit:contain;transition:opacity .3s,filter .3s;}
 .wu-info{display:flex;flex-direction:column;gap:8px;flex:1;padding:20px;border-top:1px solid var(--border);}
 .wu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .wu-name{font-family:var(--grotesk);font-size:20px;font-weight:700;line-height:1.25;color:var(--text-hi);}
@@ -171,7 +173,6 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
 .wu-card:hover .wu-go i{transform:translateX(5px);}
 
 /* Write-up cards: section art as backdrop, title on top */
-.wu-doc .wu-thumb{aspect-ratio:16/10;}
 .wu-doc .wu-thumb img{opacity:.55;filter:blur(1.5px);}
 .wu-doc:hover .wu-thumb img{opacity:.8;filter:none;}
 .wu-thumb .wu-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-family:var(--grotesk);font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.2;color:#fff;text-shadow:0 2px 14px #000,0 0 5px #000;text-wrap:balance;overflow-wrap:anywhere;background:radial-gradient(ellipse at center,rgba(2,4,10,.62),rgba(2,4,10,.18));}
@@ -225,7 +226,7 @@ body{background:var(--bg-base);color:var(--text-body);font-family:var(--sans);fo
   .hero-content.is-root{padding:12px 0;}
   .is-root .hero-art{display:none;}
   .cta{flex:1 1 100%;justify-content:center;}
-  .hero-art{width:76px;height:76px;align-self:flex-start;border-radius:var(--r-md);}
+  .hero-art{width:auto;height:76px;align-self:flex-start;border-radius:var(--r-md);}
 }
 @media(prefers-reduced-motion:reduce){
   .wu-cards>li,.hero-blob,.is-root .hero-art,.wu-card .wu-ring{animation:none!important;}
@@ -402,26 +403,26 @@ window.addEventListener('scroll',function(){var t=document.documentElement.scrol
    Levels live in the URL hash (#hackthebox/labs/linux), so Back, reload and
    shared links work. Add a level by adding a node to TREE. */
 document.addEventListener('DOMContentLoaded',async function(){
-  var ART='assets/img/autothumbs/'; /* section pictures: <art>.png, 5:4 */
+  var ART='assets/img/autothumbs/'; /* section pictures: any format and ratio */
   var TREE={
     name:'Write-ups',
     text:{en:'Vulnerable machines solved step by step, from the first scan to root. Pick a platform and get in.',es:'Máquinas vulnerables resueltas paso a paso, del primer escaneo a root. Elige una plataforma y entra.'},
     kids:{
-      dockerlabs:{name:'DockerLabs',art:'dockerlabs',ac:'cyan',
+      dockerlabs:{name:'DockerLabs',art:'dockerlabs.png',ac:'cyan',
         text:{en:'Vulnerable machines that run on your own computer with Docker.',es:'Máquinas vulnerables que corren en tu propio equipo con Docker.'}},
-      tryhackme:{name:'TryHackMe',art:'tryhackme',ac:'red',
+      tryhackme:{name:'TryHackMe',art:'tryhackme.png',ac:'red',
         text:{en:'Guided rooms and machines, from first steps to insane.',es:'Salas y máquinas guiadas, desde lo básico hasta lo extremo.'}},
-      hackthebox:{name:'Hack The Box',art:'htb',ac:'yellow',
+      hackthebox:{name:'Hack The Box',art:'htb.png',ac:'yellow',
         text:{en:'Academy modules and labs.',es:'Módulos de Academy y laboratorios.'},
         kids:{
-          academy:{name:'Academy',art:'academy',ac:'purple',
+          academy:{name:'Academy',art:'academy.png',ac:'purple',
             text:{en:'Skill assessments from the Academy modules.',es:'Skill assessments de los módulos de Academy.'}},
-          labs:{name:'Labs',art:'labs',ac:'cyan',
+          labs:{name:'Labs',art:'labs.webp',ac:'cyan',
             text:{en:'Linux and Windows machines, plus challenges.',es:'Máquinas Linux y Windows, y challenges.'},
             kids:{
-              linux:{name:'Linux',art:'linux',ac:'yellow',text:{en:'Linux machines, from enumeration to root.',es:'Máquinas Linux, de la enumeración a root.'}},
-              windows:{name:'Windows',art:'windows',ac:'cyan',text:{en:'Windows and Active Directory machines.',es:'Máquinas Windows y Active Directory.'}},
-              challenges:{name:'Challenges',art:'challenges',ac:'red',text:{en:'Standalone challenges and Sherlocks.',es:'Retos sueltos y Sherlocks.'}}
+              linux:{name:'Linux',art:'linux.png',ac:'yellow',text:{en:'Linux machines, from enumeration to root.',es:'Máquinas Linux, de la enumeración a root.'}},
+              windows:{name:'Windows',art:'windows.png',ac:'cyan',text:{en:'Windows and Active Directory machines.',es:'Máquinas Windows y Active Directory.'}},
+              challenges:{name:'Challenges',art:'challenges.png',ac:'red',text:{en:'Standalone challenges and Sherlocks.',es:'Retos sueltos y Sherlocks.'}}
             }}
         }}
     }
@@ -494,7 +495,7 @@ document.addEventListener('DOMContentLoaded',async function(){
   function folderCard(node,path,i){
     var n=count(path);
     return'<li style="--i:'+i+'"><a class="wu-card ac-'+node.ac+'" href="#'+path+'">'
-      +'<span class="wu-thumb"><img src="'+ART+node.art+'.png" alt="" width="1402" height="1122"></span>'
+      +'<span class="wu-thumb"><img src="'+ART+node.art+'" alt="" width="1402" height="1122"></span>'
       +'<span class="wu-info"><span class="wu-row"><span class="wu-name">'+node.name+'</span>'
       +(failed?'':'<span class="wu-num">'+n+' write-up'+(n===1?'':'s')+'</span>')+'</span>'
       +'<span class="wu-text">'+tr(node.text)+'</span>'+mix(path)
@@ -506,7 +507,7 @@ document.addEventListener('DOMContentLoaded',async function(){
     var own=d.thumb&&d.thumb.indexOf('/autothumbs/')<0?d.thumb:'',name=esc(shortTitle(d.title));
     var href=docHref(d);
     return'<li style="--i:'+Math.min(i,9)+'"><a class="wu-card wu-doc'+(own?' wu-own':'')+' ac-'+node.ac+'" href="'+esc(href)+'">'
-      +'<span class="wu-thumb"><img src="'+(own?esc(own):ART+node.art+'.png')+'" alt="" loading="lazy">'+(own?'':'<span class="wu-title">'+name+'</span>')+'</span>'
+      +'<span class="wu-thumb"><img src="'+(own?esc(own):ART+node.art)+'" alt="" loading="lazy">'+(own?'':'<span class="wu-title">'+name+'</span>')+'</span>'
       +'<span class="wu-info">'+(own?'<span class="wu-name">'+name+'</span>':'')+'<span class="wu-row">'+(ds?'<span class="wu-diff '+ds+'">'+diffLabel(ds)+'</span>':'<span></span>')
       +'<span class="wu-date">'+esc(d.date)+'</span></span>'
       +'<span class="wu-text">'+esc(desc)+'</span>'
@@ -516,7 +517,7 @@ document.addEventListener('DOMContentLoaded',async function(){
   function render(){
     var chain=resolve(),here=chain[chain.length-1],node=here.node,isRoot=chain.length===1;
     head.className='hero-content'+(isRoot?' is-root':' ac-'+node.ac);
-    art.src=isRoot?'assets/img/writeups/home.webp':ART+node.art+'.png';
+    art.src=isRoot?'assets/img/writeups/home.webp':ART+node.art;
     if(isRoot)title.innerHTML='CTF <span class="hl-cyan">Write-ups</span><br>'+(es()?'y <span class="hl-green">Soluciones</span>':'&amp; <span class="hl-green">Solutions</span>');
     else title.textContent=node.name;
     cta.hidden=!isRoot||!data.length;
@@ -567,6 +568,12 @@ document.addEventListener('DOMContentLoaded',async function(){
     if(from){art.style.viewTransitionName='none';from.querySelector('img').style.viewTransitionName='level-art';}
     document.startViewTransition(function(){art.style.viewTransitionName='';swap();});
   }
+  /* Fit the frames to the pictures so none is cropped ('load' does not bubble) */
+  cards.addEventListener('load',function(e){
+    var ratios=Array.from(cards.querySelectorAll('img')).filter(function(i){return i.naturalWidth;}).map(function(i){return i.naturalWidth/i.naturalHeight;});
+    if(ratios.length)cards.style.setProperty('--ratio',Math.min.apply(null,ratios).toFixed(4));
+    e.target.parentElement.style.setProperty('--img','url('+JSON.stringify(e.target.src)+')');
+  },true);
   search.addEventListener('input',function(){
     if(!search.value)activeDiff='all';
     cards.classList.add('still'); /* no entrance animation on every key */
