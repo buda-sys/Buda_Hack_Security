@@ -17,6 +17,7 @@
   </script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&text=Z!%3F&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/img/favicon_ico/favicon.ico">
   <link rel="stylesheet" href="assets/css/updates.css">
@@ -371,18 +372,18 @@
      HERO — GAME ENTRANCE
   ════════════════════════════════════════ */
   .terminal-body { max-height: 440px; overflow-y: auto; }
-  /* Entrance to the game: a live window onto the city (drawn by cyberspace/fx.js) */
+  /* Entrance to the game: a live window onto the sentinel (drawn by cyberspace/comic.js) */
   .hero-terminal .gate-scene { display: none; }
-  .hero-terminal.gate { background: #03060c; border-color: rgba(134,205,212,.28); transition: border-color .6s, box-shadow .6s; }
+  .hero-terminal.gate { background: #05030d; border-color: rgba(168,85,247,.45); transition: border-color .6s, box-shadow .6s; }
   .hero-terminal.gate .gate-scene { display: block; position: absolute; inset: 0 0 44px; width: 100%; height: calc(100% - 44px); }
   .hero-terminal.gate .terminal-bar { position: relative; background: transparent; border-color: transparent; }
-  .hero-terminal.gate .t-title { color: #b4c2c8; }
-  .hero-terminal.gate .terminal-body { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; height: 430px; max-height: none; padding: 20px 24px 24px; background: linear-gradient(transparent 38%, rgba(3,6,12,.78) 78%); font-family: var(--grotesk); line-height: 1.5; }
-  .hero-terminal.gate .term-inputline { position: relative; background: #03060c; border-color: rgba(134,205,212,.16); }
+  .hero-terminal.gate .t-title { color: #cdc6e2; }
+  .hero-terminal.gate .terminal-body { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; height: 430px; max-height: none; padding: 20px 24px 24px; background: linear-gradient(transparent 38%, rgba(5,3,13,.82) 78%); font-family: var(--grotesk); line-height: 1.5; }
+  .hero-terminal.gate .term-inputline { position: relative; background: #05030d; border-color: rgba(168,85,247,.3); }
   .hero-terminal .gate-q { margin: 0; max-width: 17ch; color: #f0f3ee; font: 500 clamp(22px, 2vw, 28px)/1.16 var(--grotesk); letter-spacing: -.01em; text-wrap: balance; }
-  .hero-terminal .gate-d { margin: 0; max-width: 40ch; color: #c3d0d4; font-size: 14px; }
+  .hero-terminal .gate-d { margin: 0; max-width: 40ch; color: #cdc6e2; font-size: 14px; }
   .hero-terminal .gate-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
-  .hero-terminal .gate-go { padding: 9px 18px; border: 1px solid #ffe600; border-radius: 4px; background: #ffe600; color: #03060c; font: 600 14px/1.4 var(--grotesk); text-decoration: none; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+  .hero-terminal .gate-go { padding: 9px 18px; border: 1px solid #ffe600; border-radius: 4px; background: #ffe600; color: #05030d; font: 600 14px/1.4 var(--grotesk); text-decoration: none; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
   .hero-terminal .gate-go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .hero-terminal .gate-best { color: #ffe600; font-size: 13px; }
   .hero-terminal.gate.seen { border-color: #f02a1e; box-shadow: 0 0 70px rgba(240,42,30,.35); }
@@ -1329,6 +1330,7 @@ window.I18N_ES = {
 <script src="assets/js/i18n.js"></script>
 
 <script src="assets/js/cyberspace/fx.js" defer></script>
+<script src="assets/js/cyberspace/comic.js" defer></script>
 <script>
 
 /* ════════════════════════════════════════
@@ -1797,7 +1799,7 @@ window.I18N_ES = {
     add(body,'p','gate-d',es()?'De Linux a Windows en siete fases. Comandos reales, red simulada. Kristal está de guardia.':'From Linux to Windows in seven stages. Real commands, simulated network. Kristal is on duty.');
     var acts=add(body,'div','gate-acts'), a=add(acts,'a','gate-go',stage?(es()?'Continuar en la fase ':'Continue at stage ')+(stage+1):(es()?'Entrar al ciberespacio':'Enter the cyberspace')); a.href='cyberspace.html';
     if(best&&best.n) add(body,'span','gate-best',(es()?'Récord: ':'Record: ')+best.n+' '+best.s);
-    /* the eye notices whoever reaches for the door */
+    /* the sentinel notices whoever reaches for the door */
     function seen(v){ term.classList.toggle('seen',v); if(gate.scene) gate.scene.heat(v?95:0); }
     ['pointerenter','focus'].forEach(function(n){ a.addEventListener(n,function(){ seen(true); }); }); ['pointerleave','blur'].forEach(function(n){ a.addEventListener(n,function(){ seen(false); }); });
     seen(false); gate.stage=stage; if(gate.scene){ gate.scene.stage(stage); }

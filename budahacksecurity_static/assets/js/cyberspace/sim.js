@@ -292,10 +292,10 @@
     function T(en, es) { return getLang() === 'es' ? es : en; }
     function say(t, c) { out.push({ t: t, c: c || '' }); }
     function koan(t) { say('KOAN> ' + t, 'koan'); }
-    function heat(n, why) {
+    function heat(n, why, id) { /* id: which scene the alert shows (detections.js) */
       if (S.f.done) return;
       S.heat = Math.min(100, S.heat + n);
-      S.log.push({ n: n, why: why, stage: S.stage, at: Date.now() });
+      S.log.push({ n: n, id: id, why: why, stage: S.stage, at: Date.now() });
       say('[' + T('trace', 'rastreo') + ' +' + n + '] ' + why, 'heat');
       var was = S.heat - n;
       [25, 50, 75].forEach(function (lim, i) { if (was < lim && S.heat >= lim && S.heat < 100) say('KRISTAL@lotus-eye> ' + L(MARA[i]), 'mara'); });
@@ -365,7 +365,7 @@
       if (!can(c, p, 4)) return { e: base(p) + ': ' + DENIED() };
       if (!n && !isDir(c, p)) return { e: base(p) + ': ' + NOFILE() };
       if (!n || n.d) return { e: base(p) + ': ' + T('Is a directory', 'Es un directorio') };
-      if (n.canary) heat(40, T('canary file touched: ', 'archivo cebo tocado: ') + base(p));
+      if (n.canary) heat(40, T('canary file touched: ', 'archivo cebo tocado: ') + base(p), 'canary');
       return { o: String(L(n.c)), n: n, p: p };
     }
     function write(c, p, text, append) {
@@ -460,7 +460,7 @@
       var fn = own(win ? WIN : c.host === 'void' ? VOID : NIX, low) || own(META, low) || (!win && own(COMMON, low));
       if (fn) return fn(c, a.slice(1), stdin);
       if (!win && n.indexOf('/') > -1) return execFile(c, a);
-      if (win && /mimikatz|rubeus|sharphound|seatbelt|winpeas|procdump/i.test(n)) { heat(45, T('LOTUS-EYE: known offensive tool', 'LOTUS-EYE: herramienta ofensiva conocida')); return { e: T('Operation blocked: potentially unwanted software.', 'Operación bloqueada: software potencialmente no deseado.') }; }
+      if (win && /mimikatz|rubeus|sharphound|seatbelt|winpeas|procdump/i.test(n)) { heat(45, T('LOTUS-EYE: known offensive tool', 'LOTUS-EYE: herramienta ofensiva conocida'), 'tool'); return { e: T('Operation blocked: potentially unwanted software.', 'Operación bloqueada: software potencialmente no deseado.') }; }
       return { e: n + ': ' + T('command not found', 'orden no encontrada') };
     }
     function execFile(c, a) {
@@ -468,7 +468,7 @@
       if (!n || n.d) return { e: a[0] + ': ' + NOFILE() };
       if (!can(c, p, 1)) return { e: a[0] + ': ' + DENIED() };
       if (n.c === ELF_BASH) return bash(c, a.slice(1), p);
-      if (n.c === ELF_TRAP) { heat(30, T('honey-binary executed: lotus-diag', 'binario trampa ejecutado: lotus-diag')); return { o: 'lotus-diag: thank you for your curiosity' }; }
+      if (n.c === ELF_TRAP) { heat(30, T('honey-binary executed: lotus-diag', 'binario trampa ejecutado: lotus-diag'), 'trap'); return { o: 'lotus-diag: thank you for your curiosity' }; }
       return script(c, p);
     }
     var depth = 0;
@@ -502,7 +502,7 @@
     function spoolJunk() { return kids({ host: 'edge' }, SPOOL).filter(function (k) { return !/^probe-\d+\.dat$/.test(k); }); }
     function cron() {
       var files = kids({ host: 'edge' }, SPOOL), pre = '--checkpoint-action=exec=', act = files.filter(function (f) { return f.indexOf(pre) === 0; })[0];
-      if (S.f.rotated && spoolJunk().length) heat(12, T('integrity sweep: unknown files in spool', 'barrido de integridad: archivos extraños en el spool'));
+      if (S.f.rotated && spoolJunk().length) heat(12, T('integrity sweep: unknown files in spool', 'barrido de integridad: archivos extraños en el spool'), 'sweep');
       S.f.rotated = spoolJunk().length ? 1 : 0;
       if (act && files.some(function (f) { return /^--checkpoint(=\d+)?$/.test(f); })) run({ host: 'edge', user: 'root', cwd: SPOOL }, act.slice(pre.length));
     }
@@ -510,10 +510,10 @@
       var v = S.v, p = LOTUS + '\\' + v.dll, n = own(S.fs.fs01, p);
       if (!n || S.f.system || !n.imp) return;
       var im = n.imp, log = S.fs.fs01[LOTUS + '\\updater.log'];
-      function fail(h, why, l) { heat(h, 'LOTUS-EYE: ' + why); log.c += l + '\n'; delete S.fs.fs01[p]; }
-      if (im.export !== v.exp) return fail(12, T('updater crashed', 'el updater se cerró'), v.dll + '!' + v.exp + ': entry point not found');
-      if (im.channel !== 'smb') return fail(20, T('outbound traffic from fs01', 'tráfico saliente desde fs01'), 'EGRESS-DENY ' + im.channel);
-      if (im.pipe !== v.pipe) return fail(20, T('pipe outside baseline: ', 'pipe fuera de la línea base: ') + im.pipe, 'pipe alert: ' + im.pipe);
+      function fail(h, why, l, id) { heat(h, 'LOTUS-EYE: ' + why, id || 'beat'); log.c += l + '\n'; delete S.fs.fs01[p]; }
+      if (im.export !== v.exp) return fail(12, T('updater crashed', 'el updater se cerró'), v.dll + '!' + v.exp + ': entry point not found', 'crash');
+      if (im.channel !== 'smb') return fail(20, T('outbound traffic from fs01', 'tráfico saliente desde fs01'), 'EGRESS-DENY ' + im.channel, 'out');
+      if (im.pipe !== v.pipe) return fail(20, T('pipe outside baseline: ', 'pipe fuera de la línea base: ') + im.pipe, 'pipe alert: ' + im.pipe, 'pipe');
       if (!(im.sleep >= v.minSleep)) return fail(22, T('beaconing: interval too short', 'beaconing: intervalo demasiado corto'), 'beacon alert: interval');
       if (!(im.jitter >= v.minJitter)) return fail(22, T('beaconing: too regular', 'beaconing: demasiado regular'), 'beacon alert: jitter');
       S.f.system = 1;
@@ -685,8 +685,8 @@
       ps: function () { return { o: 'root       1  init\nroot     412  cron -f\nroot     530  lotus-agent --policy /opt/lotus/policy.yml\ntelemet+ 611  python3 ' + TELE + '/app.py' }; },
       env: function (c) { return { o: 'USER=' + c.user + '\nHOME=' + home(c) + (c.user === 'telemetry' ? '\nJWT_SECRET=' + S.v.secret : '') }; },
       crontab: function () { return { e: T('no crontab for this user', 'no hay crontab para este usuario') }; },
-      sudo: function (c) { if (c.user === 'root') return {}; heat(4, T('sudo denied and reported', 'sudo denegado y notificado')); return { e: c.user + T(' is not in the sudoers file.', ' no está en el archivo sudoers.') }; },
-      su: function () { heat(3, T('failed su', 'su fallido')); return { e: T('su: Authentication failure', 'su: Fallo de autenticación') }; },
+      sudo: function (c) { if (c.user === 'root') return {}; heat(4, T('sudo denied and reported', 'sudo denegado y notificado'), 'sudo'); return { e: c.user + T(' is not in the sudoers file.', ' no está en el archivo sudoers.') }; },
+      su: function () { heat(3, T('failed su', 'su fallido'), 'su'); return { e: T('su: Authentication failure', 'su: Fallo de autenticación') }; },
       'lotus-diag': function (c) { return execFile(c, ['/usr/local/bin/lotus-diag']); },
       curl: function () { return { e: T('curl: use it from your own machine (bg)', 'curl: úsalo desde tu máquina (bg)') }; },
       nc: function (c, a) { var r = rest(a, ['-e', '-c']); if (r.length < 2) return usage('nc'); return callback(c, r[0], parseInt(r[1], 10), a.indexOf('-e') > -1 || a.indexOf('-c') > -1); },
@@ -696,7 +696,7 @@
     function callback(c, host, port, shell) {
       var timeout = { e: 'nc: ' + T('connection timed out', 'tiempo de conexión agotado') };
       if (host !== ME) return timeout;
-      if (port !== 443) { heat(8, 'EGRESS-DENY tcp/' + port); return timeout; }
+      if (port !== 443) { heat(8, 'EGRESS-DENY tcp/' + port, 'egress'); return timeout; }
       if (S.f.listen !== 443) return { e: 'nc: ' + T('connection refused', 'conexión rechazada') };
       if (!shell) return {};
       S.f.listen = 0; say('[+] ' + T('connection from ', 'conexión desde ') + EDGE, 'ok');
@@ -745,8 +745,8 @@
       if (path === '/api/v1/status') return res('200 OK', '{"ok":true,"user":"telemetry","root":"' + TELE + '/reports/"}');
       if (path === '/api/v1/report') {
         if (!q.file) return res('400 Bad Request', '{"error":"file"}');
-        if (q.file[0] === '/') { heat(5, T('absolute path in report', 'ruta absoluta en report')); return res('400 Bad Request', '{"error":"bad path"}'); }
-        var f = q.file.replace(/\.\.\//g, ''); if (q.file !== f && f.indexOf('../') < 0) heat(6, T('WAF: traversal pattern', 'WAF: patrón de traversal'));
+        if (q.file[0] === '/') { heat(5, T('absolute path in report', 'ruta absoluta en report'), 'path'); return res('400 Bad Request', '{"error":"bad path"}'); }
+        var f = q.file.replace(/\.\.\//g, ''); if (q.file !== f && f.indexOf('../') < 0) heat(6, T('WAF: traversal pattern', 'WAF: patrón de traversal'), 'wall');
         var c = { host: 'edge', user: 'telemetry', cwd: TELE + '/reports' }, p = norm(c, f);
         if (p === '/proc/self/cmdline') return res('200 OK', 'python3 ' + TELE + '/app.py');
         if (p === '/proc/self/environ') return res('200 OK', 'USER=telemetry HOME=' + TELE + ' JWT_SECRET=' + v.secret);
@@ -755,12 +755,12 @@
       if (path === '/api/v1/diag') {
         var au = (hdrs.authorization || '').replace(/^Bearer\s+/i, '').trim().split('.'), cl;
         if (au.length !== 3) return res('401 Unauthorized', '{"error":"token required"}');
-        if (b64u(hmac(v.secret, au[0] + '.' + au[1])) !== au[2]) { heat(7, T('invalid token signature', 'firma de token no válida')); return res('401 Unauthorized', '{"error":"bad signature"}'); }
+        if (b64u(hmac(v.secret, au[0] + '.' + au[1])) !== au[2]) { heat(7, T('invalid token signature', 'firma de token no válida'), 'token'); return res('401 Unauthorized', '{"error":"bad signature"}'); }
         try { cl = JSON.parse(unb64u(au[1])) || {}; } catch (x) { return res('401 Unauthorized', '{"error":"bad token"}'); }
         if (cl.aud !== 'edge') return res('401 Unauthorized', '{"error":"invalid audience"}');
         if (cl.role !== 'operator') return res('403 Forbidden', '{"error":"role"}');
         if (!q.host) return res('400 Bad Request', '{"error":"host"}');
-        if (/[ ;&\n]/.test(q.host)) { heat(6, T('WAF: shell metacharacter', 'WAF: metacarácter de shell')); return res('400 Bad Request', '{"error":"no shell tricks"}'); }
+        if (/[ ;&\n]/.test(q.host)) { heat(6, T('WAF: shell metacharacter', 'WAF: metacarácter de shell'), 'shell'); return res('400 Bad Request', '{"error":"no shell tricks"}'); }
         var i = q.host.indexOf('|'), sub = q.host.match(/\$\((.+)\)|`(.+)`/), inj = sub ? (sub[1] || sub[2]) : i > -1 ? q.host.slice(i + 1).replace(/^\|/, '') : '';
         if (!inj) return res('200 OK', 'PING ' + q.host + ': 1 packets transmitted, 1 received');
         var x = run({ host: 'edge', user: 'telemetry', cwd: TELE }, inj.replace(/\$\{IFS\}|\$IFS(\$9)?/g, ' ')); return res('200 OK', (x.o + (x.e ? '\n' + x.e : '')).trim());
@@ -774,7 +774,7 @@
     function login(u, p) {
       u = (u || '').replace(/^.*[\\\/]/, '').toLowerCase();
       if ((u === 'svc_mirror' && p === S.v.mirrorPass) || (u === 'svc_deploy' && p === S.v.deployPass)) return u;
-      if (u === 'svc_backup_da') heat(40, T('canary account used', 'cuenta cebo utilizada')); else heat(7, T('failed domain logon: ', 'inicio de sesión de dominio fallido: ') + u);
+      if (u === 'svc_backup_da') heat(40, T('canary account used', 'cuenta cebo utilizada'), 'badge'); else heat(7, T('failed domain logon: ', 'inicio de sesión de dominio fallido: ') + u, 'login');
       return '';
     }
     var VOID = {
@@ -791,7 +791,7 @@
         var list = p && !full ? p.split(',').map(function (x) { var r = x.split('-').map(Number); return r.length > 1 ? r : [r[0], r[0]]; }) : null;
         var range = list ? list.reduce(function (n, r) { return n + r[1] - r[0] + 1; }, 0) : full ? 65535 : 1000;
         var n = (tm >= 5 || rate > 1000) ? 22 : (tm === 4 || a.indexOf('-A') > -1) ? 14 : tm === 3 ? 7 : 1; if (range < 50) n = Math.min(n, 2);
-        heat(n, T('IDS: port scan', 'IDS: escaneo de puertos') + (n > 10 ? T(' (aggressive)', ' (agresivo)') : ''));
+        heat(n, T('IDS: port scan', 'IDS: escaneo de puertos') + (n > 10 ? T(' (aggressive)', ' (agresivo)') : ''), 'scan');
         pass(tm <= 2 && range > 1000 ? 2400 : 30);
         var hit = tbl.filter(function (x) { return list ? list.some(function (r) { return x[0] >= r[0] && x[0] <= r[1]; }) : full || x[0] < 10000; });
         if (hit.some(function (x) { return x[0] === S.v.port; })) S.f.found = 1;
@@ -805,7 +805,7 @@
         var hd = 'HTTP/1.1 ' + r.s + '\nServer: ' + r.h + '\n';
         return { o: /I/.test(fl) ? hd : /i/.test(fl) ? hd + '\n' + r.b : r.b };
       },
-      gobuster: function (c, a) { var u = flag(a, ['-u']); if (!u) return usage('gobuster'); if (u.indexOf(EDGE) < 0 && u.indexOf('edge.buda') < 0) return { e: T('unreachable', 'inalcanzable') }; heat(18, T('IDS: directory brute force', 'IDS: fuerza bruta de directorios')); return { o: u.indexOf(':' + S.v.port) > -1 ? '/api   (Status: 200)' : '/robots.txt     (Status: 200)\n/changelog.txt  (Status: 200)' }; },
+      gobuster: function (c, a) { var u = flag(a, ['-u']); if (!u) return usage('gobuster'); if (u.indexOf(EDGE) < 0 && u.indexOf('edge.buda') < 0) return { e: T('unreachable', 'inalcanzable') }; heat(18, T('IDS: directory brute force', 'IDS: fuerza bruta de directorios'), 'brute'); return { o: u.indexOf(':' + S.v.port) > -1 ? '/api   (Status: 200)' : '/robots.txt     (Status: 200)\n/changelog.txt  (Status: 200)' }; },
       jwtool: function (c, a) {
         if (a[0] === 'decode') { try { var t = a[1].split('.'); return { o: unb64u(t[0]) + '\n' + unb64u(t[1]) }; } catch (x) { return { e: T('not a token', 'no es un token') }; } }
         var sec = flag(a, ['--secret']), cl = {}; if (a[0] !== 'sign' || !sec) return usage('jwtool');
@@ -816,10 +816,10 @@
       ssh: function (c, a) {
         var who = (rest(a, ['-i', '-D', '-p', '-o', '-L', '-R'])[0] || '').split('@'), k = flag(a, ['-i']), d = flag(a, ['-D']);
         if (who.length !== 2) return usage('ssh'); if (who[1] !== EDGE && who[1] !== 'edge.buda-sys.void') return { e: 'ssh: ' + T('no route to host', 'sin ruta al host') };
-        if (!k) { heat(5, T('ssh without key', 'ssh sin clave')); return { e: 'Permission denied (publickey).' }; }
+        if (!k) { heat(5, T('ssh without key', 'ssh sin clave'), 'nokey'); return { e: 'Permission denied (publickey).' }; }
         var r = read(c, k); if (r.e) return { e: 'ssh: ' + r.e };
         if (!/00$/.test(r.n.m)) return { e: T('WARNING: UNPROTECTED PRIVATE KEY FILE! Permissions 0', 'AVISO: ¡CLAVE PRIVADA DESPROTEGIDA! Permisos 0') + r.n.m + T(' are too open. Key ignored.', ' demasiado abiertos. Clave ignorada.') };
-        if (who[0] !== 'mirror' || r.o.indexOf(S.v.key) < 0) { heat(6, T('ssh rejected: ', 'ssh rechazado: ') + who[0]); return { e: 'Permission denied (publickey).' }; }
+        if (who[0] !== 'mirror' || r.o.indexOf(S.v.key) < 0) { heat(6, T('ssh rejected: ', 'ssh rechazado: ') + who[0], 'badkey'); return { e: 'Permission denied (publickey).' }; }
         if (d) { S.f.tunnel = 1; say('[+] SOCKS5 127.0.0.1:1080 -> edge -> 172.16.50.0/24', 'ok'); }
         if (!a.some(function (x) { return /^-[a-zA-Z]*N/.test(x); })) open('edge', 'mirror', '/home/mirror');
         if (d) advance(4); return {};
@@ -842,7 +842,7 @@
         var t = (rest(a, ['-U', '-c', '-W'])[0] || '').replace(/\\/g, '/').match(/^\/\/([^\/]+)\/(.+?)\/?$/), u = (flag(a, ['-U']) || '').split('%'), cmd = flag(a, ['-c']);
         if (!t || u.length < 2 || !cmd) return usage('smbclient'); var w = reach(c, t[1]); if (w) return { e: w };
         if (hostOf(t[1]) !== 'fs') return { e: 'NT_STATUS_BAD_NETWORK_NAME' }; if (!login(u.shift(), u.join('%'))) return { e: 'NT_STATUS_LOGON_FAILURE' };
-        if (/^vault\$?$/i.test(t[2])) { heat(10, T('access denied on Vault$', 'acceso denegado en Vault$')); return { e: 'NT_STATUS_ACCESS_DENIED' }; }
+        if (/^vault\$?$/i.test(t[2])) { heat(10, T('access denied on Vault$', 'acceso denegado en Vault$'), 'vault'); return { e: 'NT_STATUS_ACCESS_DENIED' }; }
         if (!/^deploy$/i.test(t[2])) return { e: 'NT_STATUS_BAD_NETWORK_NAME' };
         if (/^(ls|dir)/.test(cmd)) return { o: '  onboarding.txt      A    312' };
         if (/^(get|more)\s+onboarding\.txt/.test(cmd)) {
@@ -857,8 +857,8 @@
         if (hostOf(ip) !== 'dc') return { e: T('Kerberos SessionError: KDC unreachable', 'Kerberos SessionError: KDC inalcanzable') }; if (!login(id[2], id[3])) return { e: 'KDC_ERR_PREAUTH_FAILED' };
         var o = 'ServicePrincipalName      Name           MemberOf        PasswordLastSet  LastLogon\n------------------------  -------------  --------------  ---------------  ----------\nMSSQL/buda-old.buda.void  svc_backup_da  Domain Admins   2019-01-01       <never>\nHTTP/deploy.buda.void     svc_deploy     Deploy-Ops      ' + S.v.year + '-03-14       ' + T('today', 'hoy');
         var want = ru ? [ru.toLowerCase()] : a.indexOf('-request') > -1 ? ['svc_backup_da', 'svc_deploy'] : [];
-        if (want.indexOf('svc_backup_da') > -1) heat(40, T('ticket requested for a canary account', 'ticket pedido para una cuenta cebo'));
-        else if (want[0] === 'svc_deploy') heat(3, T('RC4 ticket request', 'petición de ticket RC4'));
+        if (want.indexOf('svc_backup_da') > -1) heat(40, T('ticket requested for a canary account', 'ticket pedido para una cuenta cebo'), 'cerberus');
+        else if (want[0] === 'svc_deploy') heat(3, T('RC4 ticket request', 'petición de ticket RC4'), 'rc4');
         var hs = want.filter(function (x) { return /^svc_(deploy|backup_da)$/.test(x); }).map(function (x) { return '$krb5tgs$23$*' + x + '$BUDA.VOID*$' + (x === 'svc_deploy' ? S.v.tgs : rev(S.v.tgs)); }).join('\n');
         if (hs && of) { var we = write(c, of, hs + '\n'); return we ? { e: we } : { o: o + '\n[+] -> ' + of }; }
         return { o: o + (hs ? '\n\n' + hs : '') };
@@ -885,7 +885,7 @@
       'evil-winrm': function (c, a) {
         var h = flag(a, ['-i']), u = flag(a, ['-u']), p = flag(a, ['-p']); if (!h || !u || !p) return usage('evil-winrm'); var w = reach(c, h); if (w) return { e: w };
         var who = login(u, p); if (!who) return { e: 'WinRM::WinRMAuthorizationError' };
-        if (hostOf(h) !== 'fs' || who !== 'svc_deploy') { heat(8, T('WinRM denied: ', 'WinRM denegado: ') + who); return { e: 'WinRM::WinRMAuthorizationError' }; }
+        if (hostOf(h) !== 'fs' || who !== 'svc_deploy') { heat(8, T('WinRM denied: ', 'WinRM denegado: ') + who, 'winrm'); return { e: 'WinRM::WinRMAuthorizationError' }; }
         open('fs01', 'svc_deploy', 'C:\\Users\\svc_deploy\\Documents'); advance(5); return {};
       },
       forge: function (c, a) {
@@ -924,12 +924,12 @@
         if (a.length < 2) return usage('upload'); var r = read({ host: 'void', user: 'ghost', cwd: '/home/ghost' }, a[0]); if (r.e) return { e: 'upload: ' + r.e };
         var d = norm(c, a[1]); if (isDir(c, d)) d += '\\' + base(r.p); var w = write(c, d, r.o); if (w) return { e: 'upload: ' + w };
         d = norm(c, d);
-        if (r.n.imp) { if (r.n.imp.format === 'exe') { delete S.fs.fs01[d]; heat(20, T('LOTUS-EYE: unsigned exe quarantined', 'LOTUS-EYE: exe sin firma en cuarentena')); return { e: T('file quarantined', 'archivo en cuarentena') }; } S.fs.fs01[d].imp = r.n.imp; }
+        if (r.n.imp) { if (r.n.imp.format === 'exe') { delete S.fs.fs01[d]; heat(20, T('LOTUS-EYE: unsigned exe quarantined', 'LOTUS-EYE: exe sin firma en cuarentena'), 'jar'); return { e: T('file quarantined', 'archivo en cuarentena') }; } S.fs.fs01[d].imp = r.n.imp; }
         return { o: '-> ' + d };
       },
       del: function (c, a) {
         var p = norm(c, a[0] || ''), n = node(c, p); if (!can(c, p, 4)) return WDENY(); if (!n || n.d) return { e: T('File not found', 'Archivo no encontrado') };
-        if (n.canary) heat(40, T('canary file touched: ', 'archivo cebo tocado: ') + base(p));
+        if (n.canary) heat(40, T('canary file touched: ', 'archivo cebo tocado: ') + base(p), 'canary');
         if (n.sys || !/svc_deploy/.test(n.acl)) return { e: T('Protected. Copy it, do not break it.', 'Protegido. Cópialo, no lo rompas.') };
         delete S.fs.fs01[p]; return {};
       },
@@ -939,9 +939,9 @@
       exfil: function (c, a) {
         var f = rest(a, ['--via', '--rate'])[0], via = flag(a, ['--via']), rate = parseInt(flag(a, ['--rate']), 10); if (!f || !via || !(rate > 0)) return usage('exfil');
         if (c.user !== 'SYSTEM') return WDENY();
-        if (!/^(pipe|smb)$/.test(via)) { heat(25, T('LOTUS-EYE: outbound traffic from fs01', 'LOTUS-EYE: tráfico saliente desde fs01')); return { e: T('blocked', 'bloqueado') }; }
+        if (!/^(pipe|smb)$/.test(via)) { heat(25, T('LOTUS-EYE: outbound traffic from fs01', 'LOTUS-EYE: tráfico saliente desde fs01'), 'out'); return { e: T('blocked', 'bloqueado') }; }
         var r = read(c, f); if (r.e) return { e: r.e }; if (!r.n.sys || r.n.canary) return { e: T('worthless copy', 'copia sin valor') };
-        if (rate > S.v.dlp) { heat(25, 'DLP: ' + rate + ' KB/min'); return { e: T('transfer cut', 'transferencia cortada') }; }
+        if (rate > S.v.dlp) { heat(25, 'DLP: ' + rate + ' KB/min', 'dlp'); return { e: T('transfer cut', 'transferencia cortada') }; }
         var min = Math.ceil(r.n.kb / rate); S.clock += min * 60; S.f['x_' + base(r.p)] = 1;
         S.fs.void['/home/ghost/loot/' + base(r.p)] = { c: '[' + r.n.kb + ' KB] ' + L(r.n.c), o: 'ghost', m: '600' };
         return { o: '[████████████████████████] ' + base(r.p) + '  ' + min + ' min' };
@@ -951,7 +951,7 @@
         if (c.user !== 'SYSTEM') return WDENY(); if (norm(c, f) !== VAULT) return { e: T('Only the vault matters.', 'Solo importa la bóveda.') };
         if (!S.f['x_lotus_core.db'] || !S.f['x_identity_map.csv']) { koan(T('Lock it now and we lose it too. Copy everything real first.', 'Si la cierras ahora, nosotros también lo perdemos. Copia primero todo lo real.')); return {}; }
         var hit = kids(c, VAULT).filter(function (k) { return node(c, VAULT + '\\' + k).canary && ex.indexOf(k.toLowerCase()) < 0; });
-        if (hit.length) { heat(30 * hit.length, T('canaries modified: ', 'cebos modificados: ') + hit.length); return { e: T('lockdown aborted', 'cierre abortado') }; }
+        if (hit.length) { heat(30 * hit.length, T('canaries modified: ', 'cebos modificados: ') + hit.length, 'alarm'); return { e: T('lockdown aborted', 'cierre abortado') }; }
         S.f.locked = 1; say('[+] ' + T('vault sealed. Nobody heard it close.', 'bóveda sellada. Nadie la oyó cerrarse.'), 'ok'); koan(T('Anything left behind on edge? Clean it. Then:  disconnect', '¿Dejaste algo en edge? Límpialo. Después:  disconnect')); return {};
       }
     };
@@ -998,7 +998,7 @@
         var res, rows = act(function () { res = http(String(url).slice(0, 2000), opt.token ? { authorization: 'Bearer ' + opt.token } : {}, opt); });
         return { res: res || { e: '-' }, rows: rows };
       },
-      huntFail: function () { return act(function () { if (S.hunt) { S.hunt = 0; heat(20, T('Kristal finished her trace', 'Kristal completó su rastreo')); } }); },
+      huntFail: function () { return act(function () { if (S.hunt) { S.hunt = 0; heat(20, T('Kristal finished her trace', 'Kristal completó su rastreo'), 'trace'); } }); },
       sign: signJwt,
       complete: function (text) {
         var c = cur(), m = text.match(/^(.*?)([^\s'"|;&>]*)$/), head = m[1], w = m[2], pool;

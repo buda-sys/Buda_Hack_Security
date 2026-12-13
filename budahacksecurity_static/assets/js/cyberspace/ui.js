@@ -112,11 +112,10 @@
   function points() { var S = game.state; return S.f.done ? S.score : Math.max(0, 1000 - S.heat * 3 - S.burns * 120 - S.hints * 25); }
   function replay(id, cls) { var e = $(id); e.className = cls; void e.offsetWidth; e.classList.add('play'); }
   /* Kristal shouts: a corner notice for small noise, the whole screen when it matters */
-  function detect(from, to, big) {
+  function detect(from, to, big, id, why) {
     var lv = to >= 75 ? 3 : to >= 50 ? 2 : to >= 25 ? 1 : 0, a = t('alert'), says = a.say[to >= 100 ? 4 : lv], t0 = performance.now();
-    $('d-tag').textContent = a.tag[to >= 100 ? 4 : lv]; $('d-head').textContent = t('detection'); $('d-say').textContent = says[game.state.log.length % says.length];
-    if (big) FX.eyes($('d-face'), lv ? 1 : 0); else FX.portrait($('d-face'), 'mara', mood(to), 0);
-    replay('detect', 'detect ' + (big ? 'big lv' + lv : 'small'));
+    $('d-tag').textContent = why || a.tag[to >= 100 ? 4 : lv]; $('d-head').textContent = t('detection'); $('d-say').textContent = says[game.state.log.length % says.length];
+    replay('detect', 'detect ' + (big ? 'big lv' + lv + ' p' + FX.detection.layout(id) : 'small')); FX.detection.play($('d-face'), id, big ? 2400 : 2100);
     (function count() { var p = still ? 1 : Math.min(1, (performance.now() - t0) / (big ? 600 : 250)); $('d-num').textContent = Math.round(from + (to - from) * p) + '%'; if (p < 1) setTimeout(count, 40); })();
     if (big) { scene.kick(1.2); if (to < 100) snd.alarm(lv); replay2('hit'); } else snd.blip();
   }
@@ -142,8 +141,8 @@
   function settle() { /* after any action, from either window */
     var S = game.state; panel(); store(KEY, JSON.stringify(S));
     var fresh = S.log.slice(seenLog), n = fresh.reduce(function (a, e) { return a + e.n; }, 0), burned = S.burns > seenBurns, up = S.stage > seenStage && !burned, wait = 0;
-    if (burned) { snd.burn(); detect(seenHeat, 100, true); scene.heat(100); later(4700, function () { scene.heat(game.state.heat); }); later(2300, function () { reveal(t('back1'), t('burned'), true); }); }
-    else if (n) { var peak = Math.max(S.heat, Math.min(99, seenHeat + n)), big = n >= 10 || [25, 50, 75].some(function (l) { return seenHeat < l && peak >= l; }); detect(seenHeat, peak, big); wait = big ? 2300 : 0; }
+    if (burned) { snd.burn(); detect(seenHeat, 100, true, 'burn'); scene.heat(100); later(4700, function () { scene.heat(game.state.heat); }); later(2300, function () { reveal(t('back1'), t('burned'), true); }); }
+    else if (n) { var peak = Math.max(S.heat, Math.min(99, seenHeat + n)), big = n >= 10 || [25, 50, 75].some(function (l) { return seenHeat < l && peak >= l; }); var top = fresh.reduce(function (a, e) { return e.n > a.n ? e : a; }); detect(seenHeat, peak, big, top.id, top.why); wait = big ? 2300 : 0; }
     if (up) { web.refresh(); later(wait, function () { snd.win(); reveal((game.state.stage + 1) + '/' + game.stages.length, game.L(game.stages[game.state.stage].name)); }); }
     seenBurns = S.burns; seenStage = S.stage; seenLog = S.log.length; seenHeat = S.heat; hunt();
     if (S.f.done) later(wait, ending);
@@ -264,4 +263,5 @@
   ['end', 'gate'].forEach(function (d) { $(d).addEventListener('cancel', function (e) { e.preventDefault(); }); });
 
   document.body.classList.add('gated'); tab('term'); texts(); intro(); $('gate').showModal();
+  setTimeout(function () { FX.eyes(null, 1); }, 500);
 })();
