@@ -35,6 +35,51 @@
       .replace(/-+/g,"-").replace(/(^-|-$)/g,"");
   }
 
+  /* \u2500\u2500 Code highlighting tuned for pentest write-ups (commands + terminal output) \u2500\u2500
+     highlight.js leaves un-tagged command output flat, so we colorize every
+     ``` block ourselves: prompts, tools, flags, strings, IPs, variables,
+     numbers, URLs and whole-line comments each get their own colour. */
+  const HL_KEYWORDS = new Set((
+    "sudo nmap ssh ftp wget curl msfvenom msfconsole whatweb searchsploit ffuf rustscan " +
+    "knife bash sh zsh chmod chown grep awk sed cat ls cd id whoami getcap setcap nc ncat netcat " +
+    "hydra john hashcat smbclient crackmapexec cme gobuster feroxbuster dirb nikto php ruby perl " +
+    "python python2 python3 exec run use set show echo export unzip tar base64 openssl git docker " +
+    "systemctl service mysql psql ping host dig nslookup enum4linux ldapsearch kinit evil-winrm " +
+    "impacket-psexec impacket-secretsdump mimikatz powershell pwsh rm mv cp mkdir touch kill " +
+    "scp rsync tcpdump wireshark tshark binwalk strings file find xxd nmcli ip iptables"
+  ).split(/\s+/));
+
+  function hlEsc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function hlSpan(cls, s){ return `<span class="${cls}">${hlEsc(s)}</span>`; }
+
+  function hlInline(s){
+    const re = /("[^"]*"|'[^']*')|(https?:\/\/[^\s"'<>)]+)|(\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b)|(\$\{?\w+\}?)|([ \t])(--?[A-Za-z][\w-]*)|(\b0x[0-9a-fA-F]+\b|\b\d+(?:\.\d+)?\b)|([A-Za-z_][\w-]*(?:\.[A-Za-z][\w-]*)*)/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(s)) !== null){
+      if (m.index > last) out += hlEsc(s.slice(last, m.index));
+      if (m[1])      out += hlSpan("tok-str", m[1]);
+      else if (m[2]) out += hlSpan("tok-url", m[2]);
+      else if (m[3]) out += hlSpan("tok-ip", m[3]);
+      else if (m[4]) out += hlSpan("tok-var", m[4]);
+      else if (m[6]) out += hlEsc(m[5]) + hlSpan("tok-flag", m[6]);
+      else if (m[7]) out += hlSpan("tok-num", m[7]);
+      else if (m[8]) out += HL_KEYWORDS.has(m[8]) ? hlSpan("tok-kw", m[8]) : hlEsc(m[8]);
+      last = re.lastIndex;
+    }
+    if (last < s.length) out += hlEsc(s.slice(last));
+    return out;
+  }
+
+  function colorizeCode(raw){
+    const promptRe = /^(\s*)((?:[\w.\-]+@[\w.\-]+:\S*?[#$>])|[#$](?=\s))(.*)$/;
+    return raw.replace(/\n$/, "").split("\n").map(line => {
+      if (/^\s*#/.test(line)) return hlSpan("tok-cmt", line);     /* whole-line comment / shebang */
+      const pm = line.match(promptRe);
+      if (pm) return hlEsc(pm[1]) + hlSpan("tok-prompt", pm[2]) + hlInline(pm[3]);
+      return hlInline(line);
+    }).join("\n");
+  }
+
   async function waitForMdFile(ms = 15000) {
     const t = Date.now();
     while (!window.MD_FILE) {
@@ -48,16 +93,9 @@
   function setupMarked() {
     if (!window.marked) return;
     marked.setOptions({
-      gfm: true, breaks: false, headerIds: false, mangle: false,
-      ...(window.hljs ? {
-        highlight: (code, lang) => {
-          try {
-            return lang && hljs.getLanguage(lang)
-              ? hljs.highlight(code, { language: lang }).value
-              : hljs.highlightAuto(code).value;
-          } catch { return escapeHtml(code); }
-        }
-      } : {})
+      gfm: true, breaks: false, headerIds: false, mangle: false
+      /* Code is highlighted by our own colorizeCode() in postProcess, which
+         colours command output too (highlight.js leaves it flat). */
     });
   }
 
@@ -345,7 +383,10 @@
   /* ── Post-process ── */
   function postProcess(container) {
     if (!container) return;
-    if (window.hljs) container.querySelectorAll("pre code").forEach(b => { try { hljs.highlightElement(b); } catch {} });
+    container.querySelectorAll("pre code").forEach(b => {
+      if (b.classList.contains("language-mermaid") || b.classList.contains("lang-mermaid")) return;
+      try { b.innerHTML = colorizeCode(b.textContent); b.classList.add("bhs-hl"); } catch {}
+    });
     enhanceCode(container);
     enhanceImages(container);
     enhanceVideos(container);

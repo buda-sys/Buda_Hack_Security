@@ -11,8 +11,6 @@
 
   <!-- Dependencies — must load BEFORE writeup_superpro_static.js -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/base16/dracula.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
   <link rel="icon" href="assets/img/favicon_ico/favicon.ico">
   <link rel="stylesheet" href="assets/css/updates.css">
@@ -392,7 +390,17 @@ body{
 .cwb-lang{font-family:var(--mono);font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);background:var(--bg-overlay);padding:2px 8px;border-radius:4px;margin-left:auto;}
 .code-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--text-faint) transparent;}
 #markdown-container pre{margin:0!important;border:none!important;border-radius:0!important;box-shadow:none!important;}
-#markdown-container pre code{font-family:var(--mono)!important;font-size:13px!important;line-height:1.8!important;padding:24px!important;display:block;background:#080808!important;color:#b5ffd9!important;}
+#markdown-container pre code{font-family:var(--mono)!important;font-size:13px!important;line-height:1.8!important;padding:24px!important;display:block;background:#0a0e14!important;color:#d7e3f4!important;}
+/* Syntax colours injected by colorizeCode() in writeup_superpro_static.js */
+#markdown-container pre code .tok-prompt{color:#4ee88a!important;font-weight:700;}
+#markdown-container pre code .tok-kw{color:#ff5c7a!important;font-weight:700;}
+#markdown-container pre code .tok-flag{color:#ff8fd0!important;}
+#markdown-container pre code .tok-str{color:#ffd56b!important;}
+#markdown-container pre code .tok-ip{color:#38d9ff!important;}
+#markdown-container pre code .tok-url{color:#7cc7ff!important;text-decoration:underline;}
+#markdown-container pre code .tok-var{color:#c792ff!important;}
+#markdown-container pre code .tok-num{color:#ff9e5e!important;}
+#markdown-container pre code .tok-cmt{color:#6a7d93!important;font-style:italic;}
 
 /* Blockquote */
 #markdown-container blockquote{margin:28px 0;padding:20px 28px;background:var(--green-dim);border-left:3px solid var(--green);border-radius:0 var(--r-sm) var(--r-sm) 0;}
