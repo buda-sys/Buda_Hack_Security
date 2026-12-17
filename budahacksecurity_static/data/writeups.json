@@ -26,6 +26,19 @@
     "os": "linux"
   },
   {
+    "slug": "knife",
+    "file": "uploads/knife.md",
+    "title": "Knife",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-17",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Linux walkthrough: HTTP enumeration reveals a PHP 8.1.0-dev build whose backdoor allows remote code execution through a crafted User-Agentt header; a Metasploit reverse shell lands as james, then privilege escalation to root by abusing a sudo NOPASSWD rule on the Chef knife binary via knife exec.",
+    "description_es": "Walkthrough de Linux: la enumeración HTTP revela una compilación de PHP 8.1.0-dev cuyo backdoor permite ejecución remota de código mediante un encabezado User-Agentt manipulado; una reverse shell de Metasploit nos da acceso como james y luego escalamos a root abusando de una regla sudo NOPASSWD sobre el binario knife de Chef con knife exec.",
+    "subcategory": "labs",
+    "os": "linux"
+  },
+  {
     "slug": "mision-secundaria-1-advent-cyber-2025",
     "file": "uploads/Mision_Secundaria_1_-_Advent_Cyber_2025.md",
     "title": "Secondary Mission 1  Advent Cyber 2025",
