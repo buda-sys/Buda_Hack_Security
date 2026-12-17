@@ -288,16 +288,22 @@
       tli.appendChild(ta); sidebar.appendChild(tli);
     }
 
-    const headings = Array.from(container.querySelectorAll("h1,h2,h3"));
+    const headings = Array.from(container.querySelectorAll("h1,h2,h3,h4,h5,h6"));
     if (!headings.length) return;
+    /* Rank by the heading levels actually present, so the shallowest heading in
+       the document is tier 1 (section), the next is tier 2 (subtitle), etc.
+       Works regardless of whether a doc starts at h2, h3, … or skips levels. */
+    const levelRank = {};
+    [...new Set(headings.map(h => parseInt(h.tagName[1])))]
+      .sort((a, b) => a - b)
+      .forEach((lvl, i) => { levelRank[lvl] = Math.min(i + 1, 3); });
     const used = new Set();
     headings.forEach(h => {
-      const lvl = parseInt(h.tagName[1]);
       const text = h.textContent.trim(); if (!text) return;
       let id = h.getAttribute("id") || slugify(text) || `s${Math.random().toString(16).slice(2,8)}`;
       if (used.has(id)) { let n=2; while(used.has(`${id}-${n}`))n++; id=`${id}-${n}`; }
       used.add(id); h.setAttribute("id", id);
-      const li = document.createElement("li"); li.classList.add(`h${Math.min(lvl,3)}`);
+      const li = document.createElement("li"); li.classList.add(`h${levelRank[parseInt(h.tagName[1])]}`);
       const a  = document.createElement("a"); a.href = `#${id}`; a.textContent = text;
       a.addEventListener("click", e => {
         e.preventDefault();
