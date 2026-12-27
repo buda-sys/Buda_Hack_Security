@@ -39,6 +39,31 @@
     "os": "linux"
   },
   {
+    "slug": "timelapse",
+    "file": "uploads/timelapse.md",
+    "title": "Timelapse",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-26",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Windows Active Directory walkthrough: guest SMB access exposes a password-protected winrm_backup.zip, cracked with John to recover a PFX certificate for WinRM access as legacyy; the PowerShell history leaks svc_deploy credentials, and membership in LAPS_Readers yields the DC01 LAPS password for Administrator.",
+    "description_es": "Walkthrough de Active Directory en Windows: el acceso SMB como guest expone un winrm_backup.zip protegido con contraseña, crackeado con John para recuperar un certificado PFX y acceder por WinRM como legacyy; el historial de PowerShell filtra las credenciales de svc_deploy y la pertenencia a LAPS_Readers revela la contraseña LAPS de DC01 para Administrator.",
+    "subcategory": "labs",
+    "os": "windows"
+  },
+  {
+    "slug": "armaxis",
+    "file": "uploads/armaxis.md",
+    "title": "Armaxis",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-26",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Web challenge walkthrough: a password-reset token that is not bound to its account lets us take over the admin account, and an insecure Markdown image parser that runs curl via execSync allows a file:// local file read to recover the flag.",
+    "description_es": "Walkthrough de reto web: un token de restablecimiento de contraseña que no está ligado a su cuenta permite tomar el control de la cuenta de administrador, y un parser de imágenes Markdown inseguro que ejecuta curl mediante execSync permite una lectura de archivos locales con file:// para recuperar la flag.",
+    "subcategory": "challenge"
+  },
+  {
     "slug": "mision-secundaria-1-advent-cyber-2025",
     "file": "uploads/Mision_Secundaria_1_-_Advent_Cyber_2025.md",
     "title": "Secondary Mission 1  Advent Cyber 2025",

@@ -10,6 +10,24 @@
   },
   "entries": [
     {
+      "id": "2026-12-26-timelapse",
+      "date": "2026-12-26",
+      "title": "Write-up: Hack The Box Timelapse",
+      "title_es": "Write-up: Hack The Box Timelapse",
+      "description": "Windows AD box: guest SMB, cracking a PFX for WinRM, and LAPS abuse to Administrator.",
+      "description_es": "Máquina AD de Windows: SMB como guest, crackeo de un PFX para WinRM y abuso de LAPS hasta Administrator.",
+      "link": "ver.html?doc=timelapse"
+    },
+    {
+      "id": "2026-12-26-armaxis",
+      "date": "2026-12-26",
+      "title": "Write-up: Hack The Box Armaxis",
+      "title_es": "Write-up: Hack The Box Armaxis",
+      "description": "Web challenge: account takeover via an unbound reset token and local file read through a Markdown image parser.",
+      "description_es": "Reto web: toma de cuenta mediante un token de reset no ligado y lectura de archivos locales a través de un parser de imágenes Markdown.",
+      "link": "ver.html?doc=armaxis"
+    },
+    {
       "id": "2026-09-30-updates-launch",
       "date": "2026-09-30",
       "title": "Updates page, RSS feed and newsletter",
