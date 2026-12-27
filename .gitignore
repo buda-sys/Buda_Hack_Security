@@ -11,3 +11,6 @@ budahacksecurity_static/rss.xml
 
 # Generated at build time (scripts/build-light-theme.mjs)
 budahacksecurity_static/assets/css/light/
+
+# Generated at build time (scripts/build-sitemap.mjs)
+budahacksecurity_static/sitemap.xml
