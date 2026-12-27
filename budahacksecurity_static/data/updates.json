@@ -10,6 +10,78 @@
   },
   "entries": [
     {
+      "id": "2026-12-26-snapped",
+      "date": "2026-12-26",
+      "title": "Write-up: Hack The Box Snapped",
+      "title_es": "Write-up: Hack The Box Snapped",
+      "description": "Nginx UI backup key leak (CVE-2026-27944) and a snap-confine TOCTOU race to root (CVE-2026-3888).",
+      "description_es": "Fuga de clave en el backup de Nginx UI (CVE-2026-27944) y carrera TOCTOU en snap-confine hasta root (CVE-2026-3888).",
+      "link": "ver.html?doc=snapped"
+    },
+    {
+      "id": "2026-12-26-monitorsfour",
+      "date": "2026-12-26",
+      "title": "Write-up: Hack The Box MonitorsFour",
+      "title_es": "Write-up: Hack The Box MonitorsFour",
+      "description": "PHP loose comparison, Cacti RCE (CVE-2025-24367) and a Docker Desktop container escape (CVE-2025-9074).",
+      "description_es": "Comparación débil de PHP, RCE en Cacti (CVE-2025-24367) y escape de contenedor de Docker Desktop (CVE-2025-9074).",
+      "link": "ver.html?doc=monitorsfour"
+    },
+    {
+      "id": "2026-12-26-conversor",
+      "date": "2026-12-26",
+      "title": "Write-up: Hack The Box Conversor",
+      "title_es": "Write-up: Hack The Box Conversor",
+      "description": "XSLT injection to a cron-executed Python script, then root via needrestart (CVE-2024-48990).",
+      "description_es": "Inyección XSLT hacia un script Python ejecutado por cron, y root mediante needrestart (CVE-2024-48990).",
+      "link": "ver.html?doc=conversor"
+    },
+    {
+      "id": "2026-12-26-expressway",
+      "date": "2026-12-26",
+      "title": "Write-up: Hack The Box Expressway",
+      "title_es": "Write-up: Hack The Box Expressway",
+      "description": "IKE Aggressive Mode PSK cracking over SSH and root via CVE-2025-32463 (sudo --chroot).",
+      "description_es": "Crackeo de PSK en IKE Aggressive Mode por SSH y root mediante CVE-2025-32463 (sudo --chroot).",
+      "link": "ver.html?doc=expressway"
+    },
+    {
+      "id": "2026-12-26-chillhack",
+      "date": "2026-12-26",
+      "title": "Write-up: TryHackMe Chill Hack",
+      "title_es": "Write-up: TryHackMe Chill Hack",
+      "description": "Filtered command injection bypass, lateral movement and root via the docker group.",
+      "description_es": "Bypass de inyección de comandos filtrada, movimiento lateral y root por el grupo docker.",
+      "link": "ver.html?doc=chillhack"
+    },
+    {
+      "id": "2026-12-26-b3dr0ck",
+      "date": "2026-12-26",
+      "title": "Write-up: TryHackMe B3dr0ck",
+      "title_es": "Write-up: TryHackMe B3dr0ck",
+      "description": "Private key disclosure, mutual-TLS bypass and a multi-step sudo privilege escalation chain.",
+      "description_es": "Divulgación de clave privada, bypass de TLS mutuo y una cadena de escalada de privilegios con sudo.",
+      "link": "ver.html?doc=b3dr0ck"
+    },
+    {
+      "id": "2026-12-26-thompson",
+      "date": "2026-12-26",
+      "title": "Write-up: TryHackMe Thompson",
+      "title_es": "Write-up: TryHackMe Thompson",
+      "description": "Apache Tomcat manager .war deploy for RCE and a world-writable root cron script to root.",
+      "description_es": "Despliegue de .war en el manager de Apache Tomcat para RCE y un script de cron de root con permisos 777.",
+      "link": "ver.html?doc=thompson"
+    },
+    {
+      "id": "2026-12-26-dino-hack",
+      "date": "2026-12-26",
+      "title": "Write-up: Dockerlabs Dino Hack",
+      "title_es": "Write-up: Dockerlabs Dino Hack",
+      "description": "Layered encodings to a MySQL password and root via sudo mysql (GTFOBins).",
+      "description_es": "Codificaciones en capas hasta una contraseña MySQL y root mediante sudo mysql (GTFOBins).",
+      "link": "ver.html?doc=dino_hack"
+    },
+    {
       "id": "2026-12-26-timelapse",
       "date": "2026-12-26",
       "title": "Write-up: Hack The Box Timelapse",
