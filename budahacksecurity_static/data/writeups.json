@@ -69,7 +69,7 @@
     "file": "uploads/monitorsfour.md",
     "title": "MonitorsFour",
     "category": "HackTheBox",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "date": "2026-12-26",
     "thumb": "assets/img/autothumbs/htb.png",
     "description": "Windows walkthrough: a PHP loose comparison (0e magic hash) bypasses a token check and dumps users; admin credentials reuse grants access to a Cacti instance (CVE-2025-24367) for a foothold, then a Docker Desktop container escape via the unauthenticated Docker Engine API (CVE-2025-9074) gives root on the host.",
