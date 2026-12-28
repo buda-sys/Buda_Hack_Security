@@ -210,30 +210,6 @@
     "description_es": "Write-up del Advent Cyber 2025."
   },
   {
-    "slug": "Skill-Assessment",
-    "file": "uploads/Skill-Assessment.md",
-    "title": "Skill Assessment - Password Attack",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2025-05-23",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up  Module Password Attacks",
-    "description_es": "Write-up del módulo Password Attacks",
-    "subcategory": "academy"
-  },
-  {
-    "slug": "Skill-Assessment-web-attack",
-    "file": "uploads/Web-Attacks.md",
-    "title": "Web Attack - Skill Assessments",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2025-12-20",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up  Module Web Attack",
-    "description_es": "Write-up del módulo Web Attack",
-    "subcategory": "academy"
-  },
-  {
     "slug": "Spookifier",
     "file": "uploads/Spookifier.md",
     "title": "Spookifier",
@@ -244,78 +220,6 @@
     "description": "Write-up challenge of Spookifier ",
     "description_es": "Write-up del reto Spookifier",
     "subcategory": "challenge"
-  },
-  {
-    "slug": "Skill-Assessment-file-inclusion",
-    "file": "uploads/file-inclusion.md",
-    "title": "Skill Assessment - File Inclusion",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2026-01-04",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up Module File Inclusion",
-    "description_es": "Write-up del módulo File Inclusion",
-    "subcategory": "academy"
-  },
-  {
-    "slug": "Skill-Assessment-brute-force",
-    "file": "uploads/brute-force.md",
-    "title": "Skill Assessment - Brute Force",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2025-11-28",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up module Brute Force",
-    "description_es": "Write-up del módulo Brute Force",
-    "subcategory": "academy"
-  },
-  {
-    "slug": "Skill-Assessment-footprinting",
-    "file": "uploads/footprinting.md",
-    "title": "Skill Assessment - Footprinting",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2025-05-17",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up module Footprinting",
-    "description_es": "Write-up del módulo Footprinting",
-    "subcategory": "academy"
-  },
-  {
-    "slug": "Skill-Assessment-mysql",
-    "file": "uploads/mysql.md",
-    "title": "Skill Assessment - MYSQL",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2026-01-15",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up module databases",
-    "description_es": "Write-up del módulo de bases de datos",
-    "subcategory": "academy"
-  },
-  {
-    "slug": "Skill-Assessment-Payload",
-    "file": "uploads/payload.md",
-    "title": "Skill Assessment - Shell & Payloads",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2025-06-10",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up module Shell & Payloads ",
-    "description_es": "Write-up del módulo Shell & Payloads",
-    "subcategory": "academy"
-  },
-  {
-    "slug": "Skill-Assessment-XSS",
-    "file": "uploads/xss.md",
-    "title": "Skill Assessment - XSS",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2025-03-14",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Write-up module Cross-Site Scripting",
-    "description_es": "Write-up del módulo Cross-Site Scripting",
-    "subcategory": "academy"
   },
   {
     "slug": "Lofi",
@@ -506,18 +410,6 @@
     "thumb": "assets/img/autothumbs/dockerlabs.png",
     "description": "Detailed walkthrough of the Nightblade Enumeration WordPress, Brute Force, privilege escalation and pivoting.",
     "description_es": "Walkthrough detallado de Nightblade: enumeración de WordPress, fuerza bruta, escalada de privilegios y pivoting."
-  },
-  {
-    "slug": "Skill_Assessment_Pivoting",
-    "file": "uploads/skill_pivoting.md",
-    "title": "HTB Academy - Skill Assessment Pivoting Writeup",
-    "category": "HackTheBox",
-    "difficulty": "Easy",
-    "date": "2026-03-25",
-    "thumb": "assets/img/autothumbs/htb.png",
-    "description": "Detailed walkthrough of the Skill Assessment Pivoting pivoting and double pivoting.",
-    "description_es": "Walkthrough detallado del Skill Assessment de Pivoting: pivoting y doble pivoting.",
-    "subcategory": "academy"
   },
   {
     "slug": "support",

@@ -18,17 +18,6 @@
   <meta name="twitter:title" content="Buda Hack Security">
   <meta name="twitter:description" content="Write-ups de Hack The Box, TryHackMe y DockerLabs, laboratorios de seguridad ofensiva y documentos Red Team. Aprende pentesting paso a paso.">
   <meta name="twitter:image" content="https://www.budahacksecurity.fun/assets/img/og-default.png">
-  <script>
-  (function () {
-    try {
-      if (sessionStorage.getItem('bhs-loader-seen') === '1') {
-        document.documentElement.classList.add('loader-skip');
-      } else {
-        sessionStorage.setItem('bhs-loader-seen', '1');
-      }
-    } catch (e) {}
-  })();
-  </script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
   <link href="https://fonts.googleapis.com/css2?family=Bangers&text=Z!%3F&display=swap" rel="stylesheet">
@@ -283,6 +272,26 @@
   }
   .hero-title .hl-green  { color: var(--green); }
   .hero-title .hl-purple { color: var(--purple); }
+  /* Flashy animated neon gradient on the highlighted words of the hero title */
+  .hero-title .hl-green,
+  .hero-title .hl-purple {
+    background-size: 240% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: hero-sheen 6s linear infinite;
+  }
+  .hero-title .hl-green {
+    background-image: linear-gradient(100deg, #16a34a, #4ade80, #a7f3d0, #4ade80, #16a34a);
+    filter: drop-shadow(0 0 14px rgba(34,197,94,.45));
+  }
+  .hero-title .hl-purple {
+    background-image: linear-gradient(100deg, #7c3aed, #c084fc, #22d3ee, #c084fc, #7c3aed);
+    filter: drop-shadow(0 0 16px rgba(168,85,247,.5));
+  }
+  @keyframes hero-sheen { to { background-position: 240% 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title .hl-green, .hero-title .hl-purple { animation: none; }
+  }
   .hero-sub {
     font-size: 16px; color: var(--text-body); max-width: 480px;
     margin-bottom: 36px; line-height: 1.7;
@@ -728,251 +737,12 @@
     .coin-score .coin-score-item:last-child { display: none; }
   }
 
-  /* ════════════════════════════════════════
-     LOADING SCREEN
-  ════════════════════════════════════════ */
-  #loader-screen {
-    position: fixed; inset: 0; z-index: 99999;
-    background: #01040a;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    transition: opacity .7s ease, visibility .7s ease;
-  }
-  #loader-screen.hidden {
-    opacity: 0; visibility: hidden; pointer-events: none;
-  }
-  html.loader-skip #loader-screen {
-    display: none !important;
-  }
-  /* star canvas */
-  #loader-stars {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; opacity: .5;
-  }
-  /* matrix terminal background */
-  #loader-matrix {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; opacity: .35;
-  }
-  /* scanline sweep */
-  .loader-scanline {
-    position: absolute; left: 0; right: 0; height: 6%;
-    background: linear-gradient(to bottom,
-      transparent,
-      rgba(255,230,0,.06),
-      rgba(255,230,0,.03),
-      transparent);
-    animation: ls-scan 2.8s linear infinite;
-    pointer-events: none;
-  }
-  @keyframes ls-scan { 0%{top:-6%;} 100%{top:106%;} }
-  /* rainbow top */
-  .loader-rainbow {
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg,
-      #ffe600, #00eaff, #a855f7, #f472b6, #ffe600);
-    background-size: 200% 100%;
-    animation: ls-shift 2s linear infinite;
-  }
-  @keyframes ls-shift { to{ background-position: 200% 0; } }
-
-  /* inner container */
-  .loader-inner {
-    position: relative; z-index: 2;
-    display: flex; flex-direction: column;
-    align-items: center; gap: 18px;
-    padding: 0 20px; max-width: 900px; width: 100%;
-  }
-
-  /* blinking tag */
-  .loader-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
-    color: #ffe600;
-    display: flex; align-items: center; gap: 10px;
-    padding: 5px 16px;
-    border: 1px solid rgba(255,230,0,.3); border-radius: 100px;
-    background: rgba(255,230,0,.05);
-    animation: ls-fadein .5s ease both;
-  }
-  .loader-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: #ffe600; box-shadow: 0 0 8px #ffe600;
-    animation: ls-blink 1s step-end infinite;
-  }
-  @keyframes ls-blink { 0%,100%{opacity:1} 50%{opacity:0} }
-
-  /* ASCII banner */
-  .loader-ascii {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(3px, .55vw, 5.5px);
-    line-height: 1.35;
-    white-space: pre;
-    text-align: left;
-    position: relative;
-    animation: ls-fadein .6s .2s ease both;
-    overflow-x: hidden;
-  }
-  .asc-l-green {
-    display: block; white-space: pre;
-    color: #ffe600;
-    text-shadow: 0 0 8px rgba(255,230,0,.9), 0 0 24px rgba(255,230,0,.5), 0 0 48px rgba(255,230,0,.2);
-    animation: ls-glow-g 2s ease-in-out infinite;
-  }
-  .asc-l-cyan {
-    display: block; white-space: pre;
-    color: #00eaff;
-    text-shadow: 0 0 8px rgba(0,234,255,.9), 0 0 24px rgba(0,234,255,.5), 0 0 48px rgba(0,234,255,.2);
-    animation: ls-glow-c 2s ease-in-out infinite;
-  }
-  .asc-l-purple {
-    display: block; white-space: pre;
-    color: #a855f7;
-    text-shadow: 0 0 8px rgba(168,85,247,.9), 0 0 24px rgba(168,85,247,.5), 0 0 48px rgba(168,85,247,.2);
-    animation: ls-glow-p 2s ease-in-out infinite;
-  }
-  @keyframes ls-glow-g { 50%{ text-shadow: 0 0 16px #ffe600, 0 0 40px rgba(255,230,0,.7), 0 0 80px rgba(255,230,0,.3); } }
-  @keyframes ls-glow-c { 50%{ text-shadow: 0 0 16px #00eaff, 0 0 40px rgba(0,234,255,.7), 0 0 80px rgba(0,234,255,.3); } }
-  @keyframes ls-glow-p { 50%{ text-shadow: 0 0 16px #a855f7, 0 0 40px rgba(168,85,247,.7), 0 0 80px rgba(168,85,247,.3); } }
-
-  /* terminal boot lines */
-  .loader-terminal {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; color: #6b6b6b;
-    min-height: 22px; text-align: center;
-    letter-spacing: .5px;
-    animation: ls-fadein .6s .3s ease both;
-  }
-  .lt-green  { color: #ffe600; }
-  .lt-cyan   { color: #00eaff; }
-  .lt-purple { color: #a855f7; }
-  .lt-cursor {
-    display: inline-block; width: 7px; height: 13px;
-    background: #ffe600; vertical-align: middle;
-    animation: ls-blink .9s step-end infinite;
-    box-shadow: 0 0 8px #ffe600; margin-left: 2px;
-  }
-
-  /* progress bar */
-  .loader-bar-wrap {
-    display: flex; align-items: center; gap: 12px; width: 100%; max-width: 500px;
-    animation: ls-fadein .6s .4s ease both;
-  }
-  .loader-bar-track {
-    flex: 1; height: 4px; background: #111;
-    border: 1px solid rgba(255,230,0,.2); border-radius: 100px; overflow: hidden;
-  }
-  .loader-bar-fill {
-    height: 100%; width: 0%; border-radius: 100px;
-    background: linear-gradient(90deg, #ffe600, #00eaff, #a855f7);
-    background-size: 200% 100%;
-    animation: ls-shift 1s linear infinite;
-    transition: width .12s linear;
-    position: relative; overflow: hidden;
-  }
-  .loader-bar-fill::after {
-    content: '';
-    position: absolute; top: 0; left: -60%; width: 60%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
-    animation: ls-shine 1.2s linear infinite;
-  }
-  @keyframes ls-shine { 0%{left:-60%;} 100%{left:120%;} }
-  .loader-bar-pct {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px; color: #ffe600;
-    min-width: 36px; text-align: right;
-    text-shadow: 0 0 6px #ffe600;
-  }
-
-  /* bottom */
-  .loader-bottom {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 8px; letter-spacing: 3px;
-    color: rgba(255,255,255,.15); text-transform: uppercase;
-    animation: ls-fadein .6s .5s ease both, ls-blink 2.5s step-end infinite;
-  }
-
-  @keyframes ls-fadein { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-
-  /* hide body scroll while loader is visible */
-  body.loading { overflow: hidden; }
-
-  </style>
+    </style>
   <link rel="stylesheet" href="assets/css/light/index.css">
   <link rel="stylesheet" href="assets/css/theme-light.css">
   <script src="assets/js/theme.js"></script>
 </head>
 <body>
-
-<!-- ═══════════════════════════════════════════
-     LOADING SCREEN — paste right after <body>
-═══════════════════════════════════════════ -->
-<div id="loader-screen">
-  <canvas id="loader-stars"></canvas>
-
-  <!-- matrix terminal overlay -->
-  <canvas id="loader-matrix"></canvas>
-
-  <!-- scanline sweep -->
-  <div class="loader-scanline"></div>
-
-  <!-- top rainbow bar -->
-  <div class="loader-rainbow"></div>
-
-  <!-- main content -->
-  <div class="loader-inner">
-
-    <!-- blinking tag -->
-    <div class="loader-tag">
-      <span class="loader-dot"></span>
-      <span data-i18n="loader.tag">BUDA HACK SECURITY — INITIALIZING</span>
-    </div>
-
-    <!-- ASCII BANNER -->
-    <div class="loader-ascii" id="loader-ascii">
-      <span class="asc-l-green" id="lasc-buda"> ██████╗ ██╗   ██╗██████╗  █████╗ 
- ██╔══██╗██║   ██║██╔══██╗██╔══██╗
- ██████╔╝██║   ██║██║  ██║███████║
- ██╔══██╗██║   ██║██║  ██║██╔══██║
- ██████╔╝╚██████╔╝██████╔╝██║  ██║
- ╚═════╝  ╚═════╝ ╚═════╝ ╚═╝  ╚═╝</span>
-      <span class="asc-l-cyan" id="lasc-hack">
- ██╗  ██╗ █████╗  ██████╗██╗  ██╗
- ██║  ██║██╔══██╗██╔════╝██║ ██╔╝
- ███████║███████║██║     █████╔╝ 
- ██╔══██║██╔══██║██║     ██╔═██╗ 
- ██║  ██║██║  ██║╚██████╗██║  ██╗
- ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝</span>
-      <span class="asc-l-purple" id="lasc-sec">
- ███████╗███████╗ ██████╗██╗   ██╗██████╗ ██╗████████╗██╗   ██╗
- ██╔════╝██╔════╝██╔════╝██║   ██║██╔══██╗██║╚══██╔══╝╚██╗ ██╔╝
- ███████╗█████╗  ██║     ██║   ██║██████╔╝██║   ██║    ╚████╔╝ 
- ╚════██║██╔══╝  ██║     ██║   ██║██╔══██╗██║   ██║     ╚██╔╝  
- ███████║███████╗╚██████╗╚██████╔╝██║  ██║██║   ██║      ██║   
- ╚══════╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚═╝   ╚═╝      ╚═╝  </span>
-    </div>
-
-    <!-- terminal boot lines -->
-    <div class="loader-terminal" id="loader-terminal"></div>
-
-    <!-- progress bar -->
-    <div class="loader-bar-wrap">
-      <div class="loader-bar-track">
-        <div class="loader-bar-fill" id="loader-bar"></div>
-      </div>
-      <div class="loader-bar-pct" id="loader-pct">0%</div>
-    </div>
-
-    <!-- bottom label -->
-    <div class="loader-bottom">
-      <span class="loader-bottom-key" data-i18n="loader.skip">PRESS ANY KEY TO SKIP</span>
-    </div>
-
-  </div>
-</div>
-
-
-
 
 <div class="content-wrapper">
 
@@ -1350,166 +1120,6 @@ window.I18N_ES = {
 <script src="assets/js/cyberspace/fx.js" defer></script>
 <script src="assets/js/cyberspace/comic.js" defer></script>
 <script>
-
-/* ════════════════════════════════════════
-   LOADING SCREEN
-════════════════════════════════════════ */
-(function () {
-  /* Only play the boot sequence once per browser session (flag set early in <head>) */
-  if (document.documentElement.classList.contains('loader-skip')) {
-    var loaderEl = document.getElementById('loader-screen');
-    if (loaderEl) loaderEl.style.display = 'none';
-    return;
-  }
-
-  document.body.classList.add('loading');
-
-  /* ── STARS inside loader ── */
-  (function () {
-    var sc = document.getElementById('loader-stars');
-    if (!sc) return;
-    var ctx = sc.getContext('2d');
-    function resize() { sc.width = sc.offsetWidth; sc.height = sc.offsetHeight; }
-    resize(); window.addEventListener('resize', resize);
-    var stars = Array.from({ length: 100 }, function () {
-      return { x: Math.random() * sc.width, y: Math.random() * sc.height, s: Math.random() > .85 ? 1.4 : .7, b: Math.random() * Math.PI * 2, sp: Math.random() * .01 + .003 };
-    });
-    var running = true;
-    function draw() {
-      if (!running) return;
-      ctx.clearRect(0, 0, sc.width, sc.height);
-      stars.forEach(function (s) {
-        s.b += s.sp;
-        var a = .05 + .35 * Math.abs(Math.sin(s.b));
-        ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
-        ctx.fillRect(s.x, s.y, s.s, s.s);
-      });
-      requestAnimationFrame(draw);
-    }
-    draw();
-    window._loaderStarsStop = function () { running = false; };
-  })();
-
-  /* ── MATRIX terminal rain inside loader ── */
-  (function () {
-    var cv = document.getElementById('loader-matrix');
-    if (!cv) return;
-    var ctx = cv.getContext('2d');
-    var glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ⌬⌭⍙⍜⍟⍾⎊⎋⏣⏦⌀⌁⍀⍁⍂⌯⌰⌱⌲⌳⌴⌵⌶⌷⌸⌹⌺⌻⌼⌽⌾⌿⍃⍄⍅⍆⍇⍈⍉⍊⍋⍌⍍⍎⍏⍐⍑⍒⍓⍔⍕⍖⍗⍘01234';
-    var palette = ['rgba(255,230,0,0.9)', 'rgba(0,234,255,0.9)', 'rgba(168,85,247,0.9)', 'rgba(244,114,182,0.9)'];
-    var cols, drops, colors;
-    function resize() {
-      cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
-      cols = Math.floor(cv.width / 18);
-      drops = Array.from({ length: cols }, function () { return (Math.random() * -cv.height / 18) | 0; });
-      colors = Array.from({ length: cols }, function () { return palette[Math.random() * palette.length | 0]; });
-    }
-    resize(); window.addEventListener('resize', resize);
-    var running = true;
-    var timer = setInterval(function () {
-      if (!running) return;
-      ctx.fillStyle = 'rgba(0,0,0,0.08)';
-      ctx.fillRect(0, 0, cv.width, cv.height);
-      for (var i = 0; i < cols; i++) {
-        var ch = glyphs[Math.random() * glyphs.length | 0];
-        var y = drops[i] * 18;
-        ctx.fillStyle = colors[i];
-        ctx.font = 'bold 13px "JetBrains Mono",monospace';
-        ctx.fillText(ch, i * 18, y);
-        if (drops[i] * 18 > cv.height && Math.random() > 0.975) { drops[i] = 0; colors[i] = palette[Math.random() * palette.length | 0]; }
-        drops[i]++;
-      }
-    }, 80);
-    window._loaderMatrixStop = function () { running = false; clearInterval(timer); };
-  })();
-
-  /* ── BOOT terminal lines ── */
-  var bootLinesEn = [
-    { text: '> Initializing kernel modules...',    cls: '' },
-    { text: '> Mounting encrypted volumes...',     cls: '' },
-    { text: '> Loading exploit frameworks...',     cls: '' },
-    { text: '> Establishing secure tunnel...',     cls: 'lt-cyan' },
-    { text: '> Scanning attack surface...',        cls: '' },
-    { text: '> Injecting payloads...',             cls: 'lt-purple' },
-    { text: '> Bypassing firewall rules...',       cls: '' },
-    { text: '> Root access acquired.',             cls: 'lt-green' },
-    { text: '> Welcome, Operator.',                cls: 'lt-green' },
-  ];
-  var bootLinesEs = [
-    { text: '> Inicializando módulos del kernel...',  cls: '' },
-    { text: '> Montando volúmenes cifrados...',        cls: '' },
-    { text: '> Cargando frameworks de explotación...', cls: '' },
-    { text: '> Estableciendo túnel seguro...',         cls: 'lt-cyan' },
-    { text: '> Escaneando superficie de ataque...',    cls: '' },
-    { text: '> Inyectando payloads...',                cls: 'lt-purple' },
-    { text: '> Evadiendo reglas del firewall...',      cls: '' },
-    { text: '> Acceso root adquirido.',                cls: 'lt-green' },
-    { text: '> Bienvenido, Operador.',                 cls: 'lt-green' },
-  ];
-  var bootLines = (window.bhsGetLang && window.bhsGetLang() === 'es') ? bootLinesEs : bootLinesEn;
-
-  var termEl  = document.getElementById('loader-terminal');
-  var barEl   = document.getElementById('loader-bar');
-  var pctEl   = document.getElementById('loader-pct');
-  var lineIdx = 0;
-  var pct     = 0;
-  var totalDuration = 3200; /* ms total before hide */
-  var lineInterval  = Math.floor(totalDuration / bootLines.length);
-
-  /* progress ticker */
-  var pctInterval = setInterval(function () {
-    pct = Math.min(pct + Math.random() * 3 + 1, 100);
-    if (barEl) barEl.style.width = pct + '%';
-    if (pctEl) pctEl.textContent = Math.floor(pct) + '%';
-  }, totalDuration / 60);
-
-  /* cycle through boot lines */
-  var lineTimer = setInterval(function () {
-    if (lineIdx >= bootLines.length) {
-      clearInterval(lineTimer);
-      return;
-    }
-    var line = bootLines[lineIdx];
-    if (termEl) {
-      termEl.innerHTML = '<span class="' + line.cls + '">' + line.text + '</span><span class="lt-cursor"></span>';
-    }
-    lineIdx++;
-  }, lineInterval);
-
-  /* ── DISMISS after totalDuration ── */
-  function dismiss() {
-    clearInterval(pctInterval);
-    clearInterval(lineTimer);
-    if (barEl) barEl.style.width = '100%';
-    if (pctEl) pctEl.textContent = '100%';
-    if (termEl) termEl.innerHTML = '<span class="lt-green">&gt; ' + ((window.bhsGetLang && window.bhsGetLang() === 'es') ? 'SISTEMA LISTO — ENTRANDO AL CIBERESPACIO' : 'SYSTEM READY — ENTERING CYBERSPACE') + '</span>';
-
-    setTimeout(function () {
-      var el = document.getElementById('loader-screen');
-      if (el) {
-        el.classList.add('hidden');
-        setTimeout(function () {
-          el.style.display = 'none';
-          document.body.classList.remove('loading');
-          if (window._loaderStarsStop) window._loaderStarsStop();
-          if (window._loaderMatrixStop) window._loaderMatrixStop();
-        }, 750);
-      }
-    }, 500);
-  }
-
-  /* auto dismiss */
-  setTimeout(dismiss, totalDuration);
-
-  /* skip on any key or click */
-  function skip() {
-    document.removeEventListener('keydown', skip);
-    document.removeEventListener('click',   skip);
-    dismiss();
-  }
-  document.addEventListener('keydown', skip);
-  document.addEventListener('click',   skip);
-})();
 
 /* ── HERO TYPEWRITER ── */
 (function () {

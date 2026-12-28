@@ -236,8 +236,23 @@ html[data-theme="light"] .nav-link:hover { color: #000 !important; }
 html[data-theme="light"] .nav-link.active { color: var(--lt-accent) !important; }
 html[data-theme="light"] .nav-link::after { box-shadow: none !important; }
 html[data-theme="light"] .lang-switch { background: #fff; border-color: var(--lt-line-hi); }
+/* Mobile: give the expanded menu a solid backdrop so the links stay readable.
+   Loaded by every page with a navbar, so the rule lives here and applies in
+   both themes (without it the dark-theme dropdown shows through to the page). */
 @media (max-width: 991.98px) {
-  html[data-theme="light"] .navbar-collapse { background: rgba(255,255,255,.98) !important; }
+  .navbar-collapse {
+    margin-top: 10px;
+    padding: 12px 14px 14px;
+    border-radius: 12px;
+    background: rgba(5, 10, 20, .98);
+    border: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+  }
+  html[data-theme="light"] .navbar-collapse {
+    background: rgba(255, 255, 255, .98) !important;
+    border-color: rgba(0, 0, 0, .1);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+  }
 }
 
 /* Yellow stays a fill with black text */

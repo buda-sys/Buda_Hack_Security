@@ -431,10 +431,8 @@ document.addEventListener('DOMContentLoaded',async function(){
       tryhackme:{name:'TryHackMe',art:'tryhackme.png',ac:'red',
         text:{en:'Guided rooms and machines, from first steps to insane.',es:'Salas y máquinas guiadas, desde lo básico hasta lo extremo.'}},
       hackthebox:{name:'Hack The Box',art:'htb.png',ac:'yellow',
-        text:{en:'Academy modules and labs.',es:'Módulos de Academy y laboratorios.'},
+        text:{en:'Labs: Linux, Windows machines and challenges.',es:'Labs: máquinas Linux, Windows y challenges.'},
         kids:{
-          academy:{name:'Academy',art:'academy.png',ac:'purple',
-            text:{en:'Skill assessments from the Academy modules.',es:'Skill assessments de los módulos de Academy.'}},
           labs:{name:'Labs',art:'labs.webp',ac:'cyan',
             text:{en:'Linux and Windows machines, plus challenges.',es:'Máquinas Linux y Windows, y challenges.'},
             kids:{
@@ -467,7 +465,6 @@ document.addEventListener('DOMContentLoaded',async function(){
     if(c.includes('docker'))return'dockerlabs';
     if(c.includes('try'))return'tryhackme';
     if(!c.includes('hack'))return''; /* picoCTF is not listed on this page */
-    if(sc==='academy')return'hackthebox/academy';
     if(sc.indexOf('challenge')===0)return'hackthebox/labs/challenges';
     return'hackthebox/labs/'+((d.os||'').toLowerCase().indexOf('win')===0?'windows':'linux');
   }
