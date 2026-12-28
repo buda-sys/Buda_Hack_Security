@@ -744,144 +744,82 @@
 </head>
 <body>
 
-<!-- ═══ INTRUDER / TRACKER OVERLAY (intense) — every value is read locally in the browser; NOTHING is sent anywhere ═══ -->
+<!-- ═══ SENTINEL WAKE OVERLAY — the sentinel boots up and spots the intruder (drawn by cyberspace/comic.js). Nothing is sent anywhere. ═══ -->
 <style>
-  #trk{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
-    background:#02010a;background-image:radial-gradient(900px 600px at 50% 40%,rgba(240,42,30,.22),transparent 70%);
-    font-family:'JetBrains Mono',ui-monospace,monospace;color:#ffd7d2;padding:20px;overflow:hidden;
-    animation:trk-shake .22s steps(2) infinite;}
-  #trk.trk-off{opacity:0;transition:opacity .45s ease;pointer-events:none;}
-  #trk::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);
-    mix-blend-mode:multiply;animation:trk-scanmove 6s linear infinite;}
-  #trk::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(circle,transparent 60%,rgba(240,42,30,.18) 100%);
-    animation:trk-pulse 1.6s ease-in-out infinite;}
-  .trk-box{position:relative;z-index:3;width:min(620px,94vw);
-    border:1px solid rgba(240,42,30,.55);border-radius:10px;
-    background:rgba(8,4,12,.86);box-shadow:0 0 60px rgba(240,42,30,.35),inset 0 0 40px rgba(240,42,30,.08);
-    padding:22px 22px 18px;backdrop-filter:blur(2px);}
-  .trk-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-  .trk-rec{width:12px;height:12px;border-radius:50%;background:#f02a1e;box-shadow:0 0 14px #f02a1e;flex:0 0 auto;
-    animation:trk-blink 1s step-end infinite;}
-  .trk-glitch{position:relative;font-size:clamp(16px,3.6vw,24px);font-weight:700;letter-spacing:.5px;color:#fff;
-    text-shadow:0 0 12px rgba(240,42,30,.7);}
-  .trk-glitch::before,.trk-glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;}
-  .trk-glitch::before{color:#00eaff;transform:translate(-2px,0);clip-path:inset(0 0 55% 0);animation:trk-gl1 .5s infinite steps(2);}
-  .trk-glitch::after{color:#f02a1e;transform:translate(2px,0);clip-path:inset(55% 0 0 0);animation:trk-gl2 .55s infinite steps(2);}
-  .trk-sub{font-size:13px;color:#8be9ff;letter-spacing:1px;margin-bottom:14px;text-transform:uppercase;}
-  .trk-list{list-style:none;margin:0 0 14px;padding:0;font-size:13px;line-height:1.9;min-height:150px;}
-  .trk-list li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.08);
-    opacity:0;transform:translateX(-6px);}
-  .trk-list li.show{opacity:1;transform:none;transition:opacity .2s,transform .2s;}
-  .trk-list .k{color:#9aa0b0;text-transform:uppercase;letter-spacing:1px;font-size:11px;}
-  .trk-list .v{color:#ffe600;text-align:right;font-weight:600;word-break:break-word;}
-  .trk-barwrap{position:relative;height:10px;border:1px solid rgba(240,42,30,.4);border-radius:6px;overflow:hidden;background:#0a0410;}
-  .trk-bar{height:100%;width:0;background:linear-gradient(90deg,#f02a1e,#ff7a00,#ffe600);box-shadow:0 0 14px #f02a1e;transition:width .18s linear;}
-  .trk-pct{position:absolute;right:8px;top:-20px;font-size:11px;color:#ffd7d2;}
-  .trk-foot{margin-top:16px;font-size:13.5px;line-height:1.5;color:#d8ffe0;min-height:20px;}
-  .trk-go{margin-top:14px;display:none;padding:11px 22px;border:1px solid #4ade80;border-radius:6px;
-    background:#4ade80;color:#04140a;font-family:inherit;font-weight:700;font-size:14px;letter-spacing:1px;cursor:pointer;}
-  .trk-go:hover{box-shadow:0 0 22px rgba(74,222,128,.6);}
-  .trk-skip{margin-top:12px;font-size:11px;color:#6b6b6b;letter-spacing:1px;}
-  @keyframes trk-shake{0%{transform:translate(0,0)}25%{transform:translate(-1px,1px)}50%{transform:translate(1px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(1px,1px)}}
-  @keyframes trk-scanmove{to{background-position:0 120px}}
-  @keyframes trk-pulse{0%,100%{opacity:.4}50%{opacity:1}}
-  @keyframes trk-blink{50%{opacity:.25}}
-  @keyframes trk-gl1{0%,100%{transform:translate(-2px,0)}50%{transform:translate(2px,-1px)}}
-  @keyframes trk-gl2{0%,100%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}}
-  body.trk-lock{overflow:hidden;}
-  @media (prefers-reduced-motion: reduce){
-    #trk{animation:none}#trk::before,#trk::after,.trk-rec{animation:none}
-    .trk-glitch::before,.trk-glitch::after{display:none}
-  }
+  #snt{position:fixed;inset:0;z-index:100000;overflow:hidden;background:#140003;display:flex;align-items:center;justify-content:center;}
+  #snt.snt-off{opacity:0;transition:opacity .5s ease;pointer-events:none;}
+  #snt-cv{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #snt .snt-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 52%,rgba(20,0,3,.92) 100%);}
+  #snt .snt-flash{position:absolute;inset:0;pointer-events:none;background:#ff2438;opacity:0;}
+  #snt.snt-hit .snt-flash{animation:snt-flash .55s ease-out;}
+  #snt .snt-ui{position:relative;z-index:5;text-align:center;pointer-events:none;padding:16px;}
+  #snt .snt-alert{font-family:'Bangers',Impact,sans-serif;font-size:clamp(34px,9vw,96px);color:#fff;letter-spacing:2px;line-height:1;
+    text-shadow:0 0 20px #ff2438,0 5px 0 #8f0015,-3px 0 #00eaff,3px 0 #ff2438;opacity:0;transform:scale(.82);}
+  #snt.snt-show .snt-alert{opacity:1;transform:scale(1);transition:opacity .25s,transform .25s;animation:snt-jit .11s steps(2) infinite;}
+  #snt .snt-sub{margin-top:12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(11px,2.6vw,15px);letter-spacing:3px;color:#ffd9dc;opacity:0;text-transform:uppercase;}
+  #snt.snt-show .snt-sub{opacity:1;transition:opacity .4s .2s;}
+  #snt .snt-go{margin-top:26px;pointer-events:auto;display:none;padding:12px 26px;border:2px solid #ff2438;border-radius:6px;background:transparent;color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:15px;letter-spacing:2px;cursor:pointer;text-shadow:0 0 8px #ff2438;}
+  #snt .snt-go:hover{background:#ff2438;color:#140003;}
+  #snt .snt-skip{margin-top:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#b36b6b;letter-spacing:1px;}
+  body.snt-lock{overflow:hidden;}
+  @keyframes snt-flash{0%{opacity:.88}100%{opacity:0}}
+  @keyframes snt-jit{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.012) translate(-2px,1px)}}
+  @media (prefers-reduced-motion:reduce){#snt.snt-show .snt-alert{animation:none}#snt.snt-hit .snt-flash{animation:none}}
 </style>
-<div id="trk" role="dialog" aria-label="intrusion alert">
-  <div class="trk-box">
-    <div class="trk-head"><span class="trk-rec"></span><span id="trk-title" class="trk-glitch" data-text="">&nbsp;</span></div>
-    <div id="trk-sub" class="trk-sub"></div>
-    <ul id="trk-list" class="trk-list"></ul>
-    <div class="trk-barwrap"><div id="trk-bar" class="trk-bar"></div><span id="trk-pct" class="trk-pct">0%</span></div>
-    <div id="trk-foot" class="trk-foot"></div>
-    <button id="trk-go" class="trk-go" type="button"></button>
-    <div class="trk-skip" id="trk-skip"></div>
+<div id="snt" role="dialog" aria-label="sentinel alert">
+  <canvas id="snt-cv" aria-hidden="true"></canvas>
+  <div class="snt-vig"></div>
+  <div class="snt-flash"></div>
+  <div class="snt-ui">
+    <div id="snt-alert" class="snt-alert"></div>
+    <div id="snt-sub" class="snt-sub"></div>
+    <button id="snt-go" class="snt-go" type="button"></button>
+    <div id="snt-skip" class="snt-skip"></div>
   </div>
 </div>
 <script>
 (function(){
-  var ov=document.getElementById('trk'); if(!ov) return;
-  var ES=false; try{ ES=(localStorage.getItem('bhs-lang')||navigator.language||'en').slice(0,2)==='es'; }catch(e){}
-  var T=ES?{
-    title:'⚠ CONEXIÓN INTERCEPTADA', sub:'Rastreando tu dispositivo…',
-    done:'DISPOSITIVO IDENTIFICADO ✓', title2:'⚠ ACCESO REGISTRADO',
-    foot:'Tranquilo 😏 No guardamos nada. Tu propio navegador reveló todo esto en un instante. Así de expuesto estás por defecto. Bienvenido a Buda Hack Security.',
-    go:'ENTRAR', skip:'[ clic o cualquier tecla para saltar ]',
-    k:{os:'Sistema',br:'Navegador',sc:'Pantalla',tz:'Zona horaria',lg:'Idioma',tm:'Hora local',cpu:'Núcleos CPU',ram:'Memoria',net:'Conexión',bat:'Batería',unk:'desconocido'}
-  }:{
-    title:'⚠ CONNECTION INTERCEPTED', sub:'Tracking your device…',
-    done:'DEVICE IDENTIFIED ✓', title2:'⚠ ACCESS LOGGED',
-    foot:'Relax 😏 Nothing is stored. Your own browser leaked all of this in a blink. That is how exposed you are by default. Welcome to Buda Hack Security.',
-    go:'ENTER', skip:'[ click or any key to skip ]',
-    k:{os:'System',br:'Browser',sc:'Screen',tz:'Time zone',lg:'Language',tm:'Local time',cpu:'CPU cores',ram:'Memory',net:'Connection',bat:'Battery',unk:'unknown'}
-  };
-  var ua=navigator.userAgent||'';
-  function pick(re,d){var m=ua.match(re);return m?m[1]:d;}
-  var os=/Windows NT 10/.test(ua)?'Windows 10/11':/Windows/.test(ua)?'Windows':/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iOS':/Mac OS X/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':T.k.unk;
-  var br=/Edg\//.test(ua)?'Edge '+pick(/Edg\/([\d.]+)/):/OPR\//.test(ua)?'Opera '+pick(/OPR\/([\d.]+)/):/Firefox\//.test(ua)?'Firefox '+pick(/Firefox\/([\d.]+)/):/Chrome\//.test(ua)?'Chrome '+pick(/Chrome\/([\d.]+)/):/Safari\//.test(ua)?'Safari':T.k.unk;
-  var tz=T.k.unk; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz;}catch(e){}
-  var rows=[
-    [T.k.os,os],
-    [T.k.br,br],
-    [T.k.sc,(screen.width*(window.devicePixelRatio||1)|0)+'×'+(screen.height*(window.devicePixelRatio||1)|0)],
-    [T.k.tz,tz],
-    [T.k.lg,navigator.language||T.k.unk],
-    [T.k.tm,new Date().toLocaleString(ES?'es':'en')],
-    [T.k.cpu,(navigator.hardwareConcurrency||'?')+'']
-  ];
-  if(navigator.deviceMemory) rows.push([T.k.ram,navigator.deviceMemory+' GB']);
-  if(navigator.connection&&navigator.connection.effectiveType) rows.push([T.k.net,navigator.connection.effectiveType.toUpperCase()]);
+  var ov=document.getElementById('snt'); if(!ov) return;
+  var ES=false; try{ES=(localStorage.getItem('bhs-lang')||navigator.language||'en').slice(0,2)==='es';}catch(e){}
+  var T=ES?{a:'¡INTRUSO DETECTADO!',s:'El centinela ha fijado tu posición',go:'ENTRAR DE TODAS FORMAS',skip:'[ clic o cualquier tecla ]'}
+           :{a:'INTRUDER DETECTED!',s:'The sentinel has locked onto you',go:'ENTER ANYWAY',skip:'[ click or any key ]'};
+  var alertEl=document.getElementById('snt-alert'),subEl=document.getElementById('snt-sub'),
+      goEl=document.getElementById('snt-go'),skipEl=document.getElementById('snt-skip');
+  alertEl.textContent=T.a; subEl.textContent=T.s; goEl.textContent=T.go; skipEl.textContent=T.skip;
+  document.body.classList.add('snt-lock');
 
-  var titleEl=document.getElementById('trk-title'),subEl=document.getElementById('trk-sub'),
-      listEl=document.getElementById('trk-list'),barEl=document.getElementById('trk-bar'),
-      pctEl=document.getElementById('trk-pct'),footEl=document.getElementById('trk-foot'),
-      goEl=document.getElementById('trk-go'),skipEl=document.getElementById('trk-skip');
-  titleEl.setAttribute('data-text',T.title); titleEl.textContent=T.title;
-  subEl.textContent=T.sub; skipEl.textContent=T.skip; goEl.textContent=T.go;
-  document.body.classList.add('trk-lock');
-
-  var timers=[],done=false;
+  var sc=null,done=false,timers=[];
   function at(ms,fn){timers.push(setTimeout(fn,ms));}
-  // battery (optional, feels invasive)
-  if(navigator.getBattery){try{navigator.getBattery().then(function(b){rows.push([T.k.bat,Math.round(b.level*100)+'%'+(b.charging?' ⚡':'')]);}).catch(function(){});}catch(e){}}
+  function flash(){ ov.classList.remove('snt-hit'); void ov.offsetWidth; ov.classList.add('snt-hit'); }
 
-  // reveal rows one by one
-  rows.forEach(function(r,i){
-    var li=document.createElement('li');
-    li.innerHTML='<span class="k"></span><span class="v"></span>';
-    li.querySelector('.k').textContent=r[0]; li.querySelector('.v').textContent=r[1];
-    listEl.appendChild(li);
-    at(300+i*230,function(){li.classList.add('show');});
-  });
-  var total=300+rows.length*230+300;
-  // progress bar
-  var p=0,pv=setInterval(function(){p=Math.min(p+Math.random()*7+3,100);barEl.style.width=p+'%';pctEl.textContent=Math.floor(p)+'%';if(p>=100)clearInterval(pv);},Math.max(60,total/40));
-  timers.push(pv);
-  // flip to the "joke"
-  at(total+200,function(){ if(done)return;
-    barEl.style.width='100%';pctEl.textContent='100%';
-    titleEl.textContent=T.title2;titleEl.setAttribute('data-text',T.title2);
-    subEl.textContent=T.done;subEl.style.color='#4ade80';
-  });
-  at(total+900,function(){ if(done)return; footEl.textContent=T.foot; goEl.style.display='inline-block'; });
-
-  function close(){ if(done)return; done=true; timers.forEach(clearTimeout); clearInterval(pv);
-    ov.classList.add('trk-off');
-    setTimeout(function(){ov.remove();document.body.classList.remove('trk-lock');document.removeEventListener('keydown',onkey);},480);
+  function start(){
+    var still=false; try{still=!!(window.BudaFx&&window.BudaFx.still);}catch(e){}
+    try{
+      if(window.BudaFx&&window.BudaFx.scene){
+        sc=window.BudaFx.scene(document.getElementById('snt-cv'));
+        sc.heat(100);                 /* wake the sentinel straight to red alert */
+        if(!still){ sc.kick(1); at(600,function(){sc&&sc.kick(.85);}); at(1300,function(){sc&&sc.kick(.6);}); }
+      }
+    }catch(e){}
+    flash();
+    at(850,function(){ ov.classList.add('snt-show'); flash(); });
+    at(2300,function(){ goEl.style.display='inline-block'; });
+    at(6000,close);               /* auto-dismiss if left alone */
   }
-  function onkey(){close();}
+
+  function close(){ if(done)return; done=true; timers.forEach(clearTimeout);
+    try{sc&&sc.pause(true);}catch(e){}
+    ov.classList.add('snt-off');
+    setTimeout(function(){ if(ov.parentNode)ov.remove(); document.body.classList.remove('snt-lock'); document.removeEventListener('keydown',onkey); },520);
+  }
+  function onkey(){ close(); }
   goEl.addEventListener('click',function(e){e.stopPropagation();close();});
   ov.addEventListener('click',close);
   document.addEventListener('keydown',onkey);
+
+  /* comic.js is deferred, so wait for BudaFx before drawing the sentinel */
+  function boot(n){ if(window.BudaFx&&window.BudaFx.scene){start();} else if(n>0){setTimeout(function(){boot(n-1);},40);} else {start();} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){boot(25);}); else boot(25);
 })();
 </script>
 
