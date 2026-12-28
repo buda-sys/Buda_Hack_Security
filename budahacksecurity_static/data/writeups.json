@@ -1,5 +1,44 @@
 [
   {
+    "slug": "stocker",
+    "file": "uploads/stocker.md",
+    "title": "Stocker",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-28",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Linux walkthrough: NoSQL injection ($ne) bypasses the login, HTML injection in a Chromium-rendered PDF reads local files, exposing MongoDB credentials reused over SSH, then root via a sudoers wildcard abused with path traversal to run attacker-controlled Node.js.",
+    "description_es": "Walkthrough de Linux: una inyección NoSQL ($ne) evade el login, una HTML injection en un PDF renderizado por Chromium permite leer archivos locales y exponer credenciales de MongoDB reutilizadas por SSH, y luego root abusando de un comodín en sudoers con path traversal para ejecutar Node.js controlado por el atacante.",
+    "subcategory": "labs",
+    "os": "linux"
+  },
+  {
+    "slug": "headless",
+    "file": "uploads/headless.md",
+    "title": "Headless",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-28",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Linux walkthrough: a blind stored XSS in the User-Agent header steals the admin's is_admin cookie, the dashboard's date field is vulnerable to OS command injection for a shell as dvir, then root by abusing a relative-path call to initdb.sh in a sudo-run syscheck binary.",
+    "description_es": "Walkthrough de Linux: un XSS almacenado ciego en la cabecera User-Agent roba la cookie is_admin del administrador, el campo date del dashboard es vulnerable a inyección de comandos para obtener shell como dvir, y luego root abusando de una llamada con ruta relativa a initdb.sh en el binario syscheck ejecutado con sudo.",
+    "subcategory": "labs",
+    "os": "linux"
+  },
+  {
+    "slug": "editorial",
+    "file": "uploads/editorial.md",
+    "title": "Editorial",
+    "category": "HackTheBox",
+    "difficulty": "Easy",
+    "date": "2026-12-28",
+    "thumb": "assets/img/autothumbs/htb.png",
+    "description": "Linux walkthrough: an SSRF in a book-cover upload reveals an internal API leaking dev credentials over SSH, a leaked password for prod is recovered from the Git history, and root is reached by abusing Git's ext:// protocol in a sudo-run GitPython script (CVE-2022-24439).",
+    "description_es": "Walkthrough de Linux: una SSRF en la subida de portadas revela una API interna que filtra credenciales de dev por SSH, se recupera del historial de Git una contraseña filtrada de prod, y se llega a root abusando del protocolo ext:// de Git en un script GitPython ejecutado con sudo (CVE-2022-24439).",
+    "subcategory": "labs",
+    "os": "linux"
+  },
+  {
     "slug": "baby",
     "file": "uploads/baby.md",
     "title": "Baby",

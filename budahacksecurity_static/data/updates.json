@@ -10,6 +10,33 @@
   },
   "entries": [
     {
+      "id": "2026-12-28-stocker",
+      "date": "2026-12-28",
+      "title": "Write-up: Hack The Box Stocker",
+      "title_es": "Write-up: Hack The Box Stocker",
+      "description": "NoSQL injection, HTML injection to local file read via a Chromium PDF, and root through a sudoers wildcard with path traversal.",
+      "description_es": "Inyección NoSQL, HTML injection para leer archivos locales vía un PDF de Chromium y root por un comodín en sudoers con path traversal.",
+      "link": "ver.html?doc=stocker"
+    },
+    {
+      "id": "2026-12-28-headless",
+      "date": "2026-12-28",
+      "title": "Write-up: Hack The Box Headless",
+      "title_es": "Write-up: Hack The Box Headless",
+      "description": "Blind stored XSS via User-Agent to steal the admin cookie, OS command injection, and root via a relative-path abuse in a sudo binary.",
+      "description_es": "XSS almacenado ciego vía User-Agent para robar la cookie de admin, inyección de comandos y root por abuso de ruta relativa en un binario sudo.",
+      "link": "ver.html?doc=headless"
+    },
+    {
+      "id": "2026-12-28-editorial",
+      "date": "2026-12-28",
+      "title": "Write-up: Hack The Box Editorial",
+      "title_es": "Write-up: Hack The Box Editorial",
+      "description": "SSRF to an internal API leaking credentials, a password recovered from Git history, and root via Git ext:// in a sudo GitPython script (CVE-2022-24439).",
+      "description_es": "SSRF hacia una API interna que filtra credenciales, una contraseña recuperada del historial de Git y root vía Git ext:// en un script GitPython con sudo (CVE-2022-24439).",
+      "link": "ver.html?doc=editorial"
+    },
+    {
       "id": "2026-12-26-snapped",
       "date": "2026-12-26",
       "title": "Write-up: Hack The Box Snapped",
