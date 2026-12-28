@@ -489,6 +489,13 @@ document.addEventListener('DOMContentLoaded',async function(){
       if(!kids||!Object.prototype.hasOwnProperty.call(kids,k))return true;
       chain.push({node:kids[k],path:(cur.path?cur.path+'/':'')+k});
     });
+    /* Skip a level that holds a single sub-folder, so e.g. Hack The Box opens its Labs straight away */
+    for(var cur=chain[chain.length-1];cur.node.kids;){
+      var ks=Object.keys(cur.node.kids);
+      if(ks.length!==1||!cur.node.kids[ks[0]].kids)break;
+      cur={node:cur.node.kids[ks[0]],path:(cur.path?cur.path+'/':'')+ks[0]};
+      chain.push(cur);
+    }
     return chain;
   }
 
